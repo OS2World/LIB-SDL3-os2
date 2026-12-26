@@ -1,0 +1,38 @@
+LIBRARY SDL3NET INITINSTANCE TERMINSTANCE
+DESCRIPTION '@#OS2World:3.2.0#@##1## 26 Dec 2026 08:27:00      OS2World::::::@@SDL_net 3 for OS/2'
+DATA MULTIPLE NONSHARED
+EXPORTS
+  _NET_AcceptClient @1
+  _NET_CompareAddresses @2
+  _NET_CreateClient @3
+  _NET_CreateDatagramSocket @4
+  _NET_CreateServer @5
+  _NET_DestroyDatagram @6
+  _NET_DestroyDatagramSocket @7
+  _NET_DestroyServer @8
+  _NET_DestroyStreamSocket @9
+  _NET_FreeLocalAddresses @10
+  _NET_GetAddressStatus @11
+  _NET_GetAddressString @12
+  _NET_GetConnectionStatus @13
+  _NET_GetLocalAddresses @14
+  _NET_GetStreamSocketAddress @15
+  _NET_GetStreamSocketPendingWrites @16
+  _NET_Version @17
+  _NET_Init @18
+  _NET_Quit @19
+  _NET_ReadFromStreamSocket @20
+  _NET_ReceiveDatagram @21
+  _NET_RefAddress @22
+  _NET_ResolveHostname @23
+  _NET_SendDatagram @24
+  _NET_SimulateAddressResolutionLoss @25
+  _NET_SimulateDatagramPacketLoss @26
+  _NET_SimulateStreamPacketLoss @27
+  _NET_UnrefAddress @28
+  _NET_WaitUntilConnected @29
+  _NET_WaitUntilInputAvailable @30
+  _NET_WaitUntilResolved @31
+  _NET_WaitUntilStreamSocketDrained @32
+  _NET_WriteToStreamSocket @33
+  _NET_GetAddressBytes @34

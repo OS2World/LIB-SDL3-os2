@@ -1,0 +1,27 @@
+# SDL3 for OS/2 (ArcaOS), GCC 9.2 / kLIBC.  Usage: make -f Makefile.os2 [clean]
+include sources.mk
+
+CC = gcc
+override CFLAGS += -O2 -mstackrealign -std=gnu99 -Wall -Wno-unused-parameter -Wno-missing-braces -Wno-pointer-sign -Wno-unused-local-typedefs \
+  -Isdl3/include -Isdl3/include/build_config -Isdl3/src
+
+OBJS = $(SRCS:%.c=sdl3/%.o)
+
+LDFLAGS = -Zdll -Zomf -Zhigh-mem -Zmap
+LIBS = -lmmpm2
+
+all: sdl3.dll
+
+sdl3.dll: $(OBJS) sdl3.def
+	$(CC) $(LDFLAGS) -o $@ $(OBJS) sdl3.def $(LIBS)
+
+sdl3-objs: $(OBJS)
+
+sdl3-objs: $(OBJS)
+	@echo objects done
+
+sdl3/%.o: sdl3/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) sdl3.dll sdl3.lib

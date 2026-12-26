@@ -1,0 +1,10 @@
+prefix=/@unixroot/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: sdl3
+Description: Simple DirectMedia Layer 3
+Version: 3.4.22
+Libs: -L${libdir} -lsdl3
+Cflags: -I${includedir}

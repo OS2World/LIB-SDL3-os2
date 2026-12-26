@@ -1,0 +1,5660 @@
+diff -ruN -x .git -x '*.o' upstream-sdl3/include/build_config/SDL_build_config.h sdl3/include/build_config/SDL_build_config.h
+--- upstream-sdl3/include/build_config/SDL_build_config.h	2026-12-25 16:06:15.943181200 -0500
++++ sdl3/include/build_config/SDL_build_config.h	2026-12-25 16:08:45.831274700 -0500
+@@ -45,6 +45,8 @@
+ #include "SDL_build_config_ios.h"
+ #elif defined(SDL_PLATFORM_ANDROID)
+ #include "SDL_build_config_android.h"
++#elif defined(SDL_PLATFORM_OS2)
++#include "SDL_build_config_os2.h"
+ #else
+ /* This is a minimal configuration just to get SDL running on new platforms. */
+ #include "SDL_build_config_minimal.h"
+diff -ruN -x .git -x '*.o' upstream-sdl3/include/build_config/SDL_build_config_os2.h sdl3/include/build_config/SDL_build_config_os2.h
+--- upstream-sdl3/include/build_config/SDL_build_config_os2.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/include/build_config/SDL_build_config_os2.h	2026-12-25 20:39:07.572434600 -0500
+@@ -0,0 +1,135 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++/* OS/2 / ArcaOS build configuration (GCC 9.2, kLIBC).
++   Altered source: OS/2 port, based on the SDL2 OS/2 backend by Andrey Vasilkin. */
++
++#ifndef SDL_build_config_os2_h_
++#define SDL_build_config_os2_h_
++#define SDL_build_config_h_
++
++#include <SDL3/SDL_platform_defines.h>
++
++#define HAVE_LIBC 1
++
++#define HAVE_STDARG_H 1
++#define HAVE_STDDEF_H 1
++#define HAVE_STDINT_H 1
++#define HAVE_INTTYPES_H 1
++#define HAVE_LIMITS_H 1
++#define HAVE_CTYPE_H 1
++#define HAVE_MATH_H 1
++#define HAVE_FLOAT_H 1
++#define HAVE_SIGNAL_H 1
++#define HAVE_STDIO_H 1
++#define HAVE_STDLIB_H 1
++#define HAVE_STRING_H 1
++#define HAVE_STRINGS_H 1
++#define HAVE_WCHAR_H 1
++#define HAVE_MALLOC_H 1
++#define HAVE_SYS_TYPES_H 1
++
++#ifdef __GNUC__
++#define HAVE_GCC_SYNC_LOCK_TEST_AND_SET 1
++#endif
++
++#define HAVE_MALLOC 1
++#define HAVE_CALLOC 1
++#define HAVE_REALLOC 1
++#define HAVE_FREE 1
++#define HAVE_ALLOCA 1
++#define HAVE_GETENV 1
++#define HAVE_SETENV 1
++#define HAVE_PUTENV 1
++#define HAVE_UNSETENV 1
++#define HAVE_QSORT 1
++#define HAVE_BSEARCH 1
++#define HAVE_ABS 1
++#define HAVE_MEMSET 1
++#define HAVE_MEMCPY 1
++#define HAVE_MEMMOVE 1
++#define HAVE_MEMCMP 1
++#define HAVE_STRLEN 1
++#define HAVE_STRCHR 1
++#define HAVE_STRRCHR 1
++#define HAVE_STRSTR 1
++#define HAVE_STRTOL 1
++#define HAVE_STRTOUL 1
++#define HAVE_STRTOLL 1
++#define HAVE_STRTOULL 1
++#define HAVE_STRTOD 1
++#define HAVE_ATOI 1
++#define HAVE_ATOF 1
++#define HAVE_STRCMP 1
++#define HAVE_STRNCMP 1
++#define HAVE_STRCASECMP 1
++#define HAVE_STRNCASECMP 1
++#define HAVE_SSCANF 1
++#define HAVE_VSSCANF 1
++#define HAVE_SNPRINTF 1
++#define HAVE_VSNPRINTF 1
++#define HAVE_SETJMP 1
++#define HAVE_WCSLEN 1
++#define HAVE_WCSCMP 1
++#define HAVE_WCSNCMP 1
++#define HAVE_WCSSTR 1
++
++/* libm: use SDL's own versions of everything except the double basics. */
++#define HAVE_ACOS 1
++#define HAVE_ASIN 1
++#define HAVE_ATAN 1
++#define HAVE_ATAN2 1
++#define HAVE_CEIL 1
++#define HAVE_COS 1
++#define HAVE_EXP 1
++#define HAVE_FABS 1
++#define HAVE_FLOOR 1
++#define HAVE_FMOD 1
++#define HAVE_LOG 1
++#define HAVE_LOG10 1
++#define HAVE_POW 1
++#define HAVE_SIN 1
++#define HAVE_SQRT 1
++#define HAVE_TAN 1
++
++/* Subsystems */
++#define SDL_AUDIO_DRIVER_OS2 1
++#define SDL_AUDIO_DRIVER_DUMMY 1
++#define SDL_CAMERA_DRIVER_DUMMY 1
++#define SDL_DIALOG_DUMMY 1
++#define SDL_TRAY_DUMMY 1
++#define SDL_PROCESS_DUMMY 1
++#define SDL_HAPTIC_DISABLED 1
++#define SDL_HIDAPI_DISABLED 1
++#define SDL_SENSOR_DISABLED 1
++#define SDL_JOYSTICK_OS2 1
++#define SDL_VIDEO_DRIVER_DUMMY 1
++#define SDL_VIDEO_DRIVER_OS2 1
++
++/* OS/2 platform layer (src/<subsystem>/os2) */
++#define SDL_THREAD_OS2 1
++#define SDL_LOADSO_OS2 1
++#define SDL_TIMER_OS2 1
++#define SDL_FILESYSTEM_OS2 1
++#define SDL_FSOPS_POSIX 1
++#define SDL_TIME_UNIX 1
++
++#endif /* SDL_build_config_os2_h_ */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/SDL_audio.c sdl3/src/audio/SDL_audio.c
+--- upstream-sdl3/src/audio/SDL_audio.c	2026-12-25 16:06:15.983564300 -0500
++++ sdl3/src/audio/SDL_audio.c	2026-12-25 20:12:49.769394500 -0500
+@@ -95,6 +95,9 @@
+ #ifdef SDL_AUDIO_DRIVER_DISK
+     &DISKAUDIO_bootstrap,
+ #endif
++#ifdef SDL_AUDIO_DRIVER_OS2
++    &OS2AUDIO_bootstrap,
++#endif
+ #ifdef SDL_AUDIO_DRIVER_DUMMY
+     &DUMMYAUDIO_bootstrap,
+ #endif
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/SDL_sysaudio.h sdl3/src/audio/SDL_sysaudio.h
+--- upstream-sdl3/src/audio/SDL_sysaudio.h	2026-12-25 16:06:15.994849000 -0500
++++ sdl3/src/audio/SDL_sysaudio.h	2026-12-25 20:12:49.770367200 -0500
+@@ -369,6 +369,7 @@
+ 
+ // Not all of these are available in a given build. Use #ifdefs, etc.
+ extern AudioBootStrap PRIVATEAUDIO_bootstrap;
++extern AudioBootStrap OS2AUDIO_bootstrap;
+ extern AudioBootStrap PIPEWIRE_PREFERRED_bootstrap;
+ extern AudioBootStrap PIPEWIRE_bootstrap;
+ extern AudioBootStrap PULSEAUDIO_bootstrap;
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/os2/SDL_os2audio.c sdl3/src/audio/os2/SDL_os2audio.c
+--- upstream-sdl3/src/audio/os2/SDL_os2audio.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/audio/os2/SDL_os2audio.c	2026-12-25 20:24:50.283319000 -0500
+@@ -0,0 +1,475 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_AUDIO_DRIVER_OS2
++
++// OS/2 DART (Direct Audio RouTines) driver. Based on the SDL2 OS/2 port.
++
++#include "../../core/os2/SDL_os2.h"
++#include "SDL_os2audio.h"
++
++#define MAX_DART_BUFFER 65536
++
++/* MDM.DLL is loaded at run time: a static import would keep every SDL program from starting where
++ * the multimedia system cannot initialize. */
++typedef ULONG (APIENTRY *PFNMCISENDCOMMAND)(USHORT, USHORT, ULONG, PVOID, USHORT);
++typedef ULONG (APIENTRY *PFNMCIGETERRORSTRING)(ULONG, PSZ, USHORT);
++static HMODULE hmodMDM = NULLHANDLE;
++static PFNMCISENDCOMMAND pfnMciSendCommand = NULL;
++static PFNMCIGETERRORSTRING pfnMciGetErrorString = NULL;
++
++static ULONG OS2AUDIO_GetEnvULong(const char *name, ULONG ulMax, ULONG ulDefault)
++{
++    const char *envval = SDL_getenv(name);
++    char *end = NULL;
++    unsigned long value;
++
++    if (!envval) {
++        return ulDefault;
++    }
++    value = SDL_strtoul(envval, &end, 10);
++    return (end == envval || value > ulMax) ? ulDefault : (ULONG)value;
++}
++
++static bool OS2AUDIO_MCIError(const char *func, ULONG ulResult)
++{
++    CHAR acBuf[128];
++
++    acBuf[0] = '\0';
++    pfnMciGetErrorString(ulResult, (PSZ)acBuf, sizeof(acBuf));
++    return SDL_SetError("[%s] %s (rc=%u)", func, acBuf, (unsigned)LOUSHORT(ulResult));
++}
++
++// A buffer is done: count it and wake the SDL audio thread.
++static void OS2AUDIO_BufferDone(struct SDL_PrivateAudioData *hidden)
++{
++    if (SDL_AddAtomicInt(&hidden->ready, 1) >= (int)hidden->cMixBuffers) {
++        SDL_SetAtomicInt(&hidden->ready, (int)hidden->cMixBuffers);  // SDL fell behind
++    }
++    DosPostEventSem(hidden->hevBuf);
++}
++
++static LONG APIENTRY OS2AUDIO_WriteCallback(ULONG ulStatus, PMCI_MIX_BUFFER pBuffer, ULONG ulFlags)
++{
++    SDL_AudioDevice *device = (SDL_AudioDevice *)pBuffer->ulUserParm;
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++
++    if (hidden->ulState != 1 || ulFlags != MIX_WRITE_COMPLETE) {
++        return 0;
++    }
++
++    // Queue the buffer again right away, so the stream never stops. SDL refills it before its turn.
++    hidden->stMCIMixSetup.pmixWrite(hidden->stMCIMixSetup.ulMixHandle, pBuffer, 1);
++    OS2AUDIO_BufferDone(hidden);
++    return 1;
++}
++
++static LONG APIENTRY OS2AUDIO_ReadCallback(ULONG ulStatus, PMCI_MIX_BUFFER pBuffer, ULONG ulFlags)
++{
++    SDL_AudioDevice *device = (SDL_AudioDevice *)pBuffer->ulUserParm;
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++
++    if (hidden->ulState != 1 || ulFlags != MIX_READ_COMPLETE) {
++        return 0;
++    }
++
++    if (pBuffer == hidden->aMixBuffers) {
++        hidden->stMCIMixSetup.pmixRead(hidden->stMCIMixSetup.ulMixHandle,
++                                       hidden->aMixBuffers, hidden->cMixBuffers);
++    }
++    OS2AUDIO_BufferDone(hidden);
++    return 1;
++}
++
++static void OS2AUDIO_DetectDevices(SDL_AudioDevice **default_playback, SDL_AudioDevice **default_recording)
++{
++    MCI_SYSINFO_PARMS     stSysInfo;
++    MCI_SYSINFO_LOGDEVICE stLogDevice;
++    MCI_GETDEVCAPS_PARMS  stDevCaps;
++    MCI_OPEN_PARMS        stOpen;
++    MCI_GENERIC_PARMS     stGeneric;
++    CHAR acBuf[256];
++    ULONG ulDevices, ulNumber;
++
++    SDL_zero(stSysInfo);
++    acBuf[0] = '\0';
++    stSysInfo.pszReturn    = (PSZ)acBuf;
++    stSysInfo.ulRetSize    = sizeof(acBuf);
++    stSysInfo.usDeviceType = MCI_DEVTYPE_AUDIO_AMPMIX;
++    if (LOUSHORT(pfnMciSendCommand(0, MCI_SYSINFO, MCI_WAIT | MCI_SYSINFO_QUANTITY, &stSysInfo, 0)) != MCIERR_SUCCESS) {
++        return;
++    }
++    ulDevices = SDL_strtoul(acBuf, NULL, 10);
++
++    for (ulNumber = 1; ulNumber <= ulDevices; ulNumber++) {
++        SDL_AudioDevice *device;
++        char *name;
++
++        // Install name of the device
++        stSysInfo.ulNumber     = ulNumber;
++        stSysInfo.pszReturn    = (PSZ)acBuf;
++        stSysInfo.ulRetSize    = sizeof(acBuf);
++        stSysInfo.usDeviceType = MCI_DEVTYPE_AUDIO_AMPMIX;
++        if (LOUSHORT(pfnMciSendCommand(0, MCI_SYSINFO, MCI_WAIT | MCI_SYSINFO_INSTALLNAME, &stSysInfo, 0)) != MCIERR_SUCCESS) {
++            continue;
++        }
++
++        // Product description
++        SDL_zero(stLogDevice);
++        SDL_strlcpy((char *)stLogDevice.szInstallName, acBuf, MAX_DEVICE_NAME);
++        stSysInfo.ulItem = MCI_SYSINFO_QUERY_DRIVER;
++        stSysInfo.pSysInfoParm = &stLogDevice;
++        if (LOUSHORT(pfnMciSendCommand(0, MCI_SYSINFO, MCI_WAIT | MCI_SYSINFO_ITEM, &stSysInfo, 0)) != MCIERR_SUCCESS) {
++            continue;
++        }
++
++        name = OS2_SysToUTF8((char *)stLogDevice.szProductInfo);
++        device = SDL_AddAudioDevice(false, name ? name : (char *)stLogDevice.szProductInfo, NULL, (void *)ulNumber);
++        if (!*default_playback) {
++            *default_playback = device;
++        }
++
++        // Only the waveaudio device tied to the amp mixer can tell whether it records.
++        SDL_zero(stOpen);
++        stOpen.pszDeviceType = (PSZ)MAKEULONG(MCI_DEVTYPE_WAVEFORM_AUDIO, LOUSHORT(ulNumber));
++        if (LOUSHORT(pfnMciSendCommand(0, MCI_OPEN, MCI_WAIT | MCI_OPEN_TYPE_ID | MCI_OPEN_SHAREABLE, &stOpen, 0)) == MCIERR_SUCCESS) {
++            SDL_zero(stDevCaps);
++            stDevCaps.ulItem = MCI_GETDEVCAPS_CAN_RECORD;
++            if (LOUSHORT(pfnMciSendCommand(stOpen.usDeviceID, MCI_GETDEVCAPS, MCI_WAIT | MCI_GETDEVCAPS_ITEM, &stDevCaps, 0)) == MCIERR_SUCCESS &&
++                stDevCaps.ulReturn) {
++                device = SDL_AddAudioDevice(true, name ? name : (char *)stLogDevice.szProductInfo, NULL, (void *)(ulNumber | 0x80000000));
++                if (!*default_recording) {
++                    *default_recording = device;
++                }
++            }
++            SDL_zero(stGeneric);
++            pfnMciSendCommand(stOpen.usDeviceID, MCI_CLOSE, MCI_WAIT, &stGeneric, 0);
++        }
++        SDL_free(name);
++    }
++}
++
++// Wait until a buffer can be filled or drained.
++static bool OS2AUDIO_Wait(struct SDL_PrivateAudioData *hidden)
++{
++    ULONG ulCount;
++
++    while (hidden->ulState == 1) {
++        DosResetEventSem(hidden->hevBuf, &ulCount);
++        if (SDL_GetAtomicInt(&hidden->ready) > 0) {
++            break;
++        }
++        if (DosWaitEventSem(hidden->hevBuf, 5000) != NO_ERROR) {
++            debug_os2("DART buffer wait timed out");
++            break;
++        }
++    }
++    return true;
++}
++
++static bool OS2AUDIO_WaitDevice(SDL_AudioDevice *device)
++{
++    return OS2AUDIO_Wait(device->hidden);
++}
++
++static Uint8 *OS2AUDIO_GetDeviceBuf(SDL_AudioDevice *device, int *buffer_size)
++{
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++
++    return (Uint8 *)hidden->aMixBuffers[hidden->iNext].pBuffer;
++}
++
++static bool OS2AUDIO_PlayDevice(SDL_AudioDevice *device, const Uint8 *buffer, int buflen)
++{
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++
++    hidden->iNext = (hidden->iNext + 1) % hidden->cMixBuffers;
++
++    if (hidden->ulState == 0) {
++        if (hidden->iNext == 0) {   // every buffer is filled: start the amp mixer
++            ULONG ulRC;
++
++            SDL_SetAtomicInt(&hidden->ready, 0);
++            hidden->ulState = 1;
++            ulRC = hidden->stMCIMixSetup.pmixWrite(hidden->stMCIMixSetup.ulMixHandle,
++                                                   hidden->aMixBuffers, hidden->cMixBuffers);
++            if (ulRC != MCIERR_SUCCESS) {
++                return OS2AUDIO_MCIError("mixWrite", ulRC);
++            }
++        }
++    } else if (SDL_AddAtomicInt(&hidden->ready, -1) <= 0) {
++        SDL_SetAtomicInt(&hidden->ready, 0);
++    }
++    return true;
++}
++
++static bool OS2AUDIO_WaitRecordingDevice(SDL_AudioDevice *device)
++{
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++
++    if (hidden->ulState == 0) {
++        ULONG ulRC;
++
++        hidden->ulState = 1;
++        ulRC = hidden->stMCIMixSetup.pmixRead(hidden->stMCIMixSetup.ulMixHandle,
++                                              hidden->aMixBuffers, hidden->cMixBuffers);
++        if (ulRC != MCIERR_SUCCESS) {
++            return OS2AUDIO_MCIError("mixRead", ulRC);
++        }
++    }
++    return OS2AUDIO_Wait(hidden);
++}
++
++static int OS2AUDIO_RecordDevice(SDL_AudioDevice *device, void *buffer, int buflen)
++{
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++    PMCI_MIX_BUFFER pMixBuffer;
++    int len;
++
++    if (SDL_GetAtomicInt(&hidden->ready) <= 0) {
++        return 0;
++    }
++    pMixBuffer = &hidden->aMixBuffers[hidden->iNext];
++    len = SDL_min((int)pMixBuffer->ulBufferLength, buflen);
++    SDL_memcpy(buffer, pMixBuffer->pBuffer, len);
++    hidden->iNext = (hidden->iNext + 1) % hidden->cMixBuffers;
++    SDL_AddAtomicInt(&hidden->ready, -1);
++    return len;
++}
++
++static void OS2AUDIO_FlushRecording(SDL_AudioDevice *device)
++{
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++
++    while (SDL_GetAtomicInt(&hidden->ready) > 0) {
++        hidden->iNext = (hidden->iNext + 1) % hidden->cMixBuffers;
++        SDL_AddAtomicInt(&hidden->ready, -1);
++    }
++}
++
++static void OS2AUDIO_CloseDevice(SDL_AudioDevice *device)
++{
++    struct SDL_PrivateAudioData *hidden = device->hidden;
++    MCI_GENERIC_PARMS stGeneric;
++
++    if (!hidden) {
++        return;
++    }
++
++    hidden->ulState = 2;
++
++    if (hidden->usDeviceId != (USHORT)~0) {
++        SDL_zero(stGeneric);
++        pfnMciSendCommand(hidden->usDeviceId, MCI_STOP, MCI_WAIT, &stGeneric, 0);
++
++        if (hidden->stMCIMixSetup.ulBitsPerSample != 0) {
++            pfnMciSendCommand(hidden->usDeviceId, MCI_MIXSETUP, MCI_WAIT | MCI_MIXSETUP_DEINIT,
++                           &hidden->stMCIMixSetup, 0);
++        }
++        if (hidden->cMixBuffers != 0) {
++            MCI_BUFFER_PARMS stBuffer;
++
++            SDL_zero(stBuffer);
++            stBuffer.ulBufferSize = hidden->aMixBuffers[0].ulBufferLength;
++            stBuffer.ulNumBuffers = hidden->cMixBuffers;
++            stBuffer.pBufList     = hidden->aMixBuffers;
++            pfnMciSendCommand(hidden->usDeviceId, MCI_BUFFER, MCI_WAIT | MCI_DEALLOCATE_MEMORY, &stBuffer, 0);
++        }
++        pfnMciSendCommand(hidden->usDeviceId, MCI_CLOSE, MCI_WAIT, &stGeneric, 0);
++    }
++
++    if (hidden->hevBuf != NULLHANDLE) {
++        DosCloseEventSem(hidden->hevBuf);
++    }
++    SDL_free(hidden);
++    device->hidden = NULL;
++}
++
++static bool OS2AUDIO_OpenDevice(SDL_AudioDevice *device)
++{
++    struct SDL_PrivateAudioData *hidden;
++    MCI_AMP_OPEN_PARMS stAmpOpen;
++    MCI_BUFFER_PARMS stBuffer;
++    ULONG ulRC, ulIdx;
++    ULONG ulNumber = (ULONG)device->handle & 0x7FFFFFFF;
++    int framesize, max_frames;
++
++    hidden = (struct SDL_PrivateAudioData *)SDL_calloc(1, sizeof(*hidden));
++    if (!hidden) {
++        return false;
++    }
++    device->hidden = hidden;
++    hidden->usDeviceId = (USHORT)~0;
++
++    ulRC = DosCreateEventSem(NULL, &hidden->hevBuf, 0, FALSE);
++    if (ulRC != NO_ERROR) {
++        return SDL_SetError("DosCreateEventSem() failed, rc=%u", (unsigned)ulRC);
++    }
++
++    SDL_zero(stAmpOpen);
++    stAmpOpen.pszDeviceType = (PSZ)MAKEULONG(MCI_DEVTYPE_AUDIO_AMPMIX, LOUSHORT(ulNumber));
++    ulRC = pfnMciSendCommand(0, MCI_OPEN,
++                          OS2AUDIO_GetEnvULong("SDL_AUDIO_SHARE", 1, 0) ?
++                          MCI_WAIT | MCI_OPEN_TYPE_ID | MCI_OPEN_SHAREABLE :
++                          MCI_WAIT | MCI_OPEN_TYPE_ID,
++                          &stAmpOpen, 0);
++    if (LOUSHORT(ulRC) != MCIERR_SUCCESS) {
++        return OS2AUDIO_MCIError("MCI_OPEN", ulRC);
++    }
++    hidden->usDeviceId = stAmpOpen.usDeviceID;
++
++    if (device->recording) {
++        MCI_CONNECTOR_PARMS stConnector;
++        MCI_AMP_SET_PARMS stAmpSet;
++        ULONG fLineIn = OS2AUDIO_GetEnvULong("SDL_AUDIO_LINEIN", 1, 0);
++
++        SDL_zero(stConnector);
++        stConnector.ulConnectorType = fLineIn ? MCI_LINE_IN_CONNECTOR : MCI_MICROPHONE_CONNECTOR;
++        pfnMciSendCommand(hidden->usDeviceId, MCI_CONNECTOR,
++                       MCI_WAIT | MCI_ENABLE_CONNECTOR | MCI_CONNECTOR_TYPE, &stConnector, 0);
++
++        // Do not monitor the input on the speakers
++        SDL_zero(stAmpSet);
++        stAmpSet.ulItem = MCI_AMP_SET_MONITOR;
++        pfnMciSendCommand(hidden->usDeviceId, MCI_SET, MCI_WAIT | MCI_SET_OFF | MCI_SET_ITEM, &stAmpSet, 0);
++
++        stAmpSet.ulLevel = OS2AUDIO_GetEnvULong("SDL_AUDIO_RECVOL", 100, 90);
++        stAmpSet.ulItem  = MCI_AMP_SET_AUDIO;
++        stAmpSet.ulAudio = MCI_SET_AUDIO_ALL;
++        stAmpSet.ulValue = fLineIn ? MCI_LINE_IN_CONNECTOR : MCI_MICROPHONE_CONNECTOR;
++        pfnMciSendCommand(hidden->usDeviceId, MCI_SET,
++                       MCI_WAIT | MCI_SET_AUDIO | MCI_AMP_SET_GAIN, &stAmpSet, 0);
++    }
++
++    // DART takes 8 or 16 bit PCM, mono or stereo. SDL converts for everything else.
++    if (device->spec.format != SDL_AUDIO_U8) {
++        device->spec.format = SDL_AUDIO_S16LE;
++    }
++    device->spec.channels = (device->spec.channels > 1) ? 2 : 1;
++    device->spec.freq = SDL_clamp(device->spec.freq, 8000, 48000);
++
++    hidden->stMCIMixSetup.ulFormatTag     = MCI_WAVE_FORMAT_PCM;
++    hidden->stMCIMixSetup.ulBitsPerSample = SDL_AUDIO_BITSIZE(device->spec.format);
++    hidden->stMCIMixSetup.ulSamplesPerSec = device->spec.freq;
++    hidden->stMCIMixSetup.ulChannels      = device->spec.channels;
++    hidden->stMCIMixSetup.ulDeviceType    = MCI_DEVTYPE_WAVEFORM_AUDIO;
++    if (device->recording) {
++        hidden->stMCIMixSetup.ulFormatMode = MCI_RECORD;
++        hidden->stMCIMixSetup.pmixEvent    = OS2AUDIO_ReadCallback;
++    } else {
++        hidden->stMCIMixSetup.ulFormatMode = MCI_PLAY;
++        hidden->stMCIMixSetup.pmixEvent    = OS2AUDIO_WriteCallback;
++    }
++
++    ulRC = pfnMciSendCommand(hidden->usDeviceId, MCI_MIXSETUP, MCI_WAIT | MCI_MIXSETUP_INIT,
++                          &hidden->stMCIMixSetup, 0);
++    if (LOUSHORT(ulRC) != MCIERR_SUCCESS && device->spec.freq > 44100) {
++        device->spec.freq = 44100;
++        hidden->stMCIMixSetup.ulSamplesPerSec = 44100;
++        ulRC = pfnMciSendCommand(hidden->usDeviceId, MCI_MIXSETUP, MCI_WAIT | MCI_MIXSETUP_INIT,
++                              &hidden->stMCIMixSetup, 0);
++    }
++    if (LOUSHORT(ulRC) != MCIERR_SUCCESS) {
++        hidden->stMCIMixSetup.ulBitsPerSample = 0;
++        return OS2AUDIO_MCIError("MCI_MIXSETUP", ulRC);
++    }
++
++    framesize = SDL_AUDIO_FRAMESIZE(device->spec);
++    max_frames = (MAX_DART_BUFFER / 2) / framesize;
++    device->sample_frames = SDL_clamp(device->sample_frames, 128, max_frames);
++    SDL_UpdatedAudioDeviceFormat(device);
++
++    SDL_zero(stBuffer);
++    stBuffer.ulBufferSize = device->buffer_size;
++    stBuffer.ulNumBuffers = NUM_BUFFERS;
++    stBuffer.pBufList     = hidden->aMixBuffers;
++    ulRC = pfnMciSendCommand(hidden->usDeviceId, MCI_BUFFER, MCI_WAIT | MCI_ALLOCATE_MEMORY, &stBuffer, 0);
++    if (LOUSHORT(ulRC) != MCIERR_SUCCESS) {
++        return OS2AUDIO_MCIError("MCI_BUFFER", ulRC);
++    }
++    hidden->cMixBuffers = stBuffer.ulNumBuffers;
++    if (stBuffer.ulBufferSize != (ULONG)device->buffer_size) {
++        device->sample_frames = stBuffer.ulBufferSize / framesize;
++        SDL_UpdatedAudioDeviceFormat(device);
++    }
++
++    for (ulIdx = 0; ulIdx < hidden->cMixBuffers; ulIdx++) {
++        hidden->aMixBuffers[ulIdx].ulFlags        = 0;
++        hidden->aMixBuffers[ulIdx].ulBufferLength = device->buffer_size;
++        hidden->aMixBuffers[ulIdx].ulUserParm     = (ULONG)device;
++        SDL_memset(hidden->aMixBuffers[ulIdx].pBuffer, device->silence_value, device->buffer_size);
++    }
++
++    return true;
++}
++
++static bool OS2AUDIO_LoadMDM(void)
++{
++    CHAR acError[260];
++    PFN pfnSend = NULL, pfnError = NULL;
++
++    if (pfnMciSendCommand) {
++        return true;
++    }
++    // Without MMBASE the multimedia system crashes while initializing, and stays broken until a reboot.
++    if (!SDL_getenv("MMBASE")) {
++        return SDL_SetError("MMBASE is not set: the multimedia system is not available");
++    }
++    if (DosLoadModule((PSZ)acError, sizeof(acError), "MDM", &hmodMDM) != NO_ERROR) {
++        return SDL_SetError("Cannot load MDM.DLL");
++    }
++    if (DosQueryProcAddr(hmodMDM, 0, "mciSendCommand", &pfnSend) != NO_ERROR ||
++        DosQueryProcAddr(hmodMDM, 0, "mciGetErrorString", &pfnError) != NO_ERROR) {
++        DosFreeModule(hmodMDM);
++        hmodMDM = NULLHANDLE;
++        return SDL_SetError("MDM.DLL entry points not found");
++    }
++    pfnMciSendCommand = (PFNMCISENDCOMMAND)pfnSend;
++    pfnMciGetErrorString = (PFNMCIGETERRORSTRING)pfnError;
++    return true;
++}
++
++static bool OS2AUDIO_Init(SDL_AudioDriverImpl *impl)
++{
++    if (!OS2AUDIO_LoadMDM()) {
++        return false;
++    }
++
++    impl->DetectDevices       = OS2AUDIO_DetectDevices;
++    impl->OpenDevice          = OS2AUDIO_OpenDevice;
++    impl->WaitDevice          = OS2AUDIO_WaitDevice;
++    impl->GetDeviceBuf        = OS2AUDIO_GetDeviceBuf;
++    impl->PlayDevice          = OS2AUDIO_PlayDevice;
++    impl->WaitRecordingDevice = OS2AUDIO_WaitRecordingDevice;
++    impl->RecordDevice        = OS2AUDIO_RecordDevice;
++    impl->FlushRecording      = OS2AUDIO_FlushRecording;
++    impl->CloseDevice         = OS2AUDIO_CloseDevice;
++    impl->HasRecordingSupport = true;
++
++    return true;
++}
++
++AudioBootStrap OS2AUDIO_bootstrap = {
++    "dart", "OS/2 DART", OS2AUDIO_Init, false, false
++};
++
++#endif // SDL_AUDIO_DRIVER_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/os2/SDL_os2audio.h sdl3/src/audio/os2/SDL_os2audio.h
+--- upstream-sdl3/src/audio/os2/SDL_os2audio.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/audio/os2/SDL_os2audio.h	2026-12-25 20:24:50.284295300 -0500
+@@ -0,0 +1,49 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifndef SDL_os2audio_h_
++#define SDL_os2audio_h_
++
++#include "../SDL_sysaudio.h"
++
++#define INCL_OS2MM
++#define INCL_DOS
++#define INCL_DOSERRORS
++#define INCL_DOSMODULEMGR
++#include <os2.h>
++#include <os2me.h>
++
++#define NUM_BUFFERS 3
++
++struct SDL_PrivateAudioData
++{
++    USHORT              usDeviceId;
++    MCI_MIXSETUP_PARMS  stMCIMixSetup;
++    HEV                 hevBuf;
++    SDL_AtomicInt       ready;      // buffers to be filled (playback) or drained (recording)
++    ULONG               iNext;      // next buffer for SDL to fill or drain
++    volatile ULONG      ulState;    // 0 = not started, 1 = running, 2 = closing
++    ULONG               cMixBuffers;
++    MCI_MIX_BUFFER      aMixBuffers[NUM_BUFFERS];
++};
++
++#endif // SDL_os2audio_h_
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/SDL_os2.h sdl3/src/core/os2/SDL_os2.h
+--- upstream-sdl3/src/core/os2/SDL_os2.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/SDL_os2.h	2026-12-25 16:08:55.358510100 -0500
+@@ -0,0 +1,41 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++/* OS/2 helpers shared by the platform layer. Based on the SDL2 OS/2 port by Andrey Vasilkin. */
++
++#ifndef SDL_os2_h_
++#define SDL_os2_h_
++
++#include "SDL_internal.h"
++
++#ifdef OS2DEBUG
++#include <stdio.h>
++#define debug_os2(s, ...) printf("%s(): " s "\n", __func__, ##__VA_ARGS__)
++#else
++#define debug_os2(s, ...) do {} while (0)
++#endif
++
++/* SDL strings are UTF-8, the OS/2 system strings are in the process code page. */
++#include "geniconv/geniconv.h"
++#define OS2_SysToUTF8(S) StrUTF8New(1, (S), SDL_strlen((S)) + 1)
++#define OS2_UTF8ToSys(S) StrUTF8New(0, (char *)(S), SDL_strlen((S)) + 1)
++
++#endif /* SDL_os2_h_ */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/geniconv.c sdl3/src/core/os2/geniconv/geniconv.c
+--- upstream-sdl3/src/core/os2/geniconv/geniconv.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/geniconv/geniconv.c	2026-12-25 16:08:55.447100000 -0500
+@@ -0,0 +1,161 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++/*
++  Universal iconv implementation for OS/2.
++
++  Andrey Vasilkin, 2016.
++*/
++
++#define INCL_DOSMODULEMGR   /* Module Manager */
++#define INCL_DOSERRORS      /* Error values   */
++#include <os2.h>
++
++#include "geniconv.h"
++
++/*#define DEBUG*/
++#ifdef DEBUG
++# include <stdio.h>
++# define iconv_debug(s,...) printf(__func__"(): "##s"\n" ,##__VA_ARGS__)
++#else
++# define iconv_debug(s,...) do {} while (0)
++#endif
++
++/* Exports from os2iconv.c */
++extern iconv_t _System os2_iconv_open  (const char* tocode, const char* fromcode);
++extern size_t  _System os2_iconv       (iconv_t cd,
++                                        char **inbuf,  size_t *inbytesleft,
++                                        char **outbuf, size_t *outbytesleft);
++extern int     _System os2_iconv_close (iconv_t cd);
++
++/* Functions pointers */
++typedef iconv_t (_System *FNICONV_OPEN)(const char*, const char*);
++typedef size_t  (_System *FNICONV)     (iconv_t, char **, size_t *, char **, size_t *);
++typedef int     (_System *FNICONV_CLOSE)(iconv_t);
++
++static HMODULE         hmIconv = NULLHANDLE;
++static FNICONV_OPEN    fn_iconv_open  = os2_iconv_open;
++static FNICONV         fn_iconv       = os2_iconv;
++static FNICONV_CLOSE   fn_iconv_close = os2_iconv_close;
++
++static int geniconv_init = 0;
++
++
++static BOOL _loadDLL(const char *dllname,
++                     const char *sym_iconvopen,
++                     const char *sym_iconv,
++                     const char *sym_iconvclose)
++{
++    ULONG rc;
++    char  error[256];
++
++    rc = DosLoadModule(error, sizeof(error), dllname, &hmIconv);
++    if (rc != NO_ERROR) {
++        iconv_debug("DLL %s not loaded: %s", dllname, error);
++        return FALSE;
++    }
++
++    rc = DosQueryProcAddr(hmIconv, 0, sym_iconvopen, (PFN *)&fn_iconv_open);
++    if (rc != NO_ERROR) {
++        iconv_debug("Error: cannot find entry %s in %s", sym_iconvopen, dllname);
++        goto fail;
++    }
++
++    rc = DosQueryProcAddr(hmIconv, 0, sym_iconv, (PFN *)&fn_iconv);
++    if (rc != NO_ERROR) {
++        iconv_debug("Error: cannot find entry %s in %s", sym_iconv, dllname);
++        goto fail;
++    }
++
++    rc = DosQueryProcAddr(hmIconv, 0, sym_iconvclose, (PFN *)&fn_iconv_close);
++    if (rc != NO_ERROR) {
++        iconv_debug("Error: cannot find entry %s in %s", sym_iconvclose, dllname);
++        goto fail;
++    }
++
++    iconv_debug("DLL %s used", dllname);
++    return TRUE;
++
++    fail:
++    DosFreeModule(hmIconv);
++    hmIconv = NULLHANDLE;
++    return FALSE;
++}
++
++static void _init(void)
++{
++    if (geniconv_init) {
++        return; /* Already initialized */
++    }
++
++    geniconv_init = 1;
++
++    /* Try to load kiconv.dll, iconv2.dll or iconv.dll */
++    if (!_loadDLL("KICONV", "_libiconv_open", "_libiconv", "_libiconv_close") &&
++        !_loadDLL("ICONV2", "_libiconv_open", "_libiconv", "_libiconv_close") &&
++        !_loadDLL("ICONV",  "_iconv_open",    "_iconv",    "_iconv_close") ) {
++        /* No DLL was loaded - use OS/2 conversion objects API */
++        iconv_debug("Uni*() API used");
++        fn_iconv_open  = os2_iconv_open;
++        fn_iconv       = os2_iconv;
++        fn_iconv_close = os2_iconv_close;
++    }
++}
++
++
++/* Public routines.
++ * ----------------
++ */
++
++/* function to unload the used iconv dynamic library */
++void libiconv_clean(void)
++{
++    geniconv_init = 0;
++
++    /* reset the function pointers. */
++    fn_iconv_open  = os2_iconv_open;
++    fn_iconv       = os2_iconv;
++    fn_iconv_close = os2_iconv_close;
++
++    if (hmIconv != NULLHANDLE) {
++        DosFreeModule(hmIconv);
++        hmIconv = NULLHANDLE;
++    }
++}
++
++iconv_t libiconv_open(const char* tocode, const char* fromcode)
++{
++    _init();
++    return fn_iconv_open(tocode, fromcode);
++}
++
++size_t libiconv(iconv_t cd, char* * inbuf, size_t *inbytesleft,
++                char* * outbuf, size_t *outbytesleft)
++{
++    return fn_iconv(cd, inbuf, inbytesleft, outbuf, outbytesleft);
++}
++
++int libiconv_close(iconv_t cd)
++{
++    return fn_iconv_close(cd);
++}
++
++/* vi: set ts=4 sw=4 expandtab: */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/geniconv.h sdl3/src/core/os2/geniconv/geniconv.h
+--- upstream-sdl3/src/core/os2/geniconv/geniconv.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/geniconv/geniconv.h	2026-12-25 16:08:55.443193800 -0500
+@@ -0,0 +1,85 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++/*
++  Universal iconv implementation for OS/2.
++
++  Andrey Vasilkin, 2016.
++*/
++
++#ifndef GENICONV_H
++#define GENICONV_H
++
++#include "iconv.h"
++
++#ifdef iconv_open
++#undef iconv_open
++#endif
++#define iconv_open libiconv_open
++
++#ifdef iconv
++#undef iconv
++#endif
++#define iconv libiconv
++
++#ifdef iconv_close
++#undef iconv_close
++#endif
++#define iconv_close libiconv_close
++
++#define iconv_clean libiconv_clean
++
++/* Non-standard function for iconv to unload the used dynamic library */
++void libiconv_clean(void);
++
++iconv_t libiconv_open (const char *tocode, const char *fromcode);
++int     libiconv_close(iconv_t cd);
++size_t  libiconv      (iconv_t cd, char **inbuf, size_t *inbytesleft,
++                       char **outbuf, size_t *outbytesleft);
++
++/* System codepage <-> UTF-8
++ *
++ * StrUTF8()
++ * Converts string from system cp to UTF-8 (to_utf8 is not 0) or from UTF-8 to
++ * the system cp (to_utf8 is 0). Converted ASCIIZ string will be placed at the
++ * buffer dst, up to c_dst - 1 (for sys->utf8) or 2 (for utf8->sys) bytes.
++ * Returns the number of bytes written into dst, not counting the terminating
++ * 0 byte(s) or -1 on error.
++ */
++int StrUTF8(int to_utf8, char *dst, int c_dst, char *src, int c_src);
++
++/* StrUTF8New()
++ * Converts string from system cp to UTF-8 (to_utf8 is not 0) or from UTF-8
++ * to the system cp (to_utf8 is 0). Memory for the new string is obtained by
++ * using libc malloc().
++ * Returns converted string, terminating two bytes 0 is appended to the result.
++ * Returns null on error.
++ */
++char *StrUTF8New(int to_utf8, char *str, int c_str);
++
++/* StrUTF8Free()
++ * Deallocates the memory block allocated by StrUTF8New() (just libc free()).
++ */
++void StrUTF8Free(char *str);
++
++#endif /* GENICONV_H */
++
++/* vi: set ts=4 sw=4 expandtab: */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/iconv.h sdl3/src/core/os2/geniconv/iconv.h
+--- upstream-sdl3/src/core/os2/geniconv/iconv.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/geniconv/iconv.h	2026-12-25 16:08:55.472253400 -0500
+@@ -0,0 +1,21 @@
++#ifndef ICONV_H_ /* minimal iconv.h header based on public knowledge */
++#define ICONV_H_
++
++#include <stddef.h> /* size_t */
++#include <errno.h>
++
++typedef void *iconv_t;
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++extern iconv_t iconv_open(const char *, const char *);
++extern size_t iconv(iconv_t, char **, size_t *, char **, size_t *);
++extern int iconv_close(iconv_t);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* ICONV_H_ */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2cp.c sdl3/src/core/os2/geniconv/os2cp.c
+--- upstream-sdl3/src/core/os2/geniconv/os2cp.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/geniconv/os2cp.c	2026-12-25 16:08:55.446124400 -0500
+@@ -0,0 +1,416 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++#define INCL_DOSNLS
++#define INCL_DOSERRORS
++#include <os2.h>
++
++#include "os2cp.h"
++
++#ifndef GENICONV_STANDALONE
++#include "../../../SDL_internal.h"
++#else
++#include <string.h>
++#include <ctype.h>
++#define SDL_isspace isspace
++#define SDL_strchr strchr
++#define SDL_memcpy memcpy
++#define SDL_strupr strupr
++#define SDL_strcmp strcmp
++#endif
++
++typedef struct _CP2NAME {
++  ULONG ulCode;
++  PSZ  pszName;
++} CP2NAME;
++
++typedef struct _NAME2CP {
++  PSZ  pszName;
++  ULONG ulCode;
++} NAME2CP;
++
++static CP2NAME aCP2Name[] = {
++  {367, "ANSI_X3.4-1968"},
++  {813, "ECMA-118"},
++  {819, "CP819"},
++  {850, "850"},
++  {862, "862"},
++  {866, "866"},
++  {874, "ISO-IR-166"},
++  {878, "KOI8-R"},
++  {896, "JISX0201-1976"},
++  {901, "ISO-8859-13"},
++  {912, "ISO-8859-2"},
++  {913, "ISO-8859-3"},
++  {914, "ISO-8859-4"},
++  {915, "CYRILLIC"},
++  {920, "ISO-8859-9"},
++  {923, "ISO-8859-15"},
++  {943, "MS_KANJI"},
++  {954, "EUC-JP"},
++  {964, "EUC-TW"},
++  {970, "EUC-KR"},
++  {1051, "HP-ROMAN8"},
++  {1089, "ARABIC"},
++  {1129, "VISCII"},
++  {1168, "KOI8-U"},
++  {1200, "ISO-10646-UCS-2"},
++  {1202, "UTF-16LE"},
++  {1204, "UCS-2BE"},
++  {1208, "UTF-8"},
++  {1232, "UTF-32BE"},
++  {1234, "UTF-32LE"},
++  {1236, "ISO-10646-UCS-4"},
++  {1250, "CP1250"},
++  {1251, "CP1251"},
++  {1252, "CP1252"},
++  {1253, "CP1253"},
++  {1254, "CP1254"},
++  {1255, "CP1255"},
++  {1256, "CP1256"},
++  {1257, "CP1257"},
++  {1275, "MAC"},
++  {1383, "CN-GB"},
++  {1386, "GBK"},
++  {1392, "GB18030"},
++  {62210, "HEBREW"}
++};
++
++static NAME2CP aName2CP[] = {
++  {"850", 850},
++  {"862", 862},
++  {"866", 866},
++  {"ANSI_X3.4-1968", 367},
++  {"ANSI_X3.4-1986", 367},
++  {"ARABIC", 1089},
++  {"ASCII", 367},
++  {"ASMO-708", 1089},
++  {"CN-GB", 1383},
++  {"CP1250", 1250},
++  {"CP1251", 1251},
++  {"CP1252", 1252},
++  {"CP1253", 1253},
++  {"CP1254", 1254},
++  {"CP1255", 1255},
++  {"CP1256", 1256},
++  {"CP1257", 1257},
++  {"CP367", 367},
++  {"CP819", 819},
++  {"CP850", 850},
++  {"CP862", 862},
++  {"CP866", 866},
++  {"CP936", 1386},
++  {"CSASCII", 367},
++  {"CSEUCKR", 970},
++  {"CSEUCPKDFMTJAPANESE", 954},
++  {"CSEUCTW", 964},
++  {"CSGB2312", 1383},
++  {"CSHALFWIDTHKATAKANA", 896},
++  {"CSHPROMAN8", 1051},
++  {"CSIBM866", 866},
++  {"CSISOLATIN1", 819},
++  {"CSISOLATIN2", 912},
++  {"CSISOLATIN3", 913},
++  {"CSISOLATIN4", 914},
++  {"CSISOLATIN5", 920},
++  {"CSISOLATINARABIC", 1089},
++  {"CSISOLATINCYRILLIC", 915},
++  {"CSISOLATINGREEK", 813},
++  {"CSISOLATINHEBREW", 62210},
++  {"CSKOI8R", 878},
++  {"CSKSC56011987", 970},
++  {"CSMACINTOSH", 1275},
++  {"CSPC850MULTILINGUAL", 850},
++  {"CSPC862LATINHEBREW", 862},
++  {"CSSHIFTJIS", 943},
++  {"CSUCS4", 1236},
++  {"CSUNICODE", 1200},
++  {"CSUNICODE11", 1204},
++  {"CSVISCII", 1129},
++  {"CYRILLIC", 915},
++  {"ECMA-114", 1089},
++  {"ECMA-118", 813},
++  {"ELOT_928", 813},
++  {"EUC-CN", 1383},
++  {"EUC-JP", 954},
++  {"EUC-KR", 970},
++  {"EUC-TW", 964},
++  {"EUCCN", 1383},
++  {"EUCJP", 954},
++  {"EUCKR", 970},
++  {"EUCTW", 964},
++  {"EXTENDED_UNIX_CODE_PACKED_FORMAT_FOR_JAPANESE", 954},
++  {"GB18030", 1392},
++  {"GB2312", 1383},
++  {"GBK", 1386},
++  {"GREEK", 813},
++  {"GREEK8", 813},
++  {"HEBREW", 62210},
++  {"HP-ROMAN8", 1051},
++  {"IBM367", 367},
++  {"IBM819", 819},
++  {"IBM850", 850},
++  {"IBM862", 862},
++  {"IBM866", 866},
++  {"ISO-10646-UCS-2", 1200},
++  {"ISO-10646-UCS-4", 1236},
++  {"ISO-8859-1", 819},
++  {"ISO-8859-13", 901},
++  {"ISO-8859-15", 923},
++  {"ISO-8859-2", 912},
++  {"ISO-8859-3", 913},
++  {"ISO-8859-4", 914},
++  {"ISO-8859-5", 915},
++  {"ISO-8859-6", 1089},
++  {"ISO-8859-7", 813},
++  {"ISO-8859-8", 62210},
++  {"ISO-8859-9", 920},
++  {"ISO-IR-100", 819},
++  {"ISO-IR-101", 912},
++  {"ISO-IR-109", 913},
++  {"ISO-IR-110", 914},
++  {"ISO-IR-126", 813},
++  {"ISO-IR-127", 1089},
++  {"ISO-IR-138", 62210},
++  {"ISO-IR-144", 915},
++  {"ISO-IR-148", 920},
++  {"ISO-IR-149", 970},
++  {"ISO-IR-166", 874},
++  {"ISO-IR-179", 901},
++  {"ISO-IR-203", 923},
++  {"ISO-IR-6", 367},
++  {"ISO646-US", 367},
++  {"ISO8859-1", 819},
++  {"ISO8859-13", 901},
++  {"ISO8859-15", 923},
++  {"ISO8859-2", 912},
++  {"ISO8859-3", 913},
++  {"ISO8859-4", 914},
++  {"ISO8859-5", 915},
++  {"ISO8859-6", 1089},
++  {"ISO8859-7", 813},
++  {"ISO8859-8", 62210},
++  {"ISO8859-9", 920},
++  {"ISO_646.IRV:1991", 367},
++  {"ISO_8859-1", 819},
++  {"ISO_8859-13", 901},
++  {"ISO_8859-15", 923},
++  {"ISO_8859-15:1998", 923},
++  {"ISO_8859-1:1987", 819},
++  {"ISO_8859-2", 912},
++  {"ISO_8859-2:1987", 912},
++  {"ISO_8859-3", 913},
++  {"ISO_8859-3:1988", 913},
++  {"ISO_8859-4", 914},
++  {"ISO_8859-4:1988", 914},
++  {"ISO_8859-5", 915},
++  {"ISO_8859-5:1988", 915},
++  {"ISO_8859-6", 1089},
++  {"ISO_8859-6:1987", 1089},
++  {"ISO_8859-7", 813},
++  {"ISO_8859-7:1987", 813},
++  {"ISO_8859-7:2003", 813},
++  {"ISO_8859-8", 62210},
++  {"ISO_8859-8:1988", 62210},
++  {"ISO_8859-9", 920},
++  {"ISO_8859-9:1989", 920},
++  {"JISX0201-1976", 896},
++  {"JIS_X0201", 896},
++  {"KOI8-R", 878},
++  {"KOI8-U", 1168},
++  {"KOREAN", 970},
++  {"KSC_5601", 970},
++  {"KS_C_5601-1987", 970},
++  {"KS_C_5601-1989", 970},
++  {"L1", 819},
++  {"L2", 912},
++  {"L3", 913},
++  {"L4", 914},
++  {"L5", 920},
++  {"L7", 901},
++  {"LATIN-9", 923},
++  {"LATIN1", 819},
++  {"LATIN2", 912},
++  {"LATIN3", 913},
++  {"LATIN4", 914},
++  {"LATIN5", 920},
++  {"LATIN7", 901},
++  {"MAC", 1275},
++  {"MACINTOSH", 1275},
++  {"MACROMAN", 1275},
++  {"MS-ANSI", 1252},
++  {"MS-ARAB", 1256},
++  {"MS-CYRL", 1251},
++  {"MS-EE", 1250},
++  {"MS-GREEK", 1253},
++  {"MS-HEBR", 1255},
++  {"MS-TURK", 1254},
++  {"MS936", 1386},
++  {"MS_KANJI", 943},
++  {"R8", 1051},
++  {"ROMAN8", 1051},
++  {"SHIFT-JIS", 943},
++  {"SHIFT_JIS", 943},
++  {"SJIS", 943},
++  {"TIS-620", 874},
++  {"TIS620", 874},
++  {"TIS620-0", 874},
++  {"TIS620.2529-1", 874},
++  {"TIS620.2533-0", 874},
++  {"TIS620.2533-1", 874},
++  {"UCS-2", 1200},
++  {"UCS-2BE", 1204},
++  {"UCS-4", 1236},
++  {"UNICODE-1-1", 1204},
++  {"UNICODEBIG", 1204},
++  {"US", 367},
++  {"US-ASCII", 367},
++  {"UTF-16", 1204},
++  {"UTF-16BE", 1200},
++  {"UTF-16LE", 1202},
++  {"UTF-32", 1236},
++  {"UTF-32BE", 1232},
++  {"UTF-32LE", 1234},
++  {"UTF-8", 1208},
++  {"VISCII", 1129},
++  {"VISCII1.1-1", 1129},
++  {"WINBALTRIM", 1257},
++  {"WINDOWS-1250", 1250},
++  {"WINDOWS-1251", 1251},
++  {"WINDOWS-1252", 1252},
++  {"WINDOWS-1253", 1253},
++  {"WINDOWS-1254", 1254},
++  {"WINDOWS-1255", 1255},
++  {"WINDOWS-1256", 1256},
++  {"WINDOWS-1257", 1257},
++  {"WINDOWS-936", 1386},
++  {"X0201", 896}
++};
++
++char *os2cpToName(unsigned long cp)
++{
++    ULONG ulLo = 0;
++    ULONG ulHi = (sizeof(aCP2Name) / sizeof(struct _CP2NAME)) - 1;
++    ULONG ulNext;
++    LONG  lFound = -1;
++
++    if (cp == SYSTEM_CP) {
++        ULONG aulCP[3];
++        ULONG cCP;
++        if (DosQueryCp(sizeof(aulCP), aulCP, &cCP) != NO_ERROR) {
++            return NULL;
++        }
++        cp = aulCP[0];
++    }
++
++    if (aCP2Name[0].ulCode > cp || aCP2Name[ulHi].ulCode < cp) {
++        return NULL;
++    }
++    if (aCP2Name[0].ulCode == cp) {
++        return aCP2Name[0].pszName;
++    }
++    if (aCP2Name[ulHi].ulCode == cp) {
++        return aCP2Name[ulHi].pszName;
++    }
++
++    while ((ulHi - ulLo) > 1) {
++        ulNext = (ulLo + ulHi) / 2;
++
++        if (aCP2Name[ulNext].ulCode < cp) {
++            ulLo = ulNext;
++        } else if (aCP2Name[ulNext].ulCode > cp) {
++            ulHi = ulNext;
++        } else {
++            lFound = ulNext;
++            break;
++        }
++    }
++
++    return (lFound == -1)? NULL : aCP2Name[lFound].pszName;
++}
++
++unsigned long os2cpFromName(char *cp)
++{
++    ULONG ulLo = 0;
++    ULONG ulHi = (sizeof(aName2CP) / sizeof(struct _NAME2CP)) - 1;
++    ULONG ulNext;
++    LONG  lFound = -1;
++    LONG  lCmp;
++    PCHAR pcEnd;
++    CHAR  acBuf[64];
++
++    if (!cp) {
++        ULONG aulCP[3];
++        ULONG cCP;
++        return (DosQueryCp(sizeof(aulCP), aulCP, &cCP) != NO_ERROR)? 0 : aulCP[0];
++    }
++
++    while (SDL_isspace((unsigned char) *cp)) {
++        cp++;
++    }
++
++    pcEnd = SDL_strchr(cp, ' ');
++    if (!pcEnd) {
++        pcEnd = SDL_strchr(cp, '\0');
++    }
++    ulNext = pcEnd - cp;
++    if (ulNext >= sizeof(acBuf)) {
++        return 0;
++    }
++
++    SDL_memcpy(acBuf, cp, ulNext);
++    acBuf[ulNext] = '\0';
++    SDL_strupr(acBuf);
++
++    lCmp = SDL_strcmp(aName2CP[0].pszName, acBuf);
++    if (lCmp > 0) {
++        return 0;
++    }
++    if (lCmp == 0) {
++        return aName2CP[0].ulCode;
++    }
++
++    lCmp = SDL_strcmp(aName2CP[ulHi].pszName, acBuf);
++    if (lCmp < 0) {
++        return 0;
++    }
++    if (lCmp == 0) {
++        return aName2CP[ulHi].ulCode;
++    }
++
++    while ((ulHi - ulLo) > 1) {
++        ulNext = (ulLo + ulHi) / 2;
++
++        lCmp = SDL_strcmp(aName2CP[ulNext].pszName, acBuf);
++        if (lCmp < 0) {
++            ulLo = ulNext;
++        } else if (lCmp > 0) {
++            ulHi = ulNext;
++        } else {
++            lFound = ulNext;
++            break;
++        }
++    }
++
++    return (lFound == -1)? 0 : aName2CP[lFound].ulCode;
++}
++
++/* vi: set ts=4 sw=4 expandtab: */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2cp.h sdl3/src/core/os2/geniconv/os2cp.h
+--- upstream-sdl3/src/core/os2/geniconv/os2cp.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/geniconv/os2cp.h	2026-12-25 16:08:55.471266800 -0500
+@@ -0,0 +1,32 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++#ifndef OS2CP_H
++#define OS2CP_H 1
++
++#define SYSTEM_CP	0
++
++char *os2cpToName(unsigned long cp);
++unsigned long os2cpFromName(char *cp);
++
++#endif /* OS2CP_H */
++
++/* vi: set ts=4 sw=4 expandtab: */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2iconv.c sdl3/src/core/os2/geniconv/os2iconv.c
+--- upstream-sdl3/src/core/os2/geniconv/os2iconv.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/geniconv/os2iconv.c	2026-12-25 16:08:55.441242200 -0500
+@@ -0,0 +1,286 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++/*
++   Implementation iconv via OS/2 conversion objects API.
++
++   Andrey Vasilkin.
++*/
++
++#define ICONV_THREAD_SAFE 1
++
++#include "geniconv.h"
++#define _ULS_CALLCONV_
++#define CALLCONV _System
++#include <uconv.h>
++#ifdef ICONV_THREAD_SAFE
++#define INCL_DOSSEMAPHORES
++#define INCL_DOSERRORS
++#include <os2.h>
++#endif
++
++#include "os2cp.h"
++
++#ifndef GENICONV_STANDALONE
++#include "../../../SDL_internal.h"
++#else
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#if !defined(min)
++#define min(a, b) (((a) < (b)) ? (a) : (b))
++#endif
++#define SDL_min   min
++#define SDL_strcasecmp stricmp
++#define SDL_snprintf _snprintf
++#define SDL_malloc malloc
++#define SDL_free free
++#define SDL_memcpy memcpy
++#endif
++
++#define MAX_CP_NAME_LEN 64
++
++typedef struct iuconv_obj {
++  UconvObject	uo_tocode;
++  UconvObject	uo_fromcode;
++  int		buf_len;
++  UniChar	*buf;
++#ifdef ICONV_THREAD_SAFE
++  HMTX		hMtx;
++#endif
++} iuconv_obj;
++
++
++static int _createUconvObj(const char *code, UconvObject *uobj)
++{
++    UniChar uc_code[MAX_CP_NAME_LEN];
++    int i;
++    const unsigned char *ch =
++         (const unsigned char *)code;
++
++    if (!code)
++        uc_code[0] = 0;
++    else {
++        for (i = 0; i < MAX_CP_NAME_LEN; i++) {
++            uc_code[i] = (unsigned short)*ch;
++            if (! (*ch))
++                break;
++            ch++;
++        }
++    }
++
++    return UniCreateUconvObject(uc_code, uobj);
++}
++
++static int uconv_open(const char *code, UconvObject *uobj)
++{
++    int rc;
++
++    if (!SDL_strcasecmp(code, "UTF-16")) {
++        *uobj = NULL;
++        return ULS_SUCCESS;
++    }
++
++    rc = _createUconvObj(code, uobj);
++    if (rc != ULS_SUCCESS) {
++        unsigned long cp = os2cpFromName((char *)code);
++        char cp_name[16];
++        if (cp != 0 && SDL_snprintf(cp_name, sizeof(cp_name), "IBM-%u", cp) > 0) {
++            rc = _createUconvObj(cp_name, uobj);
++        }
++    }
++
++    return rc;
++}
++
++
++iconv_t _System os2_iconv_open(const char* tocode, const char* fromcode)
++{
++    UconvObject uo_tocode;
++    UconvObject uo_fromcode;
++    int rc;
++    iuconv_obj *iuobj;
++
++    if (!tocode) {
++        tocode = "";
++    }
++    if (!fromcode) {
++        fromcode = "";
++    }
++
++    if (SDL_strcasecmp(tocode, fromcode) != 0) {
++        rc = uconv_open(fromcode, &uo_fromcode);
++        if (rc != ULS_SUCCESS) {
++            errno = EINVAL;
++            return (iconv_t)(-1);
++        }
++        rc = uconv_open(tocode, &uo_tocode);
++        if (rc != ULS_SUCCESS) {
++            UniFreeUconvObject(uo_fromcode);
++            errno = EINVAL;
++            return (iconv_t)(-1);
++        }
++    } else {
++        uo_tocode = NULL;
++        uo_fromcode = NULL;
++    }
++
++    iuobj = (iuconv_obj *) SDL_malloc(sizeof(iuconv_obj));
++    iuobj->uo_tocode = uo_tocode;
++    iuobj->uo_fromcode = uo_fromcode;
++    iuobj->buf_len = 0;
++    iuobj->buf = NULL;
++#ifdef ICONV_THREAD_SAFE
++    DosCreateMutexSem(NULL, &iuobj->hMtx, 0, FALSE);
++#endif
++
++    return iuobj;
++}
++
++size_t _System os2_iconv(iconv_t cd,
++                         char **inbuf,  size_t *inbytesleft ,
++                         char **outbuf, size_t *outbytesleft)
++{
++    UconvObject uo_tocode = ((iuconv_obj *)(cd))->uo_tocode;
++    UconvObject uo_fromcode = ((iuconv_obj *)(cd))->uo_fromcode;
++    size_t nonIdenticalConv = 0;
++    UniChar *uc_buf;
++    size_t uc_buf_len;
++    UniChar **uc_str;
++    size_t *uc_str_len;
++    int rc;
++    size_t ret = (size_t)(-1);
++
++    if (!uo_tocode && !uo_fromcode) {
++        uc_buf_len = SDL_min(*inbytesleft, *outbytesleft);
++        SDL_memcpy(*outbuf, *inbuf, uc_buf_len);
++        *inbytesleft -= uc_buf_len;
++        *outbytesleft -= uc_buf_len;
++        outbuf += uc_buf_len;
++        inbuf += uc_buf_len;
++        return uc_buf_len;
++    }
++
++#ifdef ICONV_THREAD_SAFE
++    DosRequestMutexSem(((iuconv_obj *)(cd))->hMtx, SEM_INDEFINITE_WAIT);
++#endif
++
++    if (uo_tocode && uo_fromcode && (((iuconv_obj *)cd)->buf_len >> 1) < *inbytesleft) {
++        if (((iuconv_obj *)cd)->buf != NULL) {
++            SDL_free(((iuconv_obj *)cd)->buf);
++        }
++        ((iuconv_obj *)cd)->buf_len = *inbytesleft << 1;
++        ((iuconv_obj *)cd)->buf = (UniChar *) SDL_malloc(((iuconv_obj *)cd)->buf_len);
++    }
++
++    if (uo_fromcode) {
++        if (uo_tocode) {
++            uc_buf = ((iuconv_obj *)cd)->buf;
++            uc_buf_len = ((iuconv_obj *)cd)->buf_len;
++            uc_str = &uc_buf;
++        } else {
++            uc_str = (UniChar **)outbuf;
++            uc_buf_len = *outbytesleft;
++        }
++        uc_buf_len = uc_buf_len >> 1;
++        uc_str_len = &uc_buf_len;
++        rc = UniUconvToUcs(uo_fromcode, (void **)inbuf, inbytesleft,
++                           uc_str, uc_str_len, &nonIdenticalConv);
++        uc_buf_len = uc_buf_len << 1;
++        if (!uo_tocode) {
++            *outbytesleft = uc_buf_len;
++        }
++
++        if (rc != ULS_SUCCESS) {
++            errno = EILSEQ;
++            goto done;
++        } else if (*inbytesleft && !*uc_str_len) {
++            errno = E2BIG;
++            goto done;
++        }
++
++        if (!uo_tocode) {
++            return nonIdenticalConv;
++        }
++
++        uc_buf = ((iuconv_obj *)cd)->buf;
++        uc_buf_len = ((iuconv_obj *)cd)->buf_len - uc_buf_len;
++        uc_str = &uc_buf;
++        uc_str_len = &uc_buf_len;
++    } else {
++        uc_str = (UniChar **)inbuf;
++        uc_str_len = inbytesleft;
++    }
++
++    *uc_str_len = *uc_str_len>>1;
++    rc = UniUconvFromUcs(uo_tocode, uc_str, uc_str_len, (void **)outbuf,
++                         outbytesleft, &nonIdenticalConv);
++    if (rc != ULS_SUCCESS) {
++        switch (rc) {
++        case ULS_BUFFERFULL:
++            errno = E2BIG;
++            break;
++        case ULS_ILLEGALSEQUENCE:
++            errno = EILSEQ;
++            break;
++        case ULS_INVALID:
++            errno = EINVAL;
++            break;
++        }
++        goto done;
++    } else if (*uc_str_len && !*outbytesleft) {
++        errno = E2BIG;
++        goto done;
++    }
++
++    ret = nonIdenticalConv;
++
++done:
++
++#ifdef ICONV_THREAD_SAFE
++    DosReleaseMutexSem(((iuconv_obj *)cd)->hMtx);
++#endif
++    return ret;
++}
++
++int _System os2_iconv_close(iconv_t cd)
++{
++    if (!cd) return 0;
++
++#ifdef ICONV_THREAD_SAFE
++    DosCloseMutexSem(((iuconv_obj *)cd)->hMtx);
++#endif
++    if (((iuconv_obj *)cd)->uo_tocode != NULL) {
++        UniFreeUconvObject(((iuconv_obj *)cd)->uo_tocode);
++    }
++    if (((iuconv_obj *)cd)->uo_fromcode != NULL) {
++        UniFreeUconvObject(((iuconv_obj *)cd)->uo_fromcode);
++    }
++
++    if (((iuconv_obj *)cd)->buf != NULL) {
++        SDL_free(((iuconv_obj *)cd)->buf);
++    }
++    SDL_free(cd);
++
++    return 0;
++}
++
++/* vi: set ts=4 sw=4 expandtab: */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/sys2utf8.c sdl3/src/core/os2/geniconv/sys2utf8.c
+--- upstream-sdl3/src/core/os2/geniconv/sys2utf8.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/core/os2/geniconv/sys2utf8.c	2026-12-25 16:08:55.448077200 -0500
+@@ -0,0 +1,119 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++#include "geniconv.h"
++
++#ifndef GENICONV_STANDALONE
++#include "../../../SDL_internal.h"
++#else
++#include <stdlib.h>
++#define SDL_malloc malloc
++#define SDL_realloc realloc
++#define SDL_free free
++#endif
++
++int StrUTF8(int to_utf8, char *dst, int c_dst, char *src, int c_src)
++{
++    size_t  rc;
++    char   *dststart = dst;
++    iconv_t cd;
++    char   *tocp, *fromcp;
++    int     err = 0;
++
++    if (c_dst < 4) {
++        return -1;
++    }
++
++    if (to_utf8) {
++        tocp   = "UTF-8";
++        fromcp = "";
++    } else {
++        tocp   = "";
++        fromcp = "UTF-8";
++    }
++
++    cd = iconv_open(tocp, fromcp);
++    if (cd == (iconv_t)-1) {
++        return -1;
++    }
++
++    while (c_src > 0) {
++        rc = iconv(cd, &src, (size_t *)&c_src, &dst, (size_t *)&c_dst);
++        if (rc == (size_t)-1) {
++            if (errno == EILSEQ) {
++                /* Try to skip invalid character */
++                src++;
++                c_src--;
++                continue;
++            }
++
++            err = 1;
++            break;
++        }
++    }
++
++    iconv_close(cd);
++
++    /* Write trailing ZERO (1 byte for UTF-8, 2 bytes for the system cp) */
++    if (to_utf8) {
++        if (c_dst < 1) {
++            dst--;
++            err = 1;    /* The destination buffer overflow */
++        }
++        *dst = '\0';
++    } else {
++        if (c_dst < 2) {
++            dst -= (c_dst == 0) ? 2 : 1;
++            err = 1;    /* The destination buffer overflow */
++        }
++        *((short *)dst) = '\0';
++    }
++
++    return (err) ? -1 : (dst - dststart);
++}
++
++char *StrUTF8New(int to_utf8, char *str, int c_str)
++{
++    int   c_newstr = (((c_str > 4) ? c_str : 4) + 1) * 2;
++    char *  newstr = (char *) SDL_malloc(c_newstr);
++
++    if (!newstr) {
++        return NULL;
++    }
++
++    c_newstr = StrUTF8(to_utf8, newstr, c_newstr, str, c_str);
++    if (c_newstr != -1) {
++        str = (char *) SDL_realloc(newstr, c_newstr + ((to_utf8) ? 1 : sizeof(short)));
++        if (str) {
++            return str;
++        }
++    }
++
++    SDL_free(newstr);
++    return NULL;
++}
++
++void StrUTF8Free(char *str)
++{
++    SDL_free(str);
++}
++
++/* vi: set ts=4 sw=4 expandtab: */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/dynapi/SDL_dynapi.h sdl3/src/dynapi/SDL_dynapi.h
+--- upstream-sdl3/src/dynapi/SDL_dynapi.h	2026-12-25 16:06:16.208651700 -0500
++++ sdl3/src/dynapi/SDL_dynapi.h	2026-12-25 16:28:09.544707400 -0500
+@@ -55,6 +55,8 @@
+ #define SDL_DYNAMIC_API 0
+ #elif defined(SDL_PLATFORM_PSP) && SDL_PLATFORM_PSP
+ #define SDL_DYNAMIC_API 0
++#elif defined(SDL_PLATFORM_OS2) // OS/2 port: no dynapi (symbols are exported through sdl3.def).
++#define SDL_DYNAMIC_API 0
+ #elif defined(SDL_PLATFORM_RISCOS) // probably not useful on RISC OS, since dlopen() can't be used when using static linking.
+ #define SDL_DYNAMIC_API 0
+ #elif defined(__clang_analyzer__) || defined(__INTELLISENSE__) || defined(SDL_THREAD_SAFETY_ANALYSIS) || defined(__RESHARPER__)
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/filesystem/os2/SDL_sysfilesystem.c sdl3/src/filesystem/os2/SDL_sysfilesystem.c
+--- upstream-sdl3/src/filesystem/os2/SDL_sysfilesystem.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/filesystem/os2/SDL_sysfilesystem.c	2026-12-25 16:09:52.385838000 -0500
+@@ -0,0 +1,168 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_FILESYSTEM_OS2
++
++// System dependent filesystem routines (OS/2). Based on the SDL2 OS/2 port.
++// Directory enumeration, stat, rename, copy ... come from filesystem/posix (kLIBC).
++
++#include "../SDL_sysfilesystem.h"
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_DOSFILEMGR
++#define INCL_DOSPROCESS
++#define INCL_DOSMODULEMGR
++#define INCL_DOSERRORS
++#include <os2.h>
++
++static bool GetExePath(char *buf, size_t buflen)
++{
++    PTIB tib;
++    PPIB pib;
++    ULONG ulRC = DosGetInfoBlocks(&tib, &pib);
++
++    if (ulRC != NO_ERROR) {
++        return SDL_SetError("Can't get process information block (E%u)", (unsigned)ulRC);
++    }
++    ulRC = DosQueryModuleName(pib->pib_hmte, (ULONG)buflen, buf);
++    if (ulRC != NO_ERROR) {
++        return SDL_SetError("Can't query the module name (E%u)", (unsigned)ulRC);
++    }
++    return true;
++}
++
++char *SDL_SYS_GetBasePath(void)
++{
++    CHAR acBuf[CCHMAXPATH];
++    char *pcEnd;
++
++    if (!GetExePath(acBuf, sizeof(acBuf))) {
++        return NULL;
++    }
++
++    pcEnd = SDL_strrchr(acBuf, '\\');
++    if (pcEnd) {
++        pcEnd[1] = '\0';
++    } else if (acBuf[1] == ':') { // e.g. "C:FOO"
++        acBuf[2] = '\0';
++    } else {
++        SDL_SetError("No path in module name");
++        return NULL;
++    }
++
++    return OS2_SysToUTF8(acBuf);
++}
++
++char *SDL_SYS_GetExeName(void)
++{
++    CHAR acBuf[CCHMAXPATH];
++    const char *name;
++
++    if (!GetExePath(acBuf, sizeof(acBuf))) {
++        return NULL;
++    }
++    name = SDL_strrchr(acBuf, '\\');
++    name = name ? name + 1 : acBuf;
++    return OS2_SysToUTF8(name);
++}
++
++char *SDL_SYS_GetPrefPath(const char *org, const char *app)
++{
++    const char *pszPath;
++    char acBuf[CCHMAXPATH];
++    char *pszOrg = NULL, *pszApp;
++    int lPos;
++
++    pszPath = SDL_getenv("HOME");
++    if (!pszPath) {
++        pszPath = SDL_getenv("ETC");
++        if (!pszPath) {
++            SDL_SetError("HOME or ETC environment not set");
++            return NULL;
++        }
++    }
++
++    if (!org || !*org) {
++        lPos = SDL_snprintf(acBuf, sizeof(acBuf) - 1, "%s", pszPath);
++    } else {
++        pszOrg = OS2_UTF8ToSys(org);
++        if (!pszOrg) {
++            return NULL;
++        }
++        lPos = SDL_snprintf(acBuf, sizeof(acBuf) - 1, "%s\\%s", pszPath, pszOrg);
++        SDL_free(pszOrg);
++    }
++    if (lPos < 0 || lPos >= (int)sizeof(acBuf) - 1) {
++        SDL_SetError("Preference path is too long");
++        return NULL;
++    }
++    DosCreateDir(acBuf, NULL);
++
++    pszApp = OS2_UTF8ToSys(app);
++    if (!pszApp) {
++        return NULL;
++    }
++    {
++        const int n = SDL_snprintf(&acBuf[lPos], sizeof(acBuf) - lPos - 2, "\\%s", pszApp);
++        SDL_free(pszApp);
++        if (n < 0 || n >= (int)sizeof(acBuf) - lPos - 2) {
++            SDL_SetError("Preference path is too long");
++            return NULL;
++        }
++        lPos += n;
++    }
++    DosCreateDir(acBuf, NULL);
++    acBuf[lPos] = '\\';
++    acBuf[lPos + 1] = '\0';
++
++    return OS2_SysToUTF8(acBuf);
++}
++
++char *SDL_SYS_GetUserFolder(SDL_Folder folder)
++{
++    const char *home;
++    char *result;
++    size_t len;
++
++    // OS/2 has no per-user "Documents", "Music" ... folders: only HOME is meaningful.
++    if (folder != SDL_FOLDER_HOME) {
++        SDL_SetError("OS/2 has no standard user folder for this request");
++        return NULL;
++    }
++    home = SDL_getenv("HOME");
++    if (!home) {
++        SDL_SetError("No HOME environment variable available");
++        return NULL;
++    }
++    len = SDL_strlen(home);
++    result = (char *)SDL_malloc(len + 2);
++    if (result) {
++        SDL_memcpy(result, home, len);
++        if (len == 0 || (result[len - 1] != '\\' && result[len - 1] != '/')) {
++            result[len++] = '\\';
++        }
++        result[len] = '\0';
++    }
++    return result;
++}
++
++#endif // SDL_FILESYSTEM_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/SDL_joystick.c sdl3/src/joystick/SDL_joystick.c
+--- upstream-sdl3/src/joystick/SDL_joystick.c	2026-12-25 16:06:16.583761300 -0500
++++ sdl3/src/joystick/SDL_joystick.c	2026-12-25 20:39:07.577315200 -0500
+@@ -106,6 +106,9 @@
+ #ifdef SDL_JOYSTICK_N3DS
+     &SDL_N3DS_JoystickDriver,
+ #endif
++#ifdef SDL_JOYSTICK_OS2
++    &SDL_OS2_JoystickDriver,
++#endif
+ #if defined(SDL_JOYSTICK_DUMMY) || defined(SDL_JOYSTICK_DISABLED)
+     &SDL_DUMMY_JoystickDriver
+ #endif
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/SDL_sysjoystick.h sdl3/src/joystick/SDL_sysjoystick.h
+--- upstream-sdl3/src/joystick/SDL_sysjoystick.h	2026-12-25 16:06:16.586247200 -0500
++++ sdl3/src/joystick/SDL_sysjoystick.h	2026-12-25 20:39:07.578317100 -0500
+@@ -248,6 +248,7 @@
+ extern SDL_JoystickDriver SDL_BSD_JoystickDriver;
+ extern SDL_JoystickDriver SDL_DARWIN_JoystickDriver;
+ extern SDL_JoystickDriver SDL_DUMMY_JoystickDriver;
++extern SDL_JoystickDriver SDL_OS2_JoystickDriver;
+ extern SDL_JoystickDriver SDL_EMSCRIPTEN_JoystickDriver;
+ extern SDL_JoystickDriver SDL_HAIKU_JoystickDriver;
+ extern SDL_JoystickDriver SDL_HIDAPI_JoystickDriver;
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/os2/SDL_os2joystick.c sdl3/src/joystick/os2/SDL_os2joystick.c
+--- upstream-sdl3/src/joystick/os2/SDL_os2joystick.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/joystick/os2/SDL_os2joystick.c	2026-12-25 20:39:07.471184600 -0500
+@@ -0,0 +1,476 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_JOYSTICK_OS2
++
++/* OS/2 joystick driver for the GAME$ device (IBM GAMEDD.SYS), including the virtual game port
++ * that GAMEPAD.SYS provides for USB pads.  Based on the SDL2 driver contributed by Daniel Caetano. */
++
++#define INCL_DOS
++#define INCL_DOSDEVIOCTL
++#define INCL_DOSERRORS
++#include <os2.h>
++
++#include "../SDL_sysjoystick.h"
++#include "../SDL_joystick_c.h"
++
++#define GAME_GET_VERSION    0x01
++#define GAME_GET_PARMS      0x02
++#define GAME_GET_CALIB      0x04
++#define GAME_GET_STATUS     0x10
++#define IOCTL_CAT_USER      0x80
++#define GAME_PORT_GET       0x20
++#define GAME_PORT_RESET     0x60
++
++#pragma pack(push, 1)
++typedef struct
++{
++    USHORT uJs_AxCnt, uJs_AyCnt, uJs_BxCnt, uJs_ByCnt;
++    USHORT usJs_ButtonA1Cnt, usJs_ButtonA2Cnt, usJs_ButtonB1Cnt, usJs_ButtonB2Cnt;
++    UCHAR  ucJs_JoyStickMask;   // mask of connected joystick pots
++    UCHAR  ucJs_ButtonStatus;
++    ULONG  ulJs_Ticks;
++} GAME_PORT_STRUCT;
++
++typedef struct { USHORT useA, useB, mode, format, sampDiv, scale, res1, res2; } GAME_PARM_STRUCT;
++typedef struct { SHORT lower, centre, upper; } GAME_3POS_STRUCT;
++typedef struct { GAME_3POS_STRUCT axis[4]; } GAME_CALIB_STRUCT;    // Ax, Ay, Bx, By
++typedef struct { SHORT Ax, Ay, Bx, By; USHORT butMask, b1cnt, b2cnt, b3cnt, b4cnt; } GAME_STATUS_STRUCT;
++#pragma pack(pop)
++
++/* The IOCtl buffers live in one block of low memory: the 16-bit driver must not be handed
++ * pointers above 512 MB. */
++typedef union
++{
++    ULONG              ulVersion;
++    GAME_PARM_STRUCT   parms;
++    GAME_CALIB_STRUCT  calib;
++    GAME_PORT_STRUCT   port;
++    GAME_STATUS_STRUCT status;
++    UCHAR              ucMask;
++} GAME_IOBUF;
++
++#define MAX_JOYSTICKS   2
++#define MAX_AXES        4
++#define MAX_BUTTONS     8
++#define MAX_JOYNAME     128
++
++typedef struct
++{
++    int  port;                  // 0 = game port joystick A, 1 = joystick B
++    int  axes, buttons;
++    char name[MAX_JOYNAME];
++    SDL_JoystickID instance_id;
++    GAME_3POS_STRUCT cal[MAX_AXES];
++    int  buttoncalc[4];         // thresholds for buttons 5..8 built from axes 3 and 4
++} OS2_Joystick;
++
++static OS2_Joystick OS2_Joysticks[MAX_JOYSTICKS];
++static int OS2_NumSticks = 0;
++static HFILE hGame = NULLHANDLE;
++static GAME_IOBUF *iobuf = NULL;
++
++struct joystick_hwdata
++{
++    OS2_Joystick *stick;
++};
++
++static APIRET OS2_GameIOCtl(ULONG func, ULONG size)
++{
++    ULONG len = size;
++
++    return DosDevIOCtl(hGame, IOCTL_CAT_USER, func, NULL, 0, NULL, iobuf, size, &len);
++}
++
++static void OS2_ClosePort(void)
++{
++    if (hGame != NULLHANDLE) {
++        DosClose(hGame);
++        hGame = NULLHANDLE;
++    }
++    if (iobuf) {
++        DosFreeMem(iobuf);
++        iobuf = NULL;
++    }
++}
++
++static bool OS2_OpenPort(void)
++{
++    ULONG action;
++
++    if (DosAllocMem((PPVOID)&iobuf, sizeof(GAME_IOBUF), PAG_COMMIT | PAG_READ | PAG_WRITE) != NO_ERROR) {
++        iobuf = NULL;
++        return false;
++    }
++    if (DosOpen((PSZ)"GAME$", &hGame, &action, 0, FILE_NORMAL, OPEN_ACTION_OPEN_IF_EXISTS,
++                OPEN_ACCESS_READONLY | OPEN_SHARE_DENYNONE, NULL) != NO_ERROR) {
++        hGame = NULLHANDLE;
++        OS2_ClosePort();
++        return false;
++    }
++    iobuf->ulVersion = 0;
++    if (OS2_GameIOCtl(GAME_GET_VERSION, sizeof(iobuf->ulVersion)) != NO_ERROR || iobuf->ulVersion < 0x20) {
++        OS2_ClosePort();        // IBM driver version 2.0 or newer is required
++        return false;
++    }
++    return true;
++}
++
++/* GAMEPAD$ exists when GAMEPAD.SYS emulates the game port for USB pads. */
++static bool OS2_HasVirtualPort(void)
++{
++    HFILE h = NULLHANDLE;
++    ULONG action;
++    APIRET rc = DosOpen((PSZ)"GAMEPAD$", &h, &action, 0, FILE_NORMAL, OPEN_ACTION_OPEN_IF_EXISTS,
++                        OPEN_ACCESS_READONLY | OPEN_SHARE_DENYNONE, NULL);
++
++    if (rc == NO_ERROR) {
++        DosClose(h);
++        return true;
++    }
++    return rc == ERROR_SHARING_VIOLATION || rc == ERROR_ACCESS_DENIED;
++}
++
++/* Which sticks have something connected (bit 0 = A, bit 1 = B).  Returns false where the
++ * driver cannot tell, as with the virtual port. */
++static bool OS2_ProbeSticks(int *present)
++{
++    ULONG plen = sizeof(iobuf->ucMask);
++    ULONG tick;
++    int i;
++
++    iobuf->ucMask = 0x0F;
++    if (DosDevIOCtl(hGame, IOCTL_CAT_USER, GAME_PORT_RESET, &iobuf->ucMask, sizeof(iobuf->ucMask),
++                    &plen, NULL, 0, NULL) != NO_ERROR ||
++        OS2_GameIOCtl(GAME_PORT_GET, sizeof(iobuf->port)) != NO_ERROR) {
++        return false;
++    }
++    tick = iobuf->port.ulJs_Ticks;
++    for (i = 0; i < 100 && iobuf->port.ulJs_Ticks == tick; i++) {   // wait for one sample
++        DosSleep(1);
++        if (OS2_GameIOCtl(GAME_PORT_GET, sizeof(iobuf->port)) != NO_ERROR) {
++            return false;
++        }
++    }
++    *present = ((iobuf->port.ucJs_JoyStickMask & 0x03) ? 1 : 0) |
++               ((iobuf->port.ucJs_JoyStickMask & 0x0C) ? 2 : 0);
++    return true;
++}
++
++/* SDL_OS2_JOYSTICK="name axes buttons" describes one custom device; the name may be quoted. */
++static bool OS2_ParseEnv(char *name, size_t namelen, int *axes, int *buttons)
++{
++    const char *env = SDL_getenv("SDL_OS2_JOYSTICK");
++    char stop = ' ';
++    size_t n = 0;
++    char *end;
++
++    if (!env) {
++        return false;
++    }
++    while (*env == ' ') {
++        env++;
++    }
++    if (*env == '\'' || *env == '"') {
++        stop = *env++;
++    }
++    while (*env && *env != stop) {
++        if (n + 1 < namelen) {
++            name[n++] = *env;
++        }
++        env++;
++    }
++    name[n] = '\0';
++    if (*env) {
++        env++;
++    }
++    *axes = (int)SDL_strtol(env, &end, 10);
++    *buttons = (int)SDL_strtol(end, NULL, 10);
++    return n > 0;
++}
++
++static void OS2_AddStick(int port, int axes, int buttons, const char *name, const GAME_3POS_STRUCT *cal)
++{
++    OS2_Joystick *stick = &OS2_Joysticks[OS2_NumSticks++];
++    int i;
++
++    SDL_zerop(stick);
++    stick->port = port;
++    stick->axes = axes;
++    stick->buttons = buttons;
++    if (name) {
++        SDL_strlcpy(stick->name, name, sizeof(stick->name));
++    } else {
++        SDL_snprintf(stick->name, sizeof(stick->name), "Default Joystick %c", 'A' + port);
++    }
++    for (i = 0; i < MAX_AXES; i++) {
++        stick->cal[i] = cal[(port == 1) ? 2 + (i & 1) : i];
++    }
++    stick->buttoncalc[0] = (cal[2].lower + cal[3].centre) / 2;
++    stick->buttoncalc[1] = (cal[3].lower + cal[3].centre) / 2;
++    stick->buttoncalc[2] = (cal[2].upper + cal[3].centre) / 2;
++    stick->buttoncalc[3] = (cal[3].upper + cal[3].centre) / 2;
++    stick->instance_id = SDL_GetNextObjectID();
++    SDL_PrivateJoystickAdded(stick->instance_id);
++}
++
++static bool OS2_JoystickInit(void)
++{
++    GAME_3POS_STRUCT cal[4];
++    char name[MAX_JOYNAME];
++    int present = 0, axes = 0, buttons = 0, i;
++
++    OS2_NumSticks = 0;
++    if (!OS2_OpenPort()) {
++        return true;            // no game driver: no joysticks
++    }
++    if (OS2_GameIOCtl(GAME_GET_PARMS, sizeof(iobuf->parms)) != NO_ERROR) {
++        OS2_ClosePort();
++        return true;
++    }
++    present = (iobuf->parms.useA ? 1 : 0) | (iobuf->parms.useB ? 2 : 0);
++
++    if (OS2_HasVirtualPort()) {
++        // USB pads deliver raw bytes; the calibration the emulation reports follows the stick.
++        for (i = 0; i < 4; i++) {
++            cal[i].lower = 0;
++            cal[i].centre = 128;
++            cal[i].upper = 255;
++        }
++    } else {
++        int probed;
++
++        if (OS2_GameIOCtl(GAME_GET_CALIB, sizeof(iobuf->calib)) != NO_ERROR) {
++            OS2_ClosePort();
++            return true;
++        }
++        SDL_memcpy(cal, iobuf->calib.axis, sizeof(cal));
++        if (OS2_ProbeSticks(&probed)) {
++            present &= probed;
++        }
++    }
++
++    if (!present) {
++        return true;
++    }
++
++    if (OS2_ParseEnv(name, sizeof(name), &axes, &buttons)) {
++        axes = SDL_clamp(axes, 0, MAX_AXES);
++        // Buttons 5..8 are read from axes 3 and 4, so only unused axes can provide them.
++        buttons = SDL_clamp(buttons, 0, MAX_BUTTONS - 2 * SDL_max(axes - 2, 0));
++        OS2_AddStick(0, axes, buttons, name, cal);
++    } else if (present == 3) {
++        OS2_AddStick(0, 4, 4, NULL, cal);
++        OS2_AddStick(1, 2, 2, NULL, cal);
++    } else if (present == 1) {
++        OS2_AddStick(0, 2, 4, NULL, cal);
++    } else {
++        OS2_AddStick(1, 2, 2, NULL, cal);
++    }
++    return true;
++}
++
++static int OS2_JoystickGetCount(void)
++{
++    return OS2_NumSticks;
++}
++
++static void OS2_JoystickDetect(void)
++{
++}
++
++static bool OS2_JoystickIsDevicePresent(Uint16 vendor_id, Uint16 product_id, Uint16 version, const char *name)
++{
++    return false;
++}
++
++static const char *OS2_JoystickGetDeviceName(int device_index)
++{
++    return OS2_Joysticks[device_index].name;
++}
++
++static const char *OS2_JoystickGetDevicePath(int device_index)
++{
++    return NULL;
++}
++
++static int OS2_JoystickGetDeviceSteamVirtualGamepadSlot(int device_index)
++{
++    return -1;
++}
++
++static int OS2_JoystickGetDevicePlayerIndex(int device_index)
++{
++    return -1;
++}
++
++static void OS2_JoystickSetDevicePlayerIndex(int device_index, int player_index)
++{
++}
++
++static SDL_GUID OS2_JoystickGetDeviceGUID(int device_index)
++{
++    return SDL_CreateJoystickGUIDForName(OS2_Joysticks[device_index].name);
++}
++
++static SDL_JoystickID OS2_JoystickGetDeviceInstanceID(int device_index)
++{
++    return OS2_Joysticks[device_index].instance_id;
++}
++
++static bool OS2_JoystickOpen(SDL_Joystick *joystick, int device_index)
++{
++    joystick->hwdata = (struct joystick_hwdata *)SDL_calloc(1, sizeof(*joystick->hwdata));
++    if (!joystick->hwdata) {
++        return false;
++    }
++    joystick->hwdata->stick = &OS2_Joysticks[device_index];
++    joystick->naxes = OS2_Joysticks[device_index].axes;
++    joystick->nbuttons = OS2_Joysticks[device_index].buttons;
++    return true;
++}
++
++static bool OS2_JoystickRumble(SDL_Joystick *joystick, Uint16 low_frequency_rumble, Uint16 high_frequency_rumble)
++{
++    return SDL_Unsupported();
++}
++
++static bool OS2_JoystickRumbleTriggers(SDL_Joystick *joystick, Uint16 left_rumble, Uint16 right_rumble)
++{
++    return SDL_Unsupported();
++}
++
++static bool OS2_JoystickSetLED(SDL_Joystick *joystick, Uint8 red, Uint8 green, Uint8 blue)
++{
++    return SDL_Unsupported();
++}
++
++static bool OS2_JoystickSendEffect(SDL_Joystick *joystick, const void *data, int size)
++{
++    return SDL_Unsupported();
++}
++
++static bool OS2_JoystickSetSensorsEnabled(SDL_Joystick *joystick, bool enabled)
++{
++    return SDL_Unsupported();
++}
++
++/* Scale the raw value into the SDL range, separately on each side of the centre. */
++static Sint16 OS2_ScaleAxis(int value, const GAME_3POS_STRUCT *cal)
++{
++    int delta = value - cal->centre;
++    int range = (delta < 0) ? (cal->centre - cal->lower) : (cal->upper - cal->centre);
++    int result;
++
++    if (range <= 0) {
++        return 0;
++    }
++    result = delta * ((delta < 0) ? 32768 : 32767) / range;
++    return (Sint16)SDL_clamp(result, SDL_JOYSTICK_AXIS_MIN, SDL_JOYSTICK_AXIS_MAX);
++}
++
++static void OS2_JoystickUpdate(SDL_Joystick *joystick)
++{
++    OS2_Joystick *stick = joystick->hwdata->stick;
++    GAME_STATUS_STRUCT st;
++    Uint64 now;
++    int pos[MAX_AXES];
++    int i, first, pressed;
++
++    if (hGame == NULLHANDLE || OS2_GameIOCtl(GAME_GET_STATUS, sizeof(iobuf->status)) != NO_ERROR) {
++        return;
++    }
++    st = iobuf->status;
++    now = SDL_GetTicksNS();
++
++    pos[0] = (stick->port == 1) ? st.Bx : st.Ax;
++    pos[1] = (stick->port == 1) ? st.By : st.Ay;
++    pos[2] = st.Bx;
++    pos[3] = st.By;
++    for (i = 0; i < joystick->naxes && i < MAX_AXES; i++) {
++        SDL_SendJoystickAxis(now, joystick, (Uint8)i, OS2_ScaleAxis(pos[i], &stick->cal[i]));
++    }
++
++    // Buttons 1..4 are bits 4..7 of the mask, 0 = pressed.  Stick B owns the last two.
++    first = (stick->port == 1) ? 2 : 0;
++    pressed = (~st.butMask >> 4) & 0x0F;
++    for (i = 0; i < SDL_min(joystick->nbuttons, 4); i++) {
++        SDL_SendJoystickButton(now, joystick, (Uint8)i, (pressed & (1 << (first + i))) != 0);
++    }
++
++    // Buttons 5..8 of a custom device: axes 3 and 4 used as switches.
++    if (joystick->nbuttons >= 5) {
++        SDL_SendJoystickButton(now, joystick, 4, st.Bx < stick->buttoncalc[0]);
++    }
++    if (joystick->nbuttons >= 6) {
++        SDL_SendJoystickButton(now, joystick, 5, st.By < stick->buttoncalc[1]);
++    }
++    if (joystick->nbuttons >= 7) {
++        SDL_SendJoystickButton(now, joystick, 6, st.Bx > stick->buttoncalc[2]);
++    }
++    if (joystick->nbuttons >= 8) {
++        SDL_SendJoystickButton(now, joystick, 7, st.By > stick->buttoncalc[3]);
++    }
++}
++
++static void OS2_JoystickClose(SDL_Joystick *joystick)
++{
++    SDL_free(joystick->hwdata);
++    joystick->hwdata = NULL;
++}
++
++static void OS2_JoystickQuit(void)
++{
++    OS2_NumSticks = 0;
++    OS2_ClosePort();
++}
++
++static bool OS2_JoystickGetGamepadMapping(int device_index, SDL_GamepadMapping *out)
++{
++    return false;
++}
++
++SDL_JoystickDriver SDL_OS2_JoystickDriver = {
++    OS2_JoystickInit,
++    OS2_JoystickGetCount,
++    OS2_JoystickDetect,
++    OS2_JoystickIsDevicePresent,
++    OS2_JoystickGetDeviceName,
++    OS2_JoystickGetDevicePath,
++    OS2_JoystickGetDeviceSteamVirtualGamepadSlot,
++    OS2_JoystickGetDevicePlayerIndex,
++    OS2_JoystickSetDevicePlayerIndex,
++    OS2_JoystickGetDeviceGUID,
++    OS2_JoystickGetDeviceInstanceID,
++    OS2_JoystickOpen,
++    OS2_JoystickRumble,
++    OS2_JoystickRumbleTriggers,
++    OS2_JoystickSetLED,
++    OS2_JoystickSendEffect,
++    OS2_JoystickSetSensorsEnabled,
++    OS2_JoystickUpdate,
++    OS2_JoystickClose,
++    OS2_JoystickQuit,
++    OS2_JoystickGetGamepadMapping
++};
++
++#endif // SDL_JOYSTICK_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/loadso/os2/SDL_sysloadso.c sdl3/src/loadso/os2/SDL_sysloadso.c
+--- upstream-sdl3/src/loadso/os2/SDL_sysloadso.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/loadso/os2/SDL_sysloadso.c	2026-12-25 16:09:33.550880200 -0500
+@@ -0,0 +1,100 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_LOADSO_OS2
++
++// System dependent library loading routines (OS/2). Based on the SDL2 OS/2 port.
++
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_DOSMODULEMGR
++#define INCL_DOSERRORS
++#include <os2.h>
++
++SDL_SharedObject *SDL_LoadObject(const char *sofile)
++{
++    ULONG ulRC;
++    HMODULE hModule;
++    CHAR acError[256];
++    char *pszModName;
++
++    if (!sofile) {
++        SDL_InvalidParamError("sofile");
++        return NULL;
++    }
++
++    pszModName = OS2_UTF8ToSys(sofile);
++    if (!pszModName) {
++        return NULL;
++    }
++    ulRC = DosLoadModule(acError, sizeof(acError), pszModName, &hModule);
++
++    if (ulRC != NO_ERROR && !SDL_strrchr(pszModName, '\\') && !SDL_strrchr(pszModName, '/')) {
++        // strip .dll extension and retry only if name has no path.
++        const size_t len = SDL_strlen(pszModName);
++        if (len > 4 && SDL_strcasecmp(&pszModName[len - 4], ".dll") == 0) {
++            pszModName[len - 4] = '\0';
++            ulRC = DosLoadModule(acError, sizeof(acError), pszModName, &hModule);
++        }
++    }
++    if (ulRC != NO_ERROR) {
++        SDL_SetError("Failed loading %s: %s (E%u)", sofile, acError, (unsigned)ulRC);
++        hModule = NULLHANDLE;
++    }
++    SDL_free(pszModName);
++
++    return (SDL_SharedObject *)hModule;
++}
++
++SDL_FunctionPointer SDL_LoadFunction(SDL_SharedObject *handle, const char *name)
++{
++    ULONG ulRC;
++    PFN pFN;
++
++    ulRC = DosQueryProcAddr((HMODULE)handle, 0, name, &pFN);
++    if (ulRC != NO_ERROR) {
++        // retry with an underscore prepended, e.g. for gcc-built dlls.
++        const size_t len = SDL_strlen(name) + 1;
++        char *_name = (char *)SDL_malloc(len + 1);
++        if (_name) {
++            _name[0] = '_';
++            SDL_memcpy(&_name[1], name, len);
++            ulRC = DosQueryProcAddr((HMODULE)handle, 0, _name, &pFN);
++            SDL_free(_name);
++        }
++    }
++    if (ulRC != NO_ERROR) {
++        SDL_SetError("Failed loading procedure %s (E%u)", name, (unsigned)ulRC);
++        return NULL;
++    }
++
++    return (SDL_FunctionPointer)pFN;
++}
++
++void SDL_UnloadObject(SDL_SharedObject *handle)
++{
++    if (handle) {
++        DosFreeModule((HMODULE)handle);
++    }
++}
++
++#endif // SDL_LOADSO_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/SDL_thread_c.h sdl3/src/thread/SDL_thread_c.h
+--- upstream-sdl3/src/thread/SDL_thread_c.h	2026-12-25 16:06:17.101739800 -0500
++++ sdl3/src/thread/SDL_thread_c.h	2026-12-25 16:08:55.207149000 -0500
+@@ -38,6 +38,8 @@
+ #include "vita/SDL_systhread_c.h"
+ #elif defined(SDL_THREAD_N3DS)
+ #include "n3ds/SDL_systhread_c.h"
++#elif defined(SDL_THREAD_OS2)
++#include "os2/SDL_systhread_c.h"
+ #else
+ #error Need thread implementation for this platform
+ #include "generic/SDL_systhread_c.h"
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_sysmutex.c sdl3/src/thread/os2/SDL_sysmutex.c
+--- upstream-sdl3/src/thread/os2/SDL_sysmutex.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/thread/os2/SDL_sysmutex.c	2026-12-25 16:09:20.032533400 -0500
+@@ -0,0 +1,91 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_THREAD_OS2
++
++// An implementation of mutexes for OS/2 (DosMutexSem is recursive).
++
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_DOSSEMAPHORES
++#define INCL_DOSERRORS
++#include <os2.h>
++
++struct SDL_Mutex
++{
++    HMTX handle;
++};
++
++SDL_Mutex *SDL_CreateMutex(void)
++{
++    SDL_Mutex *mutex = (SDL_Mutex *)SDL_calloc(1, sizeof(*mutex));
++    ULONG ulRC;
++
++    if (!mutex) {
++        return NULL;
++    }
++    ulRC = DosCreateMutexSem(NULL, &mutex->handle, 0, FALSE);
++    if (ulRC != NO_ERROR) {
++        SDL_SetError("DosCreateMutexSem() failed, rc = %u", (unsigned)ulRC);
++        SDL_free(mutex);
++        return NULL;
++    }
++    return mutex;
++}
++
++void SDL_DestroyMutex(SDL_Mutex *mutex)
++{
++    if (mutex) {
++        DosCloseMutexSem(mutex->handle);
++        SDL_free(mutex);
++    }
++}
++
++void SDL_LockMutex(SDL_Mutex *mutex) SDL_NO_THREAD_SAFETY_ANALYSIS
++{
++    if (mutex) {
++        const ULONG ulRC = DosRequestMutexSem(mutex->handle, SEM_INDEFINITE_WAIT);
++        if (ulRC != NO_ERROR) {
++            debug_os2("DosRequestMutexSem() failed, rc = %u", (unsigned)ulRC);
++        }
++    }
++}
++
++bool SDL_TryLockMutex(SDL_Mutex *mutex)
++{
++    if (mutex) {
++        return DosRequestMutexSem(mutex->handle, SEM_IMMEDIATE_RETURN) == NO_ERROR;
++    }
++    return true;
++}
++
++void SDL_UnlockMutex(SDL_Mutex *mutex) SDL_NO_THREAD_SAFETY_ANALYSIS
++{
++    if (mutex) {
++        const ULONG ulRC = DosReleaseMutexSem(mutex->handle);
++        if (ulRC != NO_ERROR) {
++            debug_os2("DosReleaseMutexSem() failed, rc = %u", (unsigned)ulRC);
++        }
++    }
++}
++
++#endif // SDL_THREAD_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_syssem.c sdl3/src/thread/os2/SDL_syssem.c
+--- upstream-sdl3/src/thread/os2/SDL_syssem.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/thread/os2/SDL_syssem.c	2026-12-25 16:09:20.129819600 -0500
+@@ -0,0 +1,172 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_THREAD_OS2
++
++// An implementation of semaphores for OS/2: a counter guarded by a mutex,
++// with an auto-reset event semaphore to wake waiters.
++
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_DOSSEMAPHORES
++#define INCL_DOSERRORS
++#define INCL_DOSMISC
++#include <os2.h>
++
++struct SDL_Semaphore
++{
++    HEV hEv;
++    HMTX hMtx;
++    ULONG cPost;
++};
++
++SDL_Semaphore *SDL_CreateSemaphore(Uint32 initial_value)
++{
++    ULONG ulRC;
++    SDL_Semaphore *sem = (SDL_Semaphore *)SDL_malloc(sizeof(*sem));
++
++    if (!sem) {
++        return NULL;
++    }
++
++    ulRC = DosCreateEventSem(NULL, &sem->hEv, DCE_AUTORESET, FALSE);
++    if (ulRC != NO_ERROR) {
++        SDL_SetError("DosCreateEventSem() failed, rc = %u", (unsigned)ulRC);
++        SDL_free(sem);
++        return NULL;
++    }
++
++    ulRC = DosCreateMutexSem(NULL, &sem->hMtx, 0, FALSE);
++    if (ulRC != NO_ERROR) {
++        SDL_SetError("DosCreateMutexSem() failed, rc = %u", (unsigned)ulRC);
++        DosCloseEventSem(sem->hEv);
++        SDL_free(sem);
++        return NULL;
++    }
++
++    sem->cPost = initial_value;
++    return sem;
++}
++
++void SDL_DestroySemaphore(SDL_Semaphore *sem)
++{
++    if (sem) {
++        DosCloseMutexSem(sem->hMtx);
++        DosCloseEventSem(sem->hEv);
++        SDL_free(sem);
++    }
++}
++
++static ULONG GetMsCount(void)
++{
++    ULONG ulNow = 0;
++    DosQuerySysInfo(QSV_MS_COUNT, QSV_MS_COUNT, &ulNow, sizeof(ulNow));
++    return ulNow;
++}
++
++bool SDL_WaitSemaphoreTimeoutNS(SDL_Semaphore *sem, Sint64 timeoutNS)
++{
++    ULONG ulRC;
++    ULONG ulStart = 0;
++    ULONG ulTimeoutMS;
++    bool got;
++
++    if (!sem) {
++        return true;
++    }
++
++    if (timeoutNS < 0) {
++        ulTimeoutMS = SEM_INDEFINITE_WAIT;
++    } else {
++        // round up so a non-zero timeout never becomes a zero (try) wait
++        const Uint64 ms = ((Uint64)timeoutNS + SDL_NS_PER_MS - 1) / SDL_NS_PER_MS;
++        ulTimeoutMS = (ms >= 0xFFFFFFFEull) ? 0xFFFFFFFEul : (ULONG)ms;
++        ulStart = GetMsCount();
++    }
++
++    for (;;) {
++        ulRC = DosRequestMutexSem(sem->hMtx, SEM_INDEFINITE_WAIT);
++        if (ulRC != NO_ERROR) {
++            return SDL_SetError("DosRequestMutexSem() failed, rc = %u", (unsigned)ulRC);
++        }
++        got = (sem->cPost != 0);
++        if (got) {
++            sem->cPost--;
++        }
++        DosReleaseMutexSem(sem->hMtx);
++
++        if (got) {
++            return true;
++        }
++        if (timeoutNS == 0) {
++            return false;
++        }
++
++        if (timeoutNS < 0) {
++            ulRC = DosWaitEventSem(sem->hEv, SEM_INDEFINITE_WAIT);
++        } else {
++            const ULONG ulElapsed = GetMsCount() - ulStart;
++            if (ulElapsed >= ulTimeoutMS) {
++                return false;
++            }
++            ulRC = DosWaitEventSem(sem->hEv, ulTimeoutMS - ulElapsed);
++        }
++
++        if (ulRC == ERROR_TIMEOUT) {
++            return false;
++        }
++        if (ulRC != NO_ERROR) {
++            return SDL_SetError("DosWaitEventSem() failed, rc = %u", (unsigned)ulRC);
++        }
++    }
++}
++
++Uint32 SDL_GetSemaphoreValue(SDL_Semaphore *sem)
++{
++    Uint32 value = 0;
++
++    if (sem && DosRequestMutexSem(sem->hMtx, SEM_INDEFINITE_WAIT) == NO_ERROR) {
++        value = (Uint32)sem->cPost;
++        DosReleaseMutexSem(sem->hMtx);
++    }
++    return value;
++}
++
++void SDL_SignalSemaphore(SDL_Semaphore *sem)
++{
++    ULONG ulRC;
++
++    if (!sem) {
++        return;
++    }
++    if (DosRequestMutexSem(sem->hMtx, SEM_INDEFINITE_WAIT) != NO_ERROR) {
++        return;
++    }
++    sem->cPost++;
++    ulRC = DosPostEventSem(sem->hEv);
++    if (ulRC != NO_ERROR && ulRC != ERROR_ALREADY_POSTED) {
++        debug_os2("DosPostEventSem() failed, rc = %u", (unsigned)ulRC);
++    }
++    DosReleaseMutexSem(sem->hMtx);
++}
++
++#endif // SDL_THREAD_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_systhread.c sdl3/src/thread/os2/SDL_systhread.c
+--- upstream-sdl3/src/thread/os2/SDL_systhread.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/thread/os2/SDL_systhread.c	2026-12-25 16:09:19.935389400 -0500
+@@ -0,0 +1,119 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_THREAD_OS2
++
++// Thread management routines for SDL (OS/2). Based on the SDL2 OS/2 port.
++
++#include "../SDL_thread_c.h"
++#include "../SDL_systhread.h"
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_DOSPROCESS
++#define INCL_DOSERRORS
++#include <os2.h>
++#include <process.h>
++
++static void RunThread(void *data)
++{
++    SDL_Thread *thread = (SDL_Thread *)data;
++    SDL_RunThread(thread);
++    // _endthread() is called implicitly when the function returns
++}
++
++bool SDL_SYS_CreateThread(SDL_Thread *thread,
++                          SDL_FunctionPointer pfnBeginThread,
++                          SDL_FunctionPointer pfnEndThread)
++{
++    (void)pfnBeginThread;
++    (void)pfnEndThread;
++
++    if (thread->stacksize == 0) {
++        thread->stacksize = 1024 * 1024;
++    }
++
++    thread->handle = (SYS_ThreadHandle)_beginthread(RunThread, NULL, (unsigned)thread->stacksize, thread);
++    if (thread->handle == -1) {
++        return SDL_SetError("Not enough resources to create thread");
++    }
++    return true;
++}
++
++void SDL_SYS_SetupThread(const char *name)
++{
++    (void)name; // OS/2 threads have no names
++}
++
++SDL_ThreadID SDL_GetCurrentThreadID(void)
++{
++    PTIB tib;
++    PPIB pib;
++
++    DosGetInfoBlocks(&tib, &pib);
++    return (SDL_ThreadID)tib->tib_ptib2->tib2_ultid;
++}
++
++bool SDL_SYS_SetThreadPriority(SDL_ThreadPriority priority)
++{
++    ULONG ulRC;
++    ULONG ulClass;
++    LONG lDelta = 0;
++
++    switch (priority) {
++    case SDL_THREAD_PRIORITY_LOW:
++        ulClass = PRTYC_IDLETIME;
++        break;
++    case SDL_THREAD_PRIORITY_HIGH:
++        ulClass = PRTYC_REGULAR;
++        lDelta = PRTYD_MAXIMUM;
++        break;
++    case SDL_THREAD_PRIORITY_TIME_CRITICAL:
++        ulClass = PRTYC_TIMECRITICAL;
++        break;
++    default:
++        ulClass = PRTYC_REGULAR;
++        break;
++    }
++
++    ulRC = DosSetPriority(PRTYS_THREAD, ulClass, lDelta, 0);
++    if (ulRC != NO_ERROR) {
++        return SDL_SetError("DosSetPriority() failed, rc = %u", (unsigned)ulRC);
++    }
++    return true;
++}
++
++void SDL_SYS_WaitThread(SDL_Thread *thread)
++{
++    TID tid = (TID)thread->handle;
++    ULONG ulRC = DosWaitThread(&tid, DCWW_WAIT);
++
++    if (ulRC != NO_ERROR && ulRC != ERROR_INVALID_THREADID) {
++        debug_os2("DosWaitThread() failed, rc = %u", (unsigned)ulRC);
++    }
++}
++
++void SDL_SYS_DetachThread(SDL_Thread *thread)
++{
++    (void)thread; // nothing to release
++}
++
++#endif // SDL_THREAD_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_systhread_c.h sdl3/src/thread/os2/SDL_systhread_c.h
+--- upstream-sdl3/src/thread/os2/SDL_systhread_c.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/thread/os2/SDL_systhread_c.h	2026-12-25 16:09:19.831696400 -0500
+@@ -0,0 +1,29 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifndef SDL_systhread_c_h_
++#define SDL_systhread_c_h_
++
++/* thread id returned by _beginthread() */
++typedef int SYS_ThreadHandle;
++
++#endif /* SDL_systhread_c_h_ */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/time/unix/SDL_systime.c sdl3/src/time/unix/SDL_systime.c
+--- upstream-sdl3/src/time/unix/SDL_systime.c	2026-12-25 16:06:17.155274000 -0500
++++ sdl3/src/time/unix/SDL_systime.c	2026-12-25 16:46:10.181834100 -0500
+@@ -200,7 +200,7 @@
+          * The notable exception is Solaris, where the timezone offset must still be retrieved in the strictly POSIX.1-2008
+          * compliant way.
+          */
+-#if (_POSIX_VERSION >= 202405L) || (!defined(sun) && !defined(__sun))
++#if !defined(__OS2__) && ((_POSIX_VERSION >= 202405L) || (!defined(sun) && !defined(__sun))) // OS/2 (kLIBC) has no tm_gmtoff
+         dt->utc_offset = (int)tm->tm_gmtoff;
+ #else
+         if (localTime) {
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/timer/os2/SDL_systimer.c sdl3/src/timer/os2/SDL_systimer.c
+--- upstream-sdl3/src/timer/os2/SDL_systimer.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/timer/os2/SDL_systimer.c	2026-12-25 16:09:33.462937000 -0500
+@@ -0,0 +1,102 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_TIMER_OS2
++
++// OS/2 timer: DosTmrQueryTime() high-resolution counter, with a QSV_MS_COUNT fallback.
++// Based on the SDL2 OS/2 port.
++
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_DOSERRORS
++#define INCL_DOSMISC
++#define INCL_DOSPROFILE
++#define INCL_DOSSEMAPHORES
++#define INCL_DOSDATETIME
++#define INCL_DOSPROCESS
++#include <os2.h>
++
++static bool timer_init_done = false;
++static ULONG ulTmrFreq = 0; // 0 = high-resolution timer not available
++static Uint64 ui64MsBase = 0; // millisecond fallback: extended 64-bit count
++static ULONG ulMsLast = 0;
++
++static void InitTimer(void)
++{
++    ULONG ulRC;
++    QWORD qwNow;
++
++    if (timer_init_done) {
++        return;
++    }
++    timer_init_done = true;
++
++    ulRC = DosTmrQueryFreq(&ulTmrFreq);
++    if (ulRC == NO_ERROR && ulTmrFreq != 0 && DosTmrQueryTime(&qwNow) == NO_ERROR) {
++        return;
++    }
++    debug_os2("high-resolution timer not available, rc = %u", (unsigned)ulRC);
++    ulTmrFreq = 0;
++}
++
++static Uint64 GetMsCounter(void)
++{
++    // QSV_MS_COUNT is 32-bit and wraps every ~49 days: extend it to 64 bits.
++    ULONG ulNow = 0;
++
++    DosQuerySysInfo(QSV_MS_COUNT, QSV_MS_COUNT, &ulNow, sizeof(ulNow));
++    if (ulNow < ulMsLast) {
++        ui64MsBase += 0x100000000ull;
++    }
++    ulMsLast = ulNow;
++    return ui64MsBase + ulNow;
++}
++
++Uint64 SDL_GetPerformanceCounter(void)
++{
++    QWORD qwNow;
++
++    InitTimer();
++    if (ulTmrFreq != 0 && DosTmrQueryTime(&qwNow) == NO_ERROR) {
++        return ((Uint64)qwNow.ulHi << 32) | qwNow.ulLo;
++    }
++    return GetMsCounter();
++}
++
++Uint64 SDL_GetPerformanceFrequency(void)
++{
++    InitTimer();
++    return (ulTmrFreq != 0) ? (Uint64)ulTmrFreq : 1000;
++}
++
++void SDL_SYS_DelayNS(Uint64 ns)
++{
++    // DosSleep() has ~1 ms granularity (more in practice); round up.
++    Uint64 ms = (ns + SDL_NS_PER_MS - 1) / SDL_NS_PER_MS;
++
++    if (ms > 0x7FFFFFFFull) {
++        ms = 0x7FFFFFFFull;
++    }
++    DosSleep((ULONG)ms);
++}
++
++#endif // SDL_TIMER_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/SDL_sysvideo.h sdl3/src/video/SDL_sysvideo.h
+--- upstream-sdl3/src/video/SDL_sysvideo.h	2026-12-25 16:06:17.229445300 -0500
++++ sdl3/src/video/SDL_sysvideo.h	2026-12-25 18:45:24.925815800 -0500
+@@ -543,6 +543,7 @@
+ extern VideoBootStrap PSP_bootstrap;
+ extern VideoBootStrap VITA_bootstrap;
+ extern VideoBootStrap RISCOS_bootstrap;
++extern VideoBootStrap OS2_bootstrap;
+ extern VideoBootStrap N3DS_bootstrap;
+ extern VideoBootStrap NGAGE_bootstrap;
+ extern VideoBootStrap RPI_bootstrap;
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/SDL_video.c sdl3/src/video/SDL_video.c
+--- upstream-sdl3/src/video/SDL_video.c	2026-12-25 16:06:17.231403300 -0500
++++ sdl3/src/video/SDL_video.c	2026-12-25 18:45:24.924838600 -0500
+@@ -149,6 +149,9 @@
+ #ifdef SDL_VIDEO_DRIVER_OFFSCREEN
+     &OFFSCREEN_bootstrap,
+ #endif
++#ifdef SDL_VIDEO_DRIVER_OS2
++    &OS2_bootstrap,
++#endif
+ #ifdef SDL_VIDEO_DRIVER_DUMMY
+     &DUMMY_bootstrap,
+ #ifdef SDL_INPUT_LINUXEV
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2dive.c sdl3/src/video/os2/SDL_os2dive.c
+--- upstream-sdl3/src/video/os2/SDL_os2dive.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2dive.c	2026-12-25 18:47:12.161722000 -0500
+@@ -0,0 +1,319 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_VIDEO_DRIVER_OS2
++
++#include "../SDL_sysvideo.h"
++#define INCL_DOS
++#define INCL_DOSMODULEMGR
++#define INCL_WIN
++#define INCL_GPI
++#include <os2.h>
++#define _MEERROR_H_
++#include <mmioos2.h>
++#include <os2me.h>
++#define INCL_MM_OS2
++#include <dive.h>
++#include <fourcc.h>
++#include "SDL_os2output.h"
++
++typedef struct _VODATA {
++    HDIVE    hDive;
++    PVOID    pBuffer;
++    ULONG    ulDIVEBufNum;
++    FOURCC   fccColorEncoding;
++    ULONG    ulWidth;
++    ULONG    ulHeight;
++    BOOL     fBlitterReady;
++} VODATA;
++
++// DiveBlitImageLines() is not in every toolkit's import library: look it up at run time.
++typedef ULONG (APIENTRY *PFNDIVEBLITIMAGELINES)(HDIVE, ULONG, ULONG, PBYTE);
++static PFNDIVEBLITIMAGELINES pfnDiveBlitImageLines = NULL;
++static BOOL fLinesLookedUp = FALSE;
++
++static void voLookupBlitLines(void)
++{
++    HMODULE hmod;
++    PFN pfn;
++
++    if (fLinesLookedUp) {
++        return;
++    }
++    fLinesLookedUp = TRUE;
++    if (DosQueryModuleHandle("DIVE", &hmod) == NO_ERROR ||
++        DosLoadModule(NULL, 0, "DIVE", &hmod) == NO_ERROR) {
++        if (DosQueryProcAddr(hmod, 0, "DiveBlitImageLines", &pfn) == NO_ERROR) {
++            pfnDiveBlitImageLines = (PFNDIVEBLITIMAGELINES)pfn;
++        }
++    }
++}
++
++static BOOL voQueryInfo(VIDEOOUTPUTINFO *pInfo)
++{
++    DIVE_CAPS sDiveCaps;
++    FOURCC fccFormats[100];
++
++    SDL_zeroa(fccFormats);
++    SDL_zero(sDiveCaps);
++    sDiveCaps.pFormatData    = fccFormats;
++    sDiveCaps.ulFormatLength = 100;
++    sDiveCaps.ulStructLen    = sizeof(DIVE_CAPS);
++
++    if (DiveQueryCaps(&sDiveCaps, DIVE_BUFFER_SCREEN)) {
++        debug_os2("DiveQueryCaps() failed.");
++        return FALSE;
++    }
++
++    if (sDiveCaps.ulDepth < 8) {
++        debug_os2("Not enough screen colors to run DIVE.");
++        return FALSE;
++    }
++
++    pInfo->ulBPP             = sDiveCaps.ulDepth;
++    pInfo->fccColorEncoding  = sDiveCaps.fccColorEncoding;
++    pInfo->ulScanLineSize    = sDiveCaps.ulScanLineBytes;
++    pInfo->ulHorizResolution = sDiveCaps.ulHorizontalResolution;
++    pInfo->ulVertResolution  = sDiveCaps.ulVerticalResolution;
++
++    return TRUE;
++}
++
++static VOID voVideoBufFree(PVODATA pVOData)
++{
++    if (pVOData->ulDIVEBufNum != 0) {
++        DiveFreeImageBuffer(pVOData->hDive, pVOData->ulDIVEBufNum);
++        pVOData->ulDIVEBufNum = 0;
++    }
++
++    if (pVOData->pBuffer) {
++        DosFreeMem(pVOData->pBuffer);
++        pVOData->pBuffer = NULL;
++    }
++}
++
++static PVODATA voOpen(void)
++{
++    PVODATA pVOData = SDL_calloc(1, sizeof(VODATA));
++
++    if (!pVOData) {
++        return NULL;
++    }
++
++    if (DiveOpen(&pVOData->hDive, FALSE, NULL) != DIVE_SUCCESS) {
++        SDL_free(pVOData);
++        SDL_SetError("DIVE: A display engine instance open failed");
++        return NULL;
++    }
++
++    return pVOData;
++}
++
++static VOID voClose(PVODATA pVOData)
++{
++    voVideoBufFree(pVOData);
++    DiveClose(pVOData->hDive);
++    SDL_free(pVOData);
++}
++
++static BOOL voSetVisibleRegion(PVODATA pVOData, HWND hwnd, BOOL fVisible)
++{
++    HPS     hps;
++    HRGN    hrgn;
++    RGNRECT rgnCtl;
++    PRECTL  prectl = NULL;
++    ULONG   ulRC;
++
++    if (!fVisible) {
++        if (pVOData->fBlitterReady) {
++            pVOData->fBlitterReady = FALSE;
++            DiveSetupBlitter(pVOData->hDive, 0);
++        }
++        return TRUE;
++    }
++
++    if (pVOData->ulDIVEBufNum == 0) {
++        return FALSE;   // no frame buffer yet
++    }
++
++    // Query visible rectangles
++    hps = WinGetPS(hwnd);
++    hrgn = GpiCreateRegion(hps, 0, NULL);
++    if (hrgn == NULLHANDLE) {
++        WinReleasePS(hps);
++        SDL_SetError("GpiCreateRegion() failed");
++    } else {
++        WinQueryVisibleRegion(hwnd, hrgn);
++
++        rgnCtl.ircStart     = 1;
++        rgnCtl.crc          = 0;
++        rgnCtl.ulDirection  = 1;
++        GpiQueryRegionRects(hps, hrgn, NULL, &rgnCtl, NULL);
++        if (rgnCtl.crcReturned != 0) {
++            prectl = SDL_malloc(rgnCtl.crcReturned * sizeof(RECTL));
++            if (prectl != NULL) {
++                rgnCtl.ircStart     = 1;
++                rgnCtl.crc          = rgnCtl.crcReturned;
++                rgnCtl.ulDirection  = 1;
++                GpiQueryRegionRects(hps, hrgn, NULL, &rgnCtl, prectl);
++            }
++        }
++        GpiDestroyRegion(hps, hrgn);
++        WinReleasePS(hps);
++
++        if (prectl != NULL) {
++            SETUP_BLITTER   sSetupBlitter;
++            SWP             swp;
++            POINTL          pointl = { 0, 0 };
++
++            WinQueryWindowPos(hwnd, &swp);
++            WinMapWindowPoints(hwnd, HWND_DESKTOP, &pointl, 1);
++
++            sSetupBlitter.ulStructLen       = sizeof(SETUP_BLITTER);
++            sSetupBlitter.fccSrcColorFormat = pVOData->fccColorEncoding;
++            sSetupBlitter.fInvert           = FALSE;
++            sSetupBlitter.ulSrcWidth        = pVOData->ulWidth;
++            sSetupBlitter.ulSrcHeight       = pVOData->ulHeight;
++            sSetupBlitter.ulSrcPosX         = 0;
++            sSetupBlitter.ulSrcPosY         = 0;
++            sSetupBlitter.ulDitherType      = 0;
++            sSetupBlitter.fccDstColorFormat = FOURCC_SCRN;
++            sSetupBlitter.ulDstWidth        = swp.cx;
++            sSetupBlitter.ulDstHeight       = swp.cy;
++            sSetupBlitter.lDstPosX          = 0;
++            sSetupBlitter.lDstPosY          = 0;
++            sSetupBlitter.lScreenPosX       = pointl.x;
++            sSetupBlitter.lScreenPosY       = pointl.y;
++            sSetupBlitter.ulNumDstRects     = rgnCtl.crcReturned;
++            sSetupBlitter.pVisDstRects      = prectl;
++
++            ulRC = DiveSetupBlitter(pVOData->hDive, &sSetupBlitter);
++            SDL_free(prectl);
++
++            if (ulRC == DIVE_SUCCESS) {
++                pVOData->fBlitterReady = TRUE;
++                WinInvalidateRect(hwnd, NULL, TRUE);
++                return TRUE;
++            }
++
++            SDL_SetError("DiveSetupBlitter(), rc = 0x%X", (unsigned int)ulRC);
++        }
++    }
++
++    pVOData->fBlitterReady = FALSE;
++    DiveSetupBlitter(pVOData->hDive, 0);
++    return FALSE;
++}
++
++static PVOID voVideoBufAlloc(PVODATA pVOData, ULONG ulWidth, ULONG ulHeight,
++                             ULONG ulBPP, FOURCC fccColorEncoding,
++                             PULONG pulScanLineSize)
++{
++    ULONG   ulRC;
++    ULONG   ulScanLineSize = ulWidth * (ulBPP >> 3);
++
++    voVideoBufFree(pVOData);
++
++    if (ulWidth == 0 || ulHeight == 0 || ulBPP == 0) {
++        return NULL;
++    }
++
++    ulScanLineSize   = (ulScanLineSize + 3) & ~3;   // 4-byte aligned
++    *pulScanLineSize = ulScanLineSize;
++
++    ulRC = DosAllocMem(&pVOData->pBuffer,
++                       (ulHeight * ulScanLineSize) + sizeof(ULONG),
++                       PAG_COMMIT | PAG_EXECUTE | PAG_READ | PAG_WRITE);
++    if (ulRC != NO_ERROR) {
++        SDL_SetError("DosAllocMem(), rc = %u", (unsigned int)ulRC);
++        return NULL;
++    }
++
++    ulRC = DiveAllocImageBuffer(pVOData->hDive, &pVOData->ulDIVEBufNum,
++                                fccColorEncoding, ulWidth, ulHeight,
++                                ulScanLineSize, pVOData->pBuffer);
++    if (ulRC != DIVE_SUCCESS) {
++        SDL_SetError("DiveAllocImageBuffer(), rc = 0x%X", (unsigned int)ulRC);
++        DosFreeMem(pVOData->pBuffer);
++        pVOData->pBuffer = NULL;
++        pVOData->ulDIVEBufNum = 0;
++        return NULL;
++    }
++
++    pVOData->fccColorEncoding = fccColorEncoding;
++    pVOData->ulWidth = ulWidth;
++    pVOData->ulHeight = ulHeight;
++
++    return pVOData->pBuffer;
++}
++
++static BOOL voUpdate(PVODATA pVOData, HWND hwnd, const SDL_Rect *pSDLRects,
++                     ULONG cSDLRects)
++{
++    ULONG   ulRC;
++
++    if (!pVOData->fBlitterReady || (pVOData->ulDIVEBufNum == 0)) {
++        return FALSE;
++    }
++
++    voLookupBlitLines();
++    if (pSDLRects && pfnDiveBlitImageLines) {
++        PBYTE   pbLineMask = (PBYTE)SDL_calloc(1, pVOData->ulHeight);
++        if (!pbLineMask) {
++            return FALSE;
++        }
++
++        for ( ; cSDLRects > 0; cSDLRects--, pSDLRects++) {
++            int y0 = pSDLRects->y, y1 = pSDLRects->y + pSDLRects->h;
++            if (y0 < 0) {
++                y0 = 0;
++            }
++            if (y1 > (int)pVOData->ulHeight) {
++                y1 = (int)pVOData->ulHeight;
++            }
++            if (y1 > y0) {
++                SDL_memset(&pbLineMask[y0], 1, y1 - y0);
++            }
++        }
++
++        ulRC = pfnDiveBlitImageLines(pVOData->hDive, pVOData->ulDIVEBufNum,
++                                  DIVE_BUFFER_SCREEN, pbLineMask);
++        SDL_free(pbLineMask);
++    } else {
++        ulRC = DiveBlitImage(pVOData->hDive, pVOData->ulDIVEBufNum,
++                             DIVE_BUFFER_SCREEN);
++    }
++
++    return ulRC == DIVE_SUCCESS;
++}
++
++OS2VIDEOOUTPUT voDive = {
++    voQueryInfo,
++    voOpen,
++    voClose,
++    voSetVisibleRegion,
++    voVideoBufAlloc,
++    voVideoBufFree,
++    voUpdate
++};
++
++#endif // SDL_VIDEO_DRIVER_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.c sdl3/src/video/os2/SDL_os2messagebox.c
+--- upstream-sdl3/src/video/os2/SDL_os2messagebox.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2messagebox.c	2026-12-25 19:25:05.012712400 -0500
+@@ -0,0 +1,560 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_VIDEO_DRIVER_OS2
++
++/* Display a OS/2 message box */
++
++#include "../../core/os2/SDL_os2.h"
++#include "SDL_os2video.h"
++#define INCL_WIN
++#include <os2.h>
++
++#define IDD_TEXT_MESSAGE    1001
++#define IDD_BITMAP          1002
++#define IDD_PB_FIRST        1003
++
++typedef struct _MSGBOXDLGDATA {
++    USHORT      cb;
++    HWND        hwndUnder;
++} MSGBOXDLGDATA;
++
++static VOID _wmInitDlg(HWND hwnd, MSGBOXDLGDATA *pDlgData)
++{
++    HPS     hps = WinGetPS(hwnd);
++    POINTL  aptText[TXTBOX_COUNT];
++    HENUM   hEnum;
++    HWND    hWndNext;
++    CHAR    acBuf[256];
++    ULONG   cbBuf;
++    ULONG   cButtons = 0;
++    ULONG   ulButtonsCY = 0;
++    ULONG   ulButtonsCX = 0;
++    RECTL   rectl;
++    ULONG   ulX;
++    ULONG   ulIdx;
++    struct _BUTTON {
++      HWND  hwnd;   /* Button window handle. */
++      ULONG ulCX;   /* Button width in dialog coordinates. */
++    } aButtons[32];
++    RECTL   rectlItem;
++    HAB     hab = WinQueryAnchorBlock(hwnd);
++
++    /* --- Align the buttons to the right/bottom. --- */
++
++    /* Collect window handles of all buttons in dialog. */
++    hEnum = WinBeginEnumWindows(hwnd);
++
++    while ((hWndNext = WinGetNextWindow(hEnum)) != NULLHANDLE) {
++        if (WinQueryClassName(hWndNext, sizeof(acBuf), acBuf) == 0) {
++            continue;
++        }
++        if (SDL_strcmp(acBuf, "#3") == 0) { /* Class name of button. */
++            if (cButtons < sizeof(aButtons) / sizeof(struct _BUTTON)) {
++                aButtons[cButtons].hwnd = hWndNext;
++                cButtons++;
++            }
++        }
++    }
++    WinEndEnumWindows(hEnum);
++
++    /* Query size of text for each button, get width of each button, total
++     * buttons width (ulButtonsCX) and max. height (ulButtonsCX) in _dialog
++     * coordinates_. */
++    hps = WinGetPS(hwnd);
++
++    for(ulIdx = 0; ulIdx < cButtons; ulIdx++) {
++        /* Query size of text in window coordinates. */
++        cbBuf = WinQueryWindowText(aButtons[ulIdx].hwnd, sizeof(acBuf), acBuf);
++        GpiQueryTextBox(hps, cbBuf, acBuf, TXTBOX_COUNT, aptText);
++        aptText[TXTBOX_TOPRIGHT].x -= aptText[TXTBOX_BOTTOMLEFT].x;
++        aptText[TXTBOX_TOPRIGHT].y -= aptText[TXTBOX_BOTTOMLEFT].y;
++        /* Convert text size to dialog coordinates. */
++        WinMapDlgPoints(hwnd, &aptText[TXTBOX_TOPRIGHT], 1, FALSE);
++        /* Add vertical and horizontal space for button's frame (dialog coord.). */
++        if (aptText[TXTBOX_TOPRIGHT].x < 30) {          /* Minimal button width. */
++            aptText[TXTBOX_TOPRIGHT].x = 30;
++        } else {
++            aptText[TXTBOX_TOPRIGHT].x += 4;
++        }
++        aptText[TXTBOX_TOPRIGHT].y += 3;
++
++        aButtons[ulIdx].ulCX = aptText[TXTBOX_TOPRIGHT].x; /* Store button width   */
++        ulButtonsCX += aptText[TXTBOX_TOPRIGHT].x + 2;     /* Add total btn. width */
++        /* Get max. height for buttons. */
++        if (ulButtonsCY < aptText[TXTBOX_TOPRIGHT].y)
++            ulButtonsCY = aptText[TXTBOX_TOPRIGHT].y + 1;
++    }
++
++    WinReleasePS(hps);
++
++    /* Expand horizontal size of the window to fit all buttons and move window
++     * to the center of parent window. */
++
++    /* Convert total width of buttons to window coordinates. */
++    aptText[0].x = ulButtonsCX + 4;
++    WinMapDlgPoints(hwnd, &aptText[0], 1, TRUE);
++    /* Check width of the window and expand as needed. */
++    WinQueryWindowRect(hwnd, &rectlItem);
++    if (rectlItem.xRight <= aptText[0].x)
++        rectlItem.xRight = aptText[0].x;
++
++    /* Move window rectangle to the center of owner window. */
++    WinQueryWindowRect(pDlgData->hwndUnder, &rectl);
++    /* Left-bottom point of centered dialog on owner window. */
++    rectl.xLeft = (rectl.xRight - rectlItem.xRight) / 2;
++    rectl.yBottom = (rectl.yTop - rectlItem.yTop) / 2;
++    /* Map left-bottom point to desktop. */
++    WinMapWindowPoints(pDlgData->hwndUnder, HWND_DESKTOP, (PPOINTL)&rectl, 1);
++    WinOffsetRect(hab, &rectlItem, rectl.xLeft, rectl.yBottom);
++
++    /* Set new rectangle for the window. */
++    WinSetWindowPos(hwnd, HWND_TOP, rectlItem.xLeft, rectlItem.yBottom,
++                    rectlItem.xRight - rectlItem.xLeft,
++                    rectlItem.yTop - rectlItem.yBottom,
++                    SWP_SIZE | SWP_MOVE);
++
++    /* Set buttons positions. */
++
++    /* Get horizontal position for the first button. */
++    WinMapDlgPoints(hwnd, (PPOINTL)&rectlItem, 2, FALSE);       /* Win size to dlg coord. */
++    ulX = rectlItem.xRight - rectlItem.xLeft - ulButtonsCX - 2; /* First button position. */
++
++    /* Set positions and sizes for all buttons. */
++    for (ulIdx = 0; ulIdx < cButtons; ulIdx++) {
++        /* Get poisition and size for the button in dialog coordinates. */
++        aptText[0].x = ulX;
++        aptText[0].y = 2;
++        aptText[1].x = aButtons[ulIdx].ulCX;
++        aptText[1].y = ulButtonsCY;
++        /* Convert to window coordinates. */
++        WinMapDlgPoints(hwnd, aptText, 2, TRUE);
++
++        WinSetWindowPos(aButtons[ulIdx].hwnd, HWND_TOP,
++                        aptText[0].x, aptText[0].y, aptText[1].x, aptText[1].y,
++                        SWP_MOVE | SWP_SIZE);
++
++        /* Offset horizontal position for the next button. */
++        ulX += aButtons[ulIdx].ulCX + 2;
++    }
++
++    /* Set right bound of the text to right bound of the last button and
++     * bottom bound of the text just above the buttons. */
++
++    aptText[2].x = 25;              /* Left bound of text in dlg coordinates.  */
++    aptText[2].y = ulButtonsCY + 3; /* Bottom bound of the text in dlg coords. */
++    WinMapDlgPoints(hwnd, &aptText[2], 1, TRUE); /* Convert ^^^ to win. coords */
++    hWndNext = WinWindowFromID(hwnd, IDD_TEXT_MESSAGE);
++    WinQueryWindowRect(hWndNext, &rectlItem);
++    rectlItem.xLeft = aptText[2].x;
++    rectlItem.yBottom = aptText[2].y;
++    /* Right bound of the text equals right bound of the last button. */
++    rectlItem.xRight = aptText[0].x + aptText[1].x;
++    WinSetWindowPos(hWndNext, HWND_TOP, rectlItem.xLeft, rectlItem.yBottom,
++                    rectlItem.xRight - rectlItem.xLeft,
++                    rectlItem.yTop - rectlItem.yBottom,
++                    SWP_MOVE | SWP_SIZE);
++}
++
++static MRESULT EXPENTRY DynDlgProc(HWND hwnd, USHORT message, MPARAM mp1, MPARAM mp2)
++{
++    switch (message) {
++    case WM_INITDLG:
++        _wmInitDlg(hwnd, (MSGBOXDLGDATA*)mp2);
++        break;
++
++    case WM_COMMAND:
++        switch (SHORT1FROMMP(mp1)) {
++        case DID_OK:
++            WinDismissDlg(hwnd, FALSE);
++            break;
++        default:
++            break;
++        }
++
++    default:
++        return(WinDefDlgProc(hwnd, message, mp1, mp2));
++    }
++
++    return FALSE;
++}
++
++static HWND _makeDlg(const SDL_MessageBoxData *messageboxdata)
++{
++    SDL_MessageBoxButtonData*
++        pSDLBtnData =  (SDL_MessageBoxButtonData *)messageboxdata->buttons;
++    ULONG               cSDLBtnData = messageboxdata->numbuttons;
++
++    PSZ                 pszTitle = OS2_UTF8ToSys(messageboxdata->title);
++    ULONG               cbTitle  = (!pszTitle)? 1 : (SDL_strlen(pszTitle) + 1);
++    PSZ                 pszText  = OS2_UTF8ToSys(messageboxdata->message);
++    ULONG               cbText   = (!pszText)? 1 : (SDL_strlen(pszText) + 1);
++
++    PDLGTEMPLATE        pTemplate;
++    ULONG               cbTemplate;
++    ULONG               ulIdx;
++    PCHAR               pcDlgData;
++    PDLGTITEM           pDlgItem;
++    PSZ                 pszBtnText;
++    ULONG               cbBtnText;
++    HWND                hwnd;
++
++    const SDL_MessageBoxColor* pSDLColors = (!messageboxdata->colorScheme)?
++                                       NULL : messageboxdata->colorScheme->colors;
++    const SDL_MessageBoxColor* pSDLColor;
++
++    MSGBOXDLGDATA       stDlgData;
++
++    /* Build a dialog tamplate in memory */
++
++    /* Size of template */
++    cbTemplate = sizeof(DLGTEMPLATE) + ((2 + cSDLBtnData) * sizeof(DLGTITEM)) +
++                 sizeof(ULONG) +  /* First item data - frame control data. */
++                 cbTitle       +  /* First item data - frame title + ZERO. */
++                 cbText        +  /* Second item data - ststic text + ZERO.*/
++                 3;               /* Third item data - system icon Id.     */
++
++    /* Button items datas - text for buttons. */
++    for (ulIdx = 0; ulIdx < cSDLBtnData; ulIdx++) {
++        pszBtnText = (PSZ)pSDLBtnData[ulIdx].text;
++        cbTemplate += (!pszBtnText)? 1 : (SDL_strlen(pszBtnText) + 1);
++    }
++
++    /* Presentation parameter space. */
++    if (pSDLColors) {
++        cbTemplate += 26 /* PP for frame.       */ +
++                      26 /* PP for static text. */ +
++                     (48 * cSDLBtnData); /* PP for buttons. */
++    }
++
++    /* Allocate memory for the dialog template. */
++    pTemplate = (PDLGTEMPLATE) SDL_malloc(cbTemplate);
++    /* Pointer on data for dialog items in allocated memory. */
++    pcDlgData = &((PCHAR)pTemplate)[sizeof(DLGTEMPLATE) +
++                                    ((2 + cSDLBtnData) * sizeof(DLGTITEM))];
++
++    /* Header info */
++    pTemplate->cbTemplate = cbTemplate; /* size of dialog template to pass to WinCreateDlg() */
++    pTemplate->type = 0;                /* Currently always 0. */
++    pTemplate->codepage = 0;
++    pTemplate->offadlgti = 14;          /* Offset to array of DLGTITEMs. */
++    pTemplate->fsTemplateStatus = 0;    /* Reserved field?  */
++
++    /* Index in array of dlg items of item to get focus,          */
++    /* if 0 then focus goes to first control that can have focus. */
++    pTemplate->iItemFocus = 0;
++    pTemplate->coffPresParams = 0;
++
++    /* First item info - frame */
++    pDlgItem = pTemplate->adlgti;
++    pDlgItem->fsItemStatus = 0;  /* Reserved? */
++    /* Number of dialog item child windows owned by this item. */
++    pDlgItem->cChildren = 2 + cSDLBtnData; /* Ststic text + buttons. */
++    /* Length of class name, if 0 then offClassname contains a WC_ value. */
++    pDlgItem->cchClassName = 0;
++    pDlgItem->offClassName = (USHORT)WC_FRAME;
++    /* Length of text. */
++    pDlgItem->cchText = cbTitle;
++    pDlgItem->offText = pcDlgData - (PCHAR)pTemplate; /* Offset to title text.  */
++    /* Copy text for the title into the dialog template. */
++    if (pszTitle != NULL) {
++        SDL_memcpy(pcDlgData, pszTitle, cbTitle);
++    } else {
++        *pcDlgData = '\0';
++    }
++    pcDlgData += pDlgItem->cchText;
++
++    pDlgItem->flStyle = WS_GROUP | WS_VISIBLE | WS_CLIPSIBLINGS |
++                        FS_DLGBORDER | WS_SAVEBITS;
++    pDlgItem->x  = 100;
++    pDlgItem->y  = 100;
++    pDlgItem->cx = 175;
++    pDlgItem->cy = 65;
++    pDlgItem->id = DID_OK; /* An ID value? */
++    if (!pSDLColors)
++        pDlgItem->offPresParams = 0;
++    else {
++        /* Presentation parameter for the frame - dialog colors. */
++        pDlgItem->offPresParams = pcDlgData - (PCHAR)pTemplate;
++        ((PPRESPARAMS)pcDlgData)->cb = 22;
++        pcDlgData += 4;
++        ((PPARAM)pcDlgData)->id = PP_FOREGROUNDCOLOR;
++        ((PPARAM)pcDlgData)->cb = 3;
++        ((PPARAM)pcDlgData)->ab[0] = pSDLColors[SDL_MESSAGEBOX_COLOR_TEXT].b;
++        ((PPARAM)pcDlgData)->ab[1] = pSDLColors[SDL_MESSAGEBOX_COLOR_TEXT].g;
++        ((PPARAM)pcDlgData)->ab[2] = pSDLColors[SDL_MESSAGEBOX_COLOR_TEXT].r;
++        pcDlgData += 11;
++        ((PPARAM)pcDlgData)->id = PP_BACKGROUNDCOLOR;
++        ((PPARAM)pcDlgData)->cb = 3;
++        ((PPARAM)pcDlgData)->ab[0] = pSDLColors[SDL_MESSAGEBOX_COLOR_BACKGROUND].b;
++        ((PPARAM)pcDlgData)->ab[1] = pSDLColors[SDL_MESSAGEBOX_COLOR_BACKGROUND].g;
++        ((PPARAM)pcDlgData)->ab[2] = pSDLColors[SDL_MESSAGEBOX_COLOR_BACKGROUND].r;
++        pcDlgData += 11;
++    }
++
++    /* Offset to ctl data. */
++    pDlgItem->offCtlData = pcDlgData - (PCHAR)pTemplate;
++    /* Put CtlData for the dialog in here */
++    *((PULONG)pcDlgData) = FCF_TITLEBAR | FCF_SYSMENU;
++    pcDlgData += sizeof(ULONG);
++
++    /* Second item info - static text (message). */
++    pDlgItem++;
++    pDlgItem->fsItemStatus = 0;
++    /* No children since its a control, it could have child control */
++    /* (ex. a group box).                                           */
++    pDlgItem->cChildren = 0;
++    /* Length of class name, 0 - offClassname contains a WC_ constant. */
++    pDlgItem->cchClassName = 0;
++    pDlgItem->offClassName = (USHORT)WC_STATIC;
++
++    pDlgItem->cchText = cbText;
++    pDlgItem->offText = pcDlgData - (PCHAR)pTemplate;   /* Offset to the text. */
++    /* Copy message text into the dialog template. */
++    if (pszText != NULL) {
++        SDL_memcpy(pcDlgData, pszText, cbText);
++    } else {
++        *pcDlgData = '\0';
++    }
++    pcDlgData += pDlgItem->cchText;
++
++    pDlgItem->flStyle = SS_TEXT | DT_TOP | DT_LEFT | DT_WORDBREAK | WS_VISIBLE;
++    /* It will be really set in _wmInitDlg(). */
++    pDlgItem->x = 25;
++    pDlgItem->y = 13;
++    pDlgItem->cx = 147;
++    pDlgItem->cy = 62;  /* It will be used. */
++
++    pDlgItem->id = IDD_TEXT_MESSAGE;      /* an ID value */
++    if (!pSDLColors)
++        pDlgItem->offPresParams = 0;
++    else {
++        /* Presentation parameter for the static text - dialog colors. */
++        pDlgItem->offPresParams = pcDlgData - (PCHAR)pTemplate;
++        ((PPRESPARAMS)pcDlgData)->cb = 22;
++        pcDlgData += 4;
++        ((PPARAM)pcDlgData)->id = PP_FOREGROUNDCOLOR;
++        ((PPARAM)pcDlgData)->cb = 3;
++        ((PPARAM)pcDlgData)->ab[0] = pSDLColors[SDL_MESSAGEBOX_COLOR_TEXT].b;
++        ((PPARAM)pcDlgData)->ab[1] = pSDLColors[SDL_MESSAGEBOX_COLOR_TEXT].g;
++        ((PPARAM)pcDlgData)->ab[2] = pSDLColors[SDL_MESSAGEBOX_COLOR_TEXT].r;
++        pcDlgData += 11;
++        ((PPARAM)pcDlgData)->id = PP_BACKGROUNDCOLOR;
++        ((PPARAM)pcDlgData)->cb = 3;
++        ((PPARAM)pcDlgData)->ab[0] = pSDLColors[SDL_MESSAGEBOX_COLOR_BACKGROUND].b;
++        ((PPARAM)pcDlgData)->ab[1] = pSDLColors[SDL_MESSAGEBOX_COLOR_BACKGROUND].g;
++        ((PPARAM)pcDlgData)->ab[2] = pSDLColors[SDL_MESSAGEBOX_COLOR_BACKGROUND].r;
++        pcDlgData += 11;
++    }
++    pDlgItem->offCtlData = 0;
++
++    /* Third item info - static bitmap. */
++    pDlgItem++;
++    pDlgItem->fsItemStatus = 0;
++    pDlgItem->cChildren = 0;
++    pDlgItem->cchClassName = 0;
++    pDlgItem->offClassName = (USHORT)WC_STATIC;
++
++    pDlgItem->cchText = 3; /* 0xFF, low byte of the icon Id, high byte of icon Id. */
++    pDlgItem->offText = pcDlgData - (PCHAR)pTemplate;   /* Offset to the Id. */
++    /* Write system icon ID into dialog template. */
++    *((PBYTE)pcDlgData) = 0xFF; /* First byte is 0xFF, next 2 are system pointer Id. */
++    pcDlgData++;
++    *((PUSHORT)pcDlgData) = ((messageboxdata->flags & SDL_MESSAGEBOX_ERROR) != 0)?
++                              SPTR_ICONERROR :
++                                ((messageboxdata->flags & SDL_MESSAGEBOX_WARNING) != 0)?
++                                  SPTR_ICONWARNING : SPTR_ICONINFORMATION;
++    pcDlgData += 2;
++
++    pDlgItem->flStyle = SS_SYSICON | WS_VISIBLE;
++
++    pDlgItem->x = 4;
++    pDlgItem->y = 45; /* It will be really set in _wmInitDlg(). */
++    pDlgItem->cx = 0;
++    pDlgItem->cy = 0;
++
++    pDlgItem->id = IDD_BITMAP;
++    pDlgItem->offPresParams = 0;
++    pDlgItem->offCtlData = 0;
++
++    /* Next items - buttons. */
++    for (ulIdx = 0; ulIdx < cSDLBtnData; ulIdx++) {
++        pDlgItem++;
++
++        pDlgItem->fsItemStatus = 0;
++        pDlgItem->cChildren = 0;     /* No children. */
++        pDlgItem->cchClassName = 0;  /* 0 - offClassname is WC_ constant. */
++        pDlgItem->offClassName = (USHORT)WC_BUTTON;
++
++        pszBtnText = OS2_UTF8ToSys(pSDLBtnData[ulIdx].text);
++        cbBtnText = (!pszBtnText)? 1 : (SDL_strlen(pszBtnText) + 1);
++        pDlgItem->cchText = cbBtnText;
++        pDlgItem->offText = pcDlgData - (PCHAR)pTemplate; /* Offset to the text. */
++        /* Copy text for the button into the dialog template. */
++        if (pszBtnText != NULL) {
++            SDL_memcpy(pcDlgData, pszBtnText, cbBtnText);
++        } else {
++            *pcDlgData = '\0';
++        }
++        pcDlgData += pDlgItem->cchText;
++        SDL_free(pszBtnText);
++
++        pDlgItem->flStyle = BS_PUSHBUTTON | WS_TABSTOP | WS_VISIBLE;
++        if (pSDLBtnData[ulIdx].flags == SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT) {
++            pDlgItem->flStyle |= BS_DEFAULT;
++            pTemplate->iItemFocus = ulIdx + 3; /* +3 - frame, static text and icon. */
++            pSDLColor = &pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_SELECTED];
++        } else {
++            pSDLColor = &pSDLColors[SDL_MESSAGEBOX_COLOR_TEXT];
++        }
++
++        /* It will be really set in _wmInitDlg() */
++        pDlgItem->x = 10;
++        pDlgItem->y = 10;
++        pDlgItem->cx = 70;
++        pDlgItem->cy = 15;
++
++        pDlgItem->id = IDD_PB_FIRST + ulIdx;  /* an ID value */
++        if (!pSDLColors)
++            pDlgItem->offPresParams = 0;
++        else {
++            /* Presentation parameter for the button - dialog colors. */
++            pDlgItem->offPresParams = pcDlgData - (PCHAR)pTemplate;
++            ((PPRESPARAMS)pcDlgData)->cb = 44;
++            pcDlgData += 4;
++            ((PPARAM)pcDlgData)->id = PP_FOREGROUNDCOLOR;
++            ((PPARAM)pcDlgData)->cb = 3;
++            ((PPARAM)pcDlgData)->ab[0] = pSDLColor->b;
++            ((PPARAM)pcDlgData)->ab[1] = pSDLColor->g;
++            ((PPARAM)pcDlgData)->ab[2] = pSDLColor->r;
++            pcDlgData += 11;
++            ((PPARAM)pcDlgData)->id = PP_BACKGROUNDCOLOR;
++            ((PPARAM)pcDlgData)->cb = 3;
++            ((PPARAM)pcDlgData)->ab[0] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BACKGROUND].b;
++            ((PPARAM)pcDlgData)->ab[1] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BACKGROUND].g;
++            ((PPARAM)pcDlgData)->ab[2] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BACKGROUND].r;
++            pcDlgData += 11;
++            ((PPARAM)pcDlgData)->id = PP_BORDERLIGHTCOLOR;
++            ((PPARAM)pcDlgData)->cb = 3;
++            ((PPARAM)pcDlgData)->ab[0] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BORDER].b;
++            ((PPARAM)pcDlgData)->ab[1] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BORDER].g;
++            ((PPARAM)pcDlgData)->ab[2] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BORDER].r;
++            pcDlgData += 11;
++            ((PPARAM)pcDlgData)->id = PP_BORDERDARKCOLOR;
++            ((PPARAM)pcDlgData)->cb = 3;
++            ((PPARAM)pcDlgData)->ab[0] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BORDER].b;
++            ((PPARAM)pcDlgData)->ab[1] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BORDER].g;
++            ((PPARAM)pcDlgData)->ab[2] = pSDLColors[SDL_MESSAGEBOX_COLOR_BUTTON_BORDER].r;
++            pcDlgData += 11;
++        }
++        pDlgItem->offCtlData = 0;
++    }
++    /* Check, end of templ. data: &((PCHAR)pTemplate)[cbTemplate] == pcDlgData */
++
++    /* Create the dialog from template. */
++    stDlgData.cb = sizeof(MSGBOXDLGDATA);
++    stDlgData.hwndUnder = (messageboxdata->window && messageboxdata->window->internal)?
++                            messageboxdata->window->internal->hwnd : HWND_DESKTOP;
++
++    hwnd = WinCreateDlg(HWND_DESKTOP, /* Parent is desktop. */
++                        stDlgData.hwndUnder,
++                        (PFNWP)DynDlgProc, pTemplate, &stDlgData);
++    SDL_free(pTemplate);
++    SDL_free(pszTitle);
++    SDL_free(pszText);
++
++    return hwnd;
++}
++
++
++bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
++{
++    HWND    hwnd;
++    ULONG   ulRC;
++    SDL_MessageBoxButtonData
++            *pSDLBtnData = (SDL_MessageBoxButtonData *)messageboxdata->buttons;
++    ULONG   cSDLBtnData = messageboxdata->numbuttons;
++    BOOL    fVideoInitialized = SDL_WasInit(SDL_INIT_VIDEO) != 0;
++    HAB     hab;
++    HMQ     hmq;
++    BOOL    fSuccess = FALSE;
++
++    if (!fVideoInitialized) {
++        PTIB    tib;
++        PPIB    pib;
++
++        DosGetInfoBlocks(&tib, &pib);
++        if (pib->pib_ultype == 2 || pib->pib_ultype == 0) {
++            /* VIO windowable or fullscreen protect-mode session */
++            pib->pib_ultype = 3; /* Presentation Manager protect-mode session */
++        }
++
++        hab = WinInitialize(0);
++        if (hab == NULLHANDLE) {
++            debug_os2("WinInitialize() failed");
++            return SDL_SetError("WinInitialize() failed");
++        }
++        hmq = WinCreateMsgQueue(hab, 0);
++        if (hmq == NULLHANDLE) {
++            debug_os2("WinCreateMsgQueue() failed");
++            return SDL_SetError("WinCreateMsgQueue() failed");
++        }
++    }
++
++    /* Create dynamic dialog. */
++    hwnd = _makeDlg(messageboxdata);
++    /* Show dialog and obtain button Id. */
++    ulRC = WinProcessDlg(hwnd);
++    /* Destroy dialog, */
++    WinDestroyWindow(hwnd);
++
++    if (ulRC == DID_CANCEL) {
++        /* Window closed by ESC, Alt+F4 or system menu. */
++        ULONG   ulIdx;
++
++        for (ulIdx = 0; ulIdx < cSDLBtnData; ulIdx++, pSDLBtnData++) {
++            if (pSDLBtnData->flags == SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT) {
++                *buttonid = pSDLBtnData->buttonID;
++                fSuccess = TRUE;
++                break;
++            }
++        }
++    } else {
++        /* Button pressed. */
++        ulRC -= IDD_PB_FIRST;
++        if (ulRC < cSDLBtnData) {
++            *buttonid = pSDLBtnData[ulRC].buttonID;
++            fSuccess = TRUE;
++        }
++    }
++
++    if (!fVideoInitialized) {
++        WinDestroyMsgQueue(hmq);
++        WinTerminate(hab);
++    }
++
++    return fSuccess ? true : false;
++}
++
++#endif /* SDL_VIDEO_DRIVER_OS2 */
++
++/* vi: set ts=4 sw=4 expandtab: */
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.h sdl3/src/video/os2/SDL_os2messagebox.h
+--- upstream-sdl3/src/video/os2/SDL_os2messagebox.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2messagebox.h	2026-12-25 19:23:46.347321000 -0500
+@@ -0,0 +1,29 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++
++#ifndef SDL_os2messagebox_h_
++#define SDL_os2messagebox_h_
++
++#include "../SDL_sysvideo.h"
++
++extern bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid);
++
++#endif // SDL_os2messagebox_h_
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2mouse.c sdl3/src/video/os2/SDL_os2mouse.c
+--- upstream-sdl3/src/video/os2/SDL_os2mouse.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2mouse.c	2026-12-25 19:24:21.247717000 -0500
+@@ -0,0 +1,216 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_VIDEO_DRIVER_OS2
++
++#include "SDL_os2video.h"
++#include "../../events/SDL_mouse_c.h"
++#include "SDL_os2util.h"
++
++HPOINTER hptrCursor = NULLHANDLE;
++
++static SDL_Cursor *OS2_CreateCursorFromPointer(HPOINTER hptr)
++{
++    SDL_Cursor *cursor = (SDL_Cursor *)SDL_calloc(1, sizeof(SDL_Cursor));
++
++    if (!cursor) {
++        WinDestroyPointer(hptr);
++        return NULL;
++    }
++    cursor->internal = (SDL_CursorData *)hptr;
++    return cursor;
++}
++
++static SDL_Cursor *OS2_CreateCursor(SDL_Surface *surface, int hot_x, int hot_y)
++{
++    ULONG    ulMaxW = WinQuerySysValue(HWND_DESKTOP, SV_CXPOINTER);
++    ULONG    ulMaxH = WinQuerySysValue(HWND_DESKTOP, SV_CYPOINTER);
++    HPOINTER hptr;
++
++    if ((ULONG)surface->w > ulMaxW || (ULONG)surface->h > ulMaxH) {
++        SDL_SetError("Cursor image is %d x %d, maximum allowed is %u x %u",
++                     surface->w, surface->h, (unsigned int)ulMaxW, (unsigned int)ulMaxH);
++        return NULL;
++    }
++
++    hptr = utilCreatePointer(surface, hot_x, ulMaxH - hot_y - 1);
++    if (hptr == NULLHANDLE) {
++        return NULL;
++    }
++    return OS2_CreateCursorFromPointer(hptr);
++}
++
++static SDL_Cursor *OS2_CreateSystemCursor(SDL_SystemCursor id)
++{
++    LONG     lSysId;
++    HPOINTER hptr;
++
++    switch (id) {
++    case SDL_SYSTEM_CURSOR_DEFAULT:     lSysId = SPTR_ARROW;    break;
++    case SDL_SYSTEM_CURSOR_TEXT:        lSysId = SPTR_TEXT;     break;
++    case SDL_SYSTEM_CURSOR_WAIT:        lSysId = SPTR_WAIT;     break;
++    case SDL_SYSTEM_CURSOR_PROGRESS:    lSysId = SPTR_WAIT;     break;
++    case SDL_SYSTEM_CURSOR_CROSSHAIR:   lSysId = SPTR_MOVE;     break;
++    case SDL_SYSTEM_CURSOR_NWSE_RESIZE:
++    case SDL_SYSTEM_CURSOR_NW_RESIZE:
++    case SDL_SYSTEM_CURSOR_SE_RESIZE:   lSysId = SPTR_SIZENWSE; break;
++    case SDL_SYSTEM_CURSOR_NESW_RESIZE:
++    case SDL_SYSTEM_CURSOR_NE_RESIZE:
++    case SDL_SYSTEM_CURSOR_SW_RESIZE:   lSysId = SPTR_SIZENESW; break;
++    case SDL_SYSTEM_CURSOR_EW_RESIZE:
++    case SDL_SYSTEM_CURSOR_E_RESIZE:
++    case SDL_SYSTEM_CURSOR_W_RESIZE:    lSysId = SPTR_SIZEWE;   break;
++    case SDL_SYSTEM_CURSOR_NS_RESIZE:
++    case SDL_SYSTEM_CURSOR_N_RESIZE:
++    case SDL_SYSTEM_CURSOR_S_RESIZE:    lSysId = SPTR_SIZENS;   break;
++    case SDL_SYSTEM_CURSOR_MOVE:        lSysId = SPTR_MOVE;     break;
++    case SDL_SYSTEM_CURSOR_NOT_ALLOWED: lSysId = SPTR_ILLEGAL;  break;
++    case SDL_SYSTEM_CURSOR_POINTER:     lSysId = SPTR_ARROW;    break;
++    default:
++        SDL_SetError("Unknown system cursor id %d", (int)id);
++        return NULL;
++    }
++
++    // On eCS/ArcaOS fCopy=TRUE/FALSE gives different "wait" icons.
++    hptr = WinQuerySysPointer(HWND_DESKTOP, lSysId, id == SDL_SYSTEM_CURSOR_WAIT);
++    if (hptr == NULLHANDLE) {
++        SDL_SetError("Cannot load OS/2 system pointer %d", (int)lSysId);
++        return NULL;
++    }
++
++    return OS2_CreateCursorFromPointer(hptr);
++}
++
++static void OS2_FreeCursor(SDL_Cursor *cursor)
++{
++    HPOINTER hptr = (HPOINTER)cursor->internal;
++
++    if (hptr == hptrCursor) {
++        hptrCursor = WinQuerySysPointer(HWND_DESKTOP, SPTR_ARROW, TRUE);
++    }
++    WinDestroyPointer(hptr);
++    SDL_free(cursor);
++}
++
++static bool OS2_ShowCursor(SDL_Cursor *cursor)
++{
++    hptrCursor = cursor ? (HPOINTER)cursor->internal : NULLHANDLE;
++    if (SDL_GetMouseFocus() != NULL) {
++        WinSetPointer(HWND_DESKTOP, hptrCursor);
++    }
++    return true;
++}
++
++static bool OS2_WarpMouse(SDL_Window *window, float x, float y)
++{
++    SDL_WindowData *pWinData = window->internal;
++    POINTL pointl;
++
++    pointl.x = (LONG)x;
++    pointl.y = window->h - (LONG)y - 1;
++    WinMapWindowPoints(pWinData->hwnd, HWND_DESKTOP, &pointl, 1);
++    pWinData->lSkipWMMouseMove++;
++    WinSetPointerPos(HWND_DESKTOP, pointl.x, pointl.y);
++    SDL_SendMouseMotion(0, window, SDL_GLOBAL_MOUSE_ID, false, x, y);
++    return true;
++}
++
++static bool OS2_WarpMouseGlobal(float x, float y)
++{
++    WinSetPointerPos(HWND_DESKTOP, (LONG)x,
++                     WinQuerySysValue(HWND_DESKTOP, SV_CYSCREEN) - (LONG)y - 1);
++    return true;
++}
++
++static bool OS2_CaptureMouse(SDL_Window *window)
++{
++    return WinSetCapture(HWND_DESKTOP, window ? window->internal->hwnd : NULLHANDLE) ? true : false;
++}
++
++static SDL_MouseButtonFlags OS2_GetGlobalMouseState(float *x, float *y)
++{
++    POINTL pointl;
++    SDL_MouseButtonFlags res;
++
++    WinQueryPointerPos(HWND_DESKTOP, &pointl);
++    *x = (float)pointl.x;
++    *y = (float)(WinQuerySysValue(HWND_DESKTOP, SV_CYSCREEN) - pointl.y - 1);
++
++    res = (WinGetKeyState(HWND_DESKTOP, VK_BUTTON1) & 0x8000) ? SDL_BUTTON_LMASK : 0;
++    if (WinGetKeyState(HWND_DESKTOP, VK_BUTTON2) & 0x8000) {
++        res |= SDL_BUTTON_RMASK;
++    }
++    if (WinGetKeyState(HWND_DESKTOP, VK_BUTTON3) & 0x8000) {
++        res |= SDL_BUTTON_MMASK;
++    }
++    return res;
++}
++
++static bool OS2_SetRelativeMouseMode(bool enabled)
++{
++    SDL_Window *window = SDL_GetKeyboardFocus();
++
++    if (window && window->internal) {
++        SDL_WindowData *pWinData = window->internal;
++
++        if (enabled) {
++            POINTL pointl;
++
++            pointl.x = window->w / 2;
++            pointl.y = window->h / 2;
++            WinMapWindowPoints(pWinData->hwnd, HWND_DESKTOP, &pointl, 1);
++            pWinData->lSkipWMMouseMove++;
++            WinSetPointerPos(HWND_DESKTOP, pointl.x, pointl.y);
++            WinSetCapture(HWND_DESKTOP, pWinData->hwnd);
++        } else if (!pWinData->grabbed) {
++            WinSetCapture(HWND_DESKTOP, NULLHANDLE);
++        }
++    }
++    return true;
++}
++
++void OS2_InitMouse(SDL_VideoDevice *_this)
++{
++    SDL_Mouse *mouse = SDL_GetMouse();
++
++    mouse->CreateCursor        = OS2_CreateCursor;
++    mouse->CreateSystemCursor  = OS2_CreateSystemCursor;
++    mouse->ShowCursor          = OS2_ShowCursor;
++    mouse->FreeCursor          = OS2_FreeCursor;
++    mouse->WarpMouse           = OS2_WarpMouse;
++    mouse->WarpMouseGlobal     = OS2_WarpMouseGlobal;
++    mouse->SetRelativeMouseMode = OS2_SetRelativeMouseMode;
++    mouse->CaptureMouse        = OS2_CaptureMouse;
++    mouse->GetGlobalMouseState = OS2_GetGlobalMouseState;
++
++    SDL_SetDefaultCursor(OS2_CreateSystemCursor(SDL_SYSTEM_CURSOR_DEFAULT));
++    if (hptrCursor == NULLHANDLE) {
++        hptrCursor = WinQuerySysPointer(HWND_DESKTOP, SPTR_ARROW, TRUE);
++    }
++}
++
++void OS2_QuitMouse(SDL_VideoDevice *_this)
++{
++    // The default cursor is released by SDL_QuitMouse().
++}
++
++#endif // SDL_VIDEO_DRIVER_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2output.h sdl3/src/video/os2/SDL_os2output.h
+--- upstream-sdl3/src/video/os2/SDL_os2output.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2output.h	2026-12-25 18:43:16.380555300 -0500
+@@ -0,0 +1,55 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#ifndef SDL_os2output_h_
++#define SDL_os2output_h_
++
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_WIN
++#define INCL_GPI
++#include <os2.h>
++
++typedef struct _VODATA *PVODATA;
++
++typedef struct _VIDEOOUTPUTINFO {
++    ULONG     ulBPP;
++    ULONG     fccColorEncoding;
++    ULONG     ulScanLineSize;
++    ULONG     ulHorizResolution;
++    ULONG     ulVertResolution;
++} VIDEOOUTPUTINFO;
++
++typedef struct _OS2VIDEOOUTPUT {
++    BOOL (*QueryInfo)(VIDEOOUTPUTINFO *pInfo);
++    PVODATA (*Open)(void);
++    VOID (*Close)(PVODATA pVOData);
++    BOOL (*SetVisibleRegion)(PVODATA pVOData, HWND hwnd, BOOL fVisible);
++    PVOID (*VideoBufAlloc)(PVODATA pVOData, ULONG ulWidth, ULONG ulHeight,
++                           ULONG ulBPP, ULONG fccColorEncoding,
++                           PULONG pulScanLineSize);
++    VOID (*VideoBufFree)(PVODATA pVOData);
++    BOOL (*Update)(PVODATA pVOData, HWND hwnd, const SDL_Rect *pSDLRects,
++                   ULONG cSDLRects);
++} OS2VIDEOOUTPUT;
++
++extern OS2VIDEOOUTPUT voDive;
++
++#endif // SDL_os2output_h_
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2util.c sdl3/src/video/os2/SDL_os2util.c
+--- upstream-sdl3/src/video/os2/SDL_os2util.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2util.c	2026-12-25 18:43:57.718603100 -0500
+@@ -0,0 +1,110 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_VIDEO_DRIVER_OS2
++
++#include "SDL_os2util.h"
++
++HPOINTER utilCreatePointer(SDL_Surface *surface, ULONG ulHotX, ULONG ulHotY)
++{
++    HBITMAP             hbm;
++    BITMAPINFOHEADER2   bmih;
++    BITMAPINFO          bmi;
++    HPS                 hps;
++    PULONG              pulBitmap;
++    PULONG              pulDst, pulSrc, pulDstMask;
++    ULONG               ulY, ulX;
++    HPOINTER            hptr = NULLHANDLE;
++    SDL_Surface        *argb = NULL;
++
++    if (surface->format != SDL_PIXELFORMAT_ARGB8888) {
++        argb = SDL_ConvertSurface(surface, SDL_PIXELFORMAT_ARGB8888);
++        if (!argb) {
++            return NULLHANDLE;
++        }
++        surface = argb;
++    }
++
++    pulBitmap = (PULONG)SDL_malloc(surface->h * surface->w * 2 * sizeof(ULONG));
++    if (!pulBitmap) {
++        SDL_DestroySurface(argb);
++        return NULLHANDLE;
++    }
++
++    // Last line of the image part and of the mask part of the result bitmap.
++    pulDst = &pulBitmap[(surface->h - 1) * surface->w];
++    pulDstMask = &pulBitmap[(2 * surface->h - 1) * surface->w];
++    pulSrc = (PULONG)surface->pixels;
++
++    for (ulY = 0; ulY < (ULONG)surface->h; ulY++) {
++        for (ulX = 0; ulX < (ULONG)surface->w; ulX++) {
++            if ((pulSrc[ulX] & 0xFF000000) == 0) {
++                pulDst[ulX] = 0;
++                pulDstMask[ulX] = 0xFFFFFFFF;
++            } else {
++                pulDst[ulX] = pulSrc[ulX] & 0xFFFFFF;
++                pulDstMask[ulX] = 0;
++            }
++        }
++        pulDst -= surface->w;
++        pulDstMask -= surface->w;
++        pulSrc = (PULONG)(((PCHAR)pulSrc) + surface->pitch);
++    }
++
++    SDL_zero(bmih);
++    SDL_zero(bmi);
++
++    bmih.cbFix          = sizeof(BITMAPINFOHEADER2);
++    bmih.cx             = surface->w;
++    bmih.cy             = 2 * surface->h;
++    bmih.cPlanes        = 1;
++    bmih.cBitCount      = 32;
++    bmih.ulCompression  = BCA_UNCOMP;
++    bmih.cbImage        = bmih.cx * bmih.cy * 4;
++
++    bmi.cbFix           = sizeof(BITMAPINFOHEADER);
++    bmi.cx              = bmih.cx;
++    bmi.cy              = bmih.cy;
++    bmi.cPlanes         = 1;
++    bmi.cBitCount       = 32;
++
++    hps = WinGetPS(HWND_DESKTOP);
++    hbm = GpiCreateBitmap(hps, (PBITMAPINFOHEADER2)&bmih, CBM_INIT,
++                          (PBYTE)pulBitmap, (PBITMAPINFO2)&bmi);
++    if (hbm == GPI_ERROR) {
++        debug_os2("GpiCreateBitmap() failed");
++    } else {
++        hptr = WinCreatePointer(HWND_DESKTOP, hbm, TRUE, ulHotX, ulHotY);
++        if (hptr == NULLHANDLE) {
++            debug_os2("WinCreatePointer() failed");
++        }
++        GpiDeleteBitmap(hbm);
++    }
++
++    WinReleasePS(hps);
++    SDL_free(pulBitmap);
++    SDL_DestroySurface(argb);
++
++    return hptr;
++}
++
++#endif // SDL_VIDEO_DRIVER_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2util.h sdl3/src/video/os2/SDL_os2util.h
+--- upstream-sdl3/src/video/os2/SDL_os2util.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2util.h	2026-12-25 18:43:16.463059400 -0500
+@@ -0,0 +1,33 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#ifndef SDL_os2util_h_
++#define SDL_os2util_h_
++
++#include "../SDL_sysvideo.h"
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_WIN
++#define INCL_GPI
++#include <os2.h>
++
++extern HPOINTER utilCreatePointer(SDL_Surface *surface, ULONG ulHotX, ULONG ulHotY);
++
++#endif // SDL_os2util_h_
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/video/os2/SDL_os2video.c
+--- upstream-sdl3/src/video/os2/SDL_os2video.c	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2video.c	2026-12-26 09:08:10.742575700 -0500
+@@ -0,0 +1,963 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#include "SDL_internal.h"
++
++#ifdef SDL_VIDEO_DRIVER_OS2
++
++#include "../SDL_pixels_c.h"
++#include "../../events/SDL_events_c.h"
++#include "../../events/SDL_keyboard_c.h"
++#include "../../events/SDL_mouse_c.h"
++#include "../../events/SDL_windowevents_c.h"
++#include "../../events/SDL_dropevents_c.h"
++#include "SDL_os2video.h"
++#include "SDL_os2util.h"
++#include "SDL_os2messagebox.h"
++
++#define __MEERROR_H__
++#define _MEERROR_H_
++#include <mmioos2.h>
++#include <fourcc.h>
++#ifndef FOURCC_R666
++#define FOURCC_R666 mmioFOURCC('R','6','6','6')
++#endif
++
++#define WIN_CLIENT_CLASS        "SDL3"
++#define OS2DRIVER_NAME          "os2"
++
++static const SDL_Scancode aSDLScancode[] = {
++         /*   0                       1                           2                           3                           4                        5                                                       6                           7 */
++         /*   8                       9                           A                           B                           C                        D                                                       E                           F */
++         SDL_SCANCODE_UNKNOWN,        SDL_SCANCODE_ESCAPE,        SDL_SCANCODE_1,             SDL_SCANCODE_2,             SDL_SCANCODE_3,          SDL_SCANCODE_4,             SDL_SCANCODE_5,             SDL_SCANCODE_6,          /* 0 */
++         SDL_SCANCODE_7,              SDL_SCANCODE_8,             SDL_SCANCODE_9,             SDL_SCANCODE_0,             SDL_SCANCODE_MINUS,      SDL_SCANCODE_EQUALS,        SDL_SCANCODE_BACKSPACE,     SDL_SCANCODE_TAB,        /* 0 */
++
++         SDL_SCANCODE_Q,              SDL_SCANCODE_W,             SDL_SCANCODE_E,             SDL_SCANCODE_R,             SDL_SCANCODE_T,          SDL_SCANCODE_Y,             SDL_SCANCODE_U,             SDL_SCANCODE_I,          /* 1 */
++         SDL_SCANCODE_O,              SDL_SCANCODE_P,             SDL_SCANCODE_LEFTBRACKET,   SDL_SCANCODE_RIGHTBRACKET,  SDL_SCANCODE_RETURN,     SDL_SCANCODE_LCTRL,         SDL_SCANCODE_A,             SDL_SCANCODE_S,          /* 1 */
++
++         SDL_SCANCODE_D,              SDL_SCANCODE_F,             SDL_SCANCODE_G,             SDL_SCANCODE_H,             SDL_SCANCODE_J,          SDL_SCANCODE_K,             SDL_SCANCODE_L,             SDL_SCANCODE_SEMICOLON,  /* 2 */
++         SDL_SCANCODE_APOSTROPHE,     SDL_SCANCODE_GRAVE,         SDL_SCANCODE_LSHIFT,        SDL_SCANCODE_BACKSLASH,     SDL_SCANCODE_Z,          SDL_SCANCODE_X,             SDL_SCANCODE_C,             SDL_SCANCODE_V,          /* 2 */
++
++         SDL_SCANCODE_B,              SDL_SCANCODE_N,             SDL_SCANCODE_M,             SDL_SCANCODE_COMMA,         SDL_SCANCODE_PERIOD,     SDL_SCANCODE_SLASH,         SDL_SCANCODE_RSHIFT,  /*55*/SDL_SCANCODE_KP_MULTIPLY,/* 3 */
++         SDL_SCANCODE_LALT,           SDL_SCANCODE_SPACE,         SDL_SCANCODE_CAPSLOCK,      SDL_SCANCODE_F1,            SDL_SCANCODE_F2,         SDL_SCANCODE_F3,            SDL_SCANCODE_F4,            SDL_SCANCODE_F5,         /* 3 */
++
++         SDL_SCANCODE_F6,             SDL_SCANCODE_F7,            SDL_SCANCODE_F8,            SDL_SCANCODE_F9,            SDL_SCANCODE_F10,        SDL_SCANCODE_NUMLOCKCLEAR,  SDL_SCANCODE_SCROLLLOCK,    SDL_SCANCODE_KP_7,       /* 4 */
++ /*72*/  SDL_SCANCODE_KP_8,     /*73*/SDL_SCANCODE_KP_9,          SDL_SCANCODE_KP_MINUS,/*75*/SDL_SCANCODE_KP_4,    /*76*/SDL_SCANCODE_KP_5, /*77*/SDL_SCANCODE_KP_6,    /*78*/SDL_SCANCODE_KP_PLUS, /*79*/SDL_SCANCODE_KP_1,       /* 4 */
++
++ /*80*/  SDL_SCANCODE_KP_2,     /*81*/SDL_SCANCODE_KP_3,          SDL_SCANCODE_KP_0,    /*83*/SDL_SCANCODE_KP_PERIOD,     SDL_SCANCODE_UNKNOWN,    SDL_SCANCODE_UNKNOWN,       SDL_SCANCODE_NONUSBACKSLASH,SDL_SCANCODE_F11,        /* 5 */
++ /*88*/  SDL_SCANCODE_F12,      /*89*/SDL_SCANCODE_PAUSE,   /*90*/SDL_SCANCODE_KP_ENTER,/*91*/SDL_SCANCODE_RCTRL,   /*92*/SDL_SCANCODE_KP_DIVIDE,  SDL_SCANCODE_APPLICATION,   SDL_SCANCODE_RALT,    /*95*/SDL_SCANCODE_UNKNOWN,    /* 5 */
++
++ /*96*/  SDL_SCANCODE_HOME,     /*97*/SDL_SCANCODE_UP,      /*98*/SDL_SCANCODE_PAGEUP,        SDL_SCANCODE_LEFT,   /*100*/SDL_SCANCODE_RIGHT,      SDL_SCANCODE_END,    /*102*/SDL_SCANCODE_DOWN,   /*103*/SDL_SCANCODE_PAGEDOWN,   /* 6 */
++/*104*/  SDL_SCANCODE_F17,     /*105*/SDL_SCANCODE_DELETE,        SDL_SCANCODE_F19,           SDL_SCANCODE_UNKNOWN,       SDL_SCANCODE_UNKNOWN,    SDL_SCANCODE_UNKNOWN,/*110*/SDL_SCANCODE_UNKNOWN,/*111*/SDL_SCANCODE_UNKNOWN,    /* 6 */
++
++/*112*/  SDL_SCANCODE_INTERNATIONAL2, SDL_SCANCODE_UNKNOWN,       SDL_SCANCODE_UNKNOWN,       SDL_SCANCODE_INTERNATIONAL1,SDL_SCANCODE_UNKNOWN,    SDL_SCANCODE_UNKNOWN,       SDL_SCANCODE_UNKNOWN,       SDL_SCANCODE_UNKNOWN,    /* 7 */
++/*120*/  SDL_SCANCODE_UNKNOWN,        SDL_SCANCODE_INTERNATIONAL4,SDL_SCANCODE_UNKNOWN,       SDL_SCANCODE_INTERNATIONAL5,SDL_SCANCODE_APPLICATION,SDL_SCANCODE_INTERNATIONAL3,SDL_SCANCODE_LGUI,          SDL_SCANCODE_RGUI        /* 7 */
++};
++
++// Utilities
++static SDL_PixelFormat OS2_GetPixelFormat(ULONG ulBPP, ULONG fccColorEncoding)
++{
++    Uint32 Rmask, Gmask, Bmask;
++
++    switch (fccColorEncoding) {
++    case FOURCC_R555: Rmask = 0x7C00; Gmask = 0x03E0; Bmask = 0x001F; break;
++    case FOURCC_R565: Rmask = 0xF800; Gmask = 0x07E0; Bmask = 0x001F; break;
++    case FOURCC_RGB3:
++    case FOURCC_RGB4: Rmask = 0x0000FF; Gmask = 0x00FF00; Bmask = 0xFF0000; break;
++    case FOURCC_BGR3:
++    case FOURCC_BGR4: Rmask = 0xFF0000; Gmask = 0x00FF00; Bmask = 0x0000FF; break;
++    default:
++        return SDL_PIXELFORMAT_UNKNOWN;     // palettized and exotic modes are not supported
++    }
++
++    return SDL_GetPixelFormatForMasks((int)ulBPP, Rmask, Gmask, Bmask, 0);
++}
++
++static void OS2_GetDesktopSize(int *w, int *h)
++{
++    *w = (int)WinQuerySysValue(HWND_DESKTOP, SV_CXSCREEN);
++    *h = (int)WinQuerySysValue(HWND_DESKTOP, SV_CYSCREEN);
++}
++
++static void OS2_SetVisibleRegion(SDL_WindowData *pWinData, BOOL fVisible)
++{
++    if (pWinData->pVOData) {
++        pWinData->pOutput->SetVisibleRegion(pWinData->pVOData, pWinData->hwnd, fVisible);
++    }
++}
++
++// PM window procedures
++static void OS2_WMPaint(SDL_WindowData *pWinData, HWND hwnd)
++{
++    if (!pWinData->pVOData ||
++        !pWinData->pOutput->Update(pWinData->pVOData, hwnd, NULL, 0)) {
++        RECTL rectl;
++        HPS   hps = WinBeginPaint(hwnd, 0, &rectl);
++
++        WinFillRect(hps, &rectl, CLR_BLACK);
++        WinEndPaint(hps);
++    }
++}
++
++bool OS2_MouseIsCaptured(SDL_WindowData *pWinData)
++{
++    return pWinData->grabbed || SDL_GetMouse()->relative_mode;
++}
++
++static void OS2_WMMouseMove(SDL_WindowData *pWinData, SHORT lX, SHORT lY)
++{
++    SDL_Window *window = pWinData->window;
++    SDL_Mouse *mouse = SDL_GetMouse();
++    bool focused = (window->flags & SDL_WINDOW_INPUT_FOCUS) != 0;
++    POINTL pointl;
++
++    if (mouse->relative_mode && focused) {
++        // Report the distance from the window center, then put the pointer back there.
++        int cx = window->w / 2, cy = window->h / 2;
++
++        pointl.x = cx;
++        pointl.y = cy;
++        WinMapWindowPoints(pWinData->hwnd, HWND_DESKTOP, &pointl, 1);
++        SDL_SendMouseMotion(0, window, SDL_GLOBAL_MOUSE_ID, true, (float)(lX - cx), (float)(cy - lY));
++        pWinData->lSkipWMMouseMove++;
++        WinSetPointerPos(HWND_DESKTOP, pointl.x, pointl.y);
++        return;
++    }
++
++    if (pWinData->grabbed && focused && WinQueryCapture(HWND_DESKTOP) == pWinData->hwnd) {
++        SHORT cx = lX, cy = lY;
++
++        if (cx < 0) {
++            cx = 0;
++        } else if (cx >= window->w) {
++            cx = (SHORT)(window->w - 1);
++        }
++        if (cy < 0) {
++            cy = 0;
++        } else if (cy >= window->h) {
++            cy = (SHORT)(window->h - 1);
++        }
++        if (cx != lX || cy != lY) {
++            lX = cx;
++            lY = cy;
++            pointl.x = cx;
++            pointl.y = cy;
++            WinMapWindowPoints(pWinData->hwnd, HWND_DESKTOP, &pointl, 1);
++            pWinData->lSkipWMMouseMove++;
++            WinSetPointerPos(HWND_DESKTOP, pointl.x, pointl.y);
++        }
++    }
++
++    SDL_SendMouseMotion(0, window, SDL_GLOBAL_MOUSE_ID, false,
++                        (float)lX, (float)(window->h - lY - 1));
++}
++
++static void OS2_WMMouseButton(SDL_WindowData *pWinData, int iButton, bool down)
++{
++    static const Uint8 aBtn[3] = { SDL_BUTTON_LEFT, SDL_BUTTON_RIGHT, SDL_BUTTON_MIDDLE };
++
++    // Keep the mouse captured while a button is held so the release is not lost.
++    if (down) {
++        WinSetCapture(HWND_DESKTOP, pWinData->hwnd);
++    } else if (!OS2_MouseIsCaptured(pWinData) && WinQueryCapture(HWND_DESKTOP) == pWinData->hwnd) {
++        WinSetCapture(HWND_DESKTOP, NULLHANDLE);
++    }
++
++    SDL_SendMouseButton(0, pWinData->window, SDL_GLOBAL_MOUSE_ID, aBtn[iButton], down);
++}
++
++static void OS2_WMChar(SDL_WindowData *pWinData, MPARAM mp1, MPARAM mp2)
++{
++    ULONG ulFlags = SHORT1FROMMP(mp1);        // WM_CHAR flags
++    ULONG ulVirtualKey = SHORT2FROMMP(mp2);   // virtual key code VK_*
++    ULONG ulCharCode = SHORT1FROMMP(mp2);     // character code
++    ULONG ulScanCode = CHAR4FROMMP(mp1);      // scan code
++    bool down = (ulFlags & KC_KEYUP) == 0;
++
++    if (down && ((ulFlags & (KC_VIRTUALKEY | KC_ALT)) == (KC_VIRTUALKEY | KC_ALT)) &&
++        (ulVirtualKey == VK_F4)) {
++        SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_CLOSE_REQUESTED, 0, 0);
++    }
++
++    if ((ulFlags & KC_SCANCODE) != 0 && ulScanCode < SDL_arraysize(aSDLScancode)) {
++        SDL_SendKeyboardKey(0, SDL_GLOBAL_KEYBOARD_ID, (int)ulScanCode,
++                            aSDLScancode[ulScanCode], down);
++    }
++
++    if (down && (ulFlags & KC_CHAR) != 0 && (ulFlags & (KC_CTRL | KC_ALT)) == 0 &&
++        (ulCharCode & 0xFF) >= 32 && (ulCharCode & 0xFF) != 127) {
++        char acChar[3];
++        char *utf8;
++
++        acChar[0] = (char)(ulCharCode & 0xFF);
++        acChar[1] = (char)((ulCharCode >> 8) & 0xFF);   // second byte of a DBCS character
++        acChar[2] = '\0';
++        utf8 = OS2_SysToUTF8(acChar);
++        SDL_SendKeyboardText((utf8 && *utf8) ? utf8 : acChar);
++        SDL_free(utf8);
++    }
++}
++
++static void OS2_WMMove(SDL_WindowData *pWinData)
++{
++    int  dw, dh;
++    RECTL rectl;
++
++    SWP   swp;
++
++    OS2_GetDesktopSize(&dw, &dh);
++    // Derive the client rectangle from the frame: WM_MOVE can arrive before the client is resized.
++    WinQueryWindowPos(pWinData->hwndFrame, &swp);
++    rectl.xLeft = swp.x;
++    rectl.yBottom = swp.y;
++    rectl.xRight = swp.x + swp.cx;
++    rectl.yTop = swp.y + swp.cy;
++    WinCalcFrameRect(pWinData->hwndFrame, &rectl, TRUE);
++    SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_MOVED,
++                        rectl.xLeft, dh - rectl.yTop);
++}
++
++static MRESULT EXPENTRY OS2_FrameProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
++{
++    HWND hwndClient = WinQueryWindow(hwnd, QW_BOTTOM);
++    SDL_WindowData *pWinData = (SDL_WindowData *)WinQueryWindowULong(hwndClient, 0);
++
++    if (!pWinData) {
++        return WinDefWindowProc(hwnd, msg, mp1, mp2);
++    }
++
++    switch (msg) {
++    case WM_QUERYTRACKINFO:
++        {
++            MRESULT mr = pWinData->fnWndFrameProc(hwnd, msg, mp1, mp2);
++            PTRACKINFO pti = (PTRACKINFO)PVOIDFROMMP(mp2);
++            SDL_Window *window = pWinData->window;
++            RECTL rectl;
++
++            if (mr && pti && (window->flags & SDL_WINDOW_RESIZABLE) != 0) {
++                if (window->min_w > 0 || window->min_h > 0) {
++                    rectl.xLeft = 0; rectl.yBottom = 0;
++                    rectl.xRight = window->min_w; rectl.yTop = window->min_h;
++                    WinCalcFrameRect(hwnd, &rectl, FALSE);
++                    if (window->min_w > 0) {
++                        pti->ptlMinTrackSize.x = rectl.xRight - rectl.xLeft;
++                    }
++                    if (window->min_h > 0) {
++                        pti->ptlMinTrackSize.y = rectl.yTop - rectl.yBottom;
++                    }
++                }
++                if (window->max_w > 0 || window->max_h > 0) {
++                    rectl.xLeft = 0; rectl.yBottom = 0;
++                    rectl.xRight = window->max_w; rectl.yTop = window->max_h;
++                    WinCalcFrameRect(hwnd, &rectl, FALSE);
++                    if (window->max_w > 0) {
++                        pti->ptlMaxTrackSize.x = rectl.xRight - rectl.xLeft;
++                    }
++                    if (window->max_h > 0) {
++                        pti->ptlMaxTrackSize.y = rectl.yTop - rectl.yBottom;
++                    }
++                }
++            }
++            return mr;
++        }
++
++    case WM_MINMAXFRAME:
++        if ((((PSWP)mp1)->fl & (SWP_RESTORE | SWP_MAXIMIZE)) != 0) {
++            pWinData->minimized = false;
++        }
++        if ((((PSWP)mp1)->fl & SWP_RESTORE) != 0) {
++            SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_RESTORED, 0, 0);
++        }
++        if ((((PSWP)mp1)->fl & SWP_MINIMIZE) != 0) {
++            pWinData->minimized = true;
++            SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_MINIMIZED, 0, 0);
++        }
++        if ((((PSWP)mp1)->fl & SWP_MAXIMIZE) != 0) {
++            SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_MAXIMIZED, 0, 0);
++        }
++        break;
++    }
++
++    return pWinData->fnWndFrameProc(hwnd, msg, mp1, mp2);
++}
++
++static MRESULT EXPENTRY OS2_ClientProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
++{
++    SDL_WindowData *pWinData = (SDL_WindowData *)WinQueryWindowULong(hwnd, 0);
++
++    if (!pWinData) {
++        return WinDefWindowProc(hwnd, msg, mp1, mp2);
++    }
++
++    switch (msg) {
++    case WM_CLOSE:
++    case WM_QUIT:
++        SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_CLOSE_REQUESTED, 0, 0);
++        if (!pWinData->fnUserWndProc) {
++            return (MRESULT)FALSE;
++        }
++        break;
++
++    case WM_PAINT:
++        OS2_WMPaint(pWinData, hwnd);
++        break;
++
++    case WM_SHOW:
++        if (!pWinData->shown) {
++            break;      // PM shows/hides the window during creation: not an SDL event yet
++        }
++        SDL_SendWindowEvent(pWinData->window,
++                            (SHORT1FROMMP(mp1) == 0) ? SDL_EVENT_WINDOW_HIDDEN : SDL_EVENT_WINDOW_SHOWN,
++                            0, 0);
++        break;
++
++    case WM_UPDATEFRAME:
++        return (MRESULT)TRUE;   // no further action for the frame control window procedure
++
++    case WM_ACTIVATE:
++        if ((BOOL)mp1) {
++            SDL_SetKeyboardFocus(pWinData->window);
++            if (OS2_MouseIsCaptured(pWinData)) {
++                WinSetCapture(HWND_DESKTOP, pWinData->hwnd);
++            }
++        } else {
++            if (SDL_GetKeyboardFocus() == pWinData->window) {
++                SDL_SetKeyboardFocus(NULL);
++            }
++            WinSetCapture(HWND_DESKTOP, NULLHANDLE);
++        }
++        break;
++
++    case WM_MOUSEMOVE:
++        WinSetPointer(HWND_DESKTOP, hptrCursor);
++        if (pWinData->lSkipWMMouseMove > 0) {
++            pWinData->lSkipWMMouseMove--;
++        } else {
++            OS2_WMMouseMove(pWinData, SHORT1FROMMP(mp1), SHORT2FROMMP(mp1));
++        }
++        return (MRESULT)FALSE;
++
++    case WM_BUTTON1DOWN:
++    case WM_BUTTON1DBLCLK:
++        OS2_WMMouseButton(pWinData, 0, true);
++        break;
++    case WM_BUTTON1UP:
++        OS2_WMMouseButton(pWinData, 0, false);
++        break;
++    case WM_BUTTON2DOWN:
++    case WM_BUTTON2DBLCLK:
++        OS2_WMMouseButton(pWinData, 1, true);
++        break;
++    case WM_BUTTON2UP:
++        OS2_WMMouseButton(pWinData, 1, false);
++        break;
++    case WM_BUTTON3DOWN:
++    case WM_BUTTON3DBLCLK:
++        OS2_WMMouseButton(pWinData, 2, true);
++        break;
++    case WM_BUTTON3UP:
++        OS2_WMMouseButton(pWinData, 2, false);
++        break;
++
++    case WM_TRANSLATEACCEL:
++        // ALT and accelerator keys must reach WM_CHAR
++        if (!mp1 || ((PQMSG)mp1)->msg != WM_CHAR) {
++            break;
++        }
++        return (MRESULT)FALSE;
++
++    case WM_CHAR:
++        OS2_WMChar(pWinData, mp1, mp2);
++        break;
++
++    case WM_SIZE:
++        // SDL drops unchanged sizes and positions itself: no need to count the messages PM will send.
++        if (!pWinData->minimized && !pWinData->ignoreGeometry) {
++            SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_RESIZED,
++                                SHORT1FROMMP(mp2), SHORT2FROMMP(mp2));
++        }
++        break;
++
++    case WM_MOVE:
++        if (!pWinData->minimized && !pWinData->ignoreGeometry) {
++            OS2_WMMove(pWinData);
++        }
++        break;
++
++    case WM_VRNENABLED:
++        OS2_SetVisibleRegion(pWinData, TRUE);
++        return (MRESULT)TRUE;
++
++    case WM_VRNDISABLED:
++        OS2_SetVisibleRegion(pWinData, FALSE);
++        return (MRESULT)TRUE;
++    }
++
++    return pWinData->fnUserWndProc ?
++           pWinData->fnUserWndProc(hwnd, msg, mp1, mp2) :
++           WinDefWindowProc(hwnd, msg, mp1, mp2);
++}
++
++// Events
++static void OS2_PumpEvents(SDL_VideoDevice *_this)
++{
++    SDL_VideoData *pVData = _this->internal;
++    QMSG qmsg;
++
++    while (WinPeekMsg(pVData->hab, &qmsg, NULLHANDLE, 0, 0, PM_REMOVE)) {
++        WinDispatchMsg(pVData->hab, &qmsg);
++    }
++}
++
++// Windows
++static SDL_WindowData *OS2_SetupWindow(SDL_VideoDevice *_this, SDL_Window *window,
++                                       HWND hwndFrame, HWND hwnd)
++{
++    SDL_VideoData *pVData = _this->internal;
++    SDL_WindowData *pWinData = (SDL_WindowData *)SDL_calloc(1, sizeof(SDL_WindowData));
++
++    if (!pWinData) {
++        return NULL;
++    }
++    pWinData->hwnd = hwnd;
++    pWinData->hwndFrame = hwndFrame;
++    pWinData->window = window;
++    window->internal = pWinData;
++
++    WinSetWindowULong(hwnd, 0, (ULONG)pWinData);
++    pWinData->fnWndFrameProc = WinSubclassWindow(hwndFrame, OS2_FrameProc);
++
++    pWinData->pOutput = pVData->pOutput;
++    pWinData->pVOData = pVData->pOutput->Open();
++    if (!pWinData->pVOData) {
++        WinSetWindowULong(hwnd, 0, 0);
++        window->internal = NULL;
++        SDL_free(pWinData);
++        return NULL;
++    }
++
++    WinSetVisibleRegionNotify(hwnd, TRUE);
++    return pWinData;
++}
++
++static bool OS2_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_PropertiesID create_props)
++{
++    RECTL   rectl;
++    HWND    hwndFrame, hwnd;
++    int     dw, dh;
++    ULONG   ulFrameFlags = FCF_TASKLIST | FCF_TITLEBAR | FCF_SYSMENU |
++                           FCF_MINBUTTON | FCF_SHELLPOSITION |
++                           FCF_NOBYTEALIGN;     // or PM rounds the window position to 8 pixels
++    ULONG   ulSWPFlags = SWP_SIZE | SWP_MOVE | SWP_ZORDER;
++    SDL_WindowData *pWinData;
++    char   *pszTitle;
++
++    OS2_GetDesktopSize(&dw, &dh);
++
++    if ((window->flags & SDL_WINDOW_RESIZABLE) != 0) {
++        ulFrameFlags |= FCF_SIZEBORDER | FCF_DLGBORDER | FCF_MAXBUTTON;
++    } else if ((window->flags & SDL_WINDOW_BORDERLESS) == 0) {
++        ulFrameFlags |= FCF_DLGBORDER;
++    }
++    if ((window->flags & SDL_WINDOW_HIDDEN) == 0) {
++        ulSWPFlags |= SWP_SHOW | SWP_ACTIVATE;
++    }
++    if ((window->flags & SDL_WINDOW_MAXIMIZED) != 0) {
++        ulSWPFlags |= SWP_MAXIMIZE;
++    } else if ((window->flags & SDL_WINDOW_MINIMIZED) != 0) {
++        ulSWPFlags |= SWP_MINIMIZE;
++    }
++
++    hwndFrame = WinCreateStdWindow(HWND_DESKTOP, 0, &ulFrameFlags,
++                                   WIN_CLIENT_CLASS, "SDL3", 0, 0, 0, &hwnd);
++    if (hwndFrame == NULLHANDLE) {
++        return SDL_SetError("Couldn't create window");
++    }
++
++    pWinData = OS2_SetupWindow(_this, window, hwndFrame, hwnd);
++    if (!pWinData) {
++        WinDestroyWindow(hwndFrame);
++        return false;
++    }
++
++    pszTitle = window->title ? OS2_UTF8ToSys(window->title) : NULL;
++    if (pszTitle) {
++        WinSetWindowText(hwndFrame, pszTitle);
++        SDL_free(pszTitle);
++    }
++
++    // SDL position is the client area's top-left, PM wants the frame's bottom-left.
++    rectl.xLeft   = window->x;
++    rectl.yTop    = dh - window->y;
++    rectl.xRight  = rectl.xLeft + window->w;
++    rectl.yBottom = rectl.yTop - window->h;
++    WinCalcFrameRect(hwndFrame, &rectl, FALSE);
++
++    pWinData->ignoreGeometry = true;
++    WinSetWindowPos(hwndFrame, HWND_TOP, rectl.xLeft, rectl.yBottom,
++                    rectl.xRight - rectl.xLeft, rectl.yTop - rectl.yBottom,
++                    ulSWPFlags);
++    pWinData->ignoreGeometry = false;
++
++    // Report the real client position.
++    rectl.xLeft = 0;
++    rectl.yBottom = 0;
++    WinMapWindowPoints(hwnd, HWND_DESKTOP, (PPOINTL)&rectl, 1);
++    window->x = rectl.xLeft;
++    window->y = dh - (rectl.yBottom + window->h);
++
++    SDL_PropertiesID props = SDL_GetWindowProperties(window);
++    SDL_SetPointerProperty(props, "SDL.window.os2.hwnd", (void *)hwnd);
++    SDL_SetPointerProperty(props, "SDL.window.os2.hwndFrame", (void *)hwndFrame);
++
++    return true;
++}
++
++static void OS2_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    SDL_WindowData *pWinData = window->internal;
++
++    if (!pWinData) {
++        return;
++    }
++
++    if (pWinData->pVOData) {
++        pWinData->pOutput->Close(pWinData->pVOData);
++        pWinData->pVOData = NULL;
++    }
++
++    WinSetWindowULong(pWinData->hwnd, 0, 0);
++    WinDestroyWindow(pWinData->hwndFrame);
++
++    if (pWinData->hptrIcon != NULLHANDLE) {
++        WinDestroyPointer(pWinData->hptrIcon);
++    }
++
++    SDL_free(pWinData);
++    window->internal = NULL;
++}
++
++static void OS2_SetWindowTitle(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    char *pszTitle = window->title ? OS2_UTF8ToSys(window->title) : NULL;
++
++    WinSetWindowText(window->internal->hwndFrame, pszTitle ? pszTitle : "");
++    SDL_free(pszTitle);
++}
++
++static bool OS2_SetWindowIcon(SDL_VideoDevice *_this, SDL_Window *window, SDL_Surface *icon)
++{
++    SDL_WindowData *pWinData = window->internal;
++    HPOINTER hptr = utilCreatePointer(icon, 0, 0);
++
++    if (hptr == NULLHANDLE) {
++        return SDL_SetError("Cannot create an icon");
++    }
++
++    if (pWinData->hptrIcon != NULLHANDLE) {
++        WinDestroyPointer(pWinData->hptrIcon);
++    }
++    pWinData->hptrIcon = hptr;
++    WinSendMsg(pWinData->hwndFrame, WM_SETICON, MPFROMLONG(hptr), 0);
++    return true;
++}
++
++// Move/resize the frame so that its client area becomes the given SDL rectangle.
++static void OS2_PlaceWindow(SDL_WindowData *pWinData, int x, int y, int w, int h, ULONG ulFlags)
++{
++    RECTL rectl;
++    int dw, dh;
++
++    OS2_GetDesktopSize(&dw, &dh);
++    rectl.xLeft   = x;
++    rectl.yTop    = dh - y;
++    rectl.xRight  = x + w;
++    rectl.yBottom = rectl.yTop - h;
++    WinCalcFrameRect(pWinData->hwndFrame, &rectl, FALSE);
++    WinSetWindowPos(pWinData->hwndFrame, HWND_TOP, rectl.xLeft, rectl.yBottom,
++                    rectl.xRight - rectl.xLeft, rectl.yTop - rectl.yBottom, ulFlags);
++}
++
++static bool OS2_SetWindowPosition(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    SDL_WindowData *pWinData = window->internal;
++
++    if ((window->flags & SDL_WINDOW_FULLSCREEN) != 0) {
++        return true;    // SDL has stored it for when the window leaves fullscreen
++    }
++    OS2_PlaceWindow(pWinData, window->pending.x, window->pending.y, window->w, window->h,
++                    SWP_MOVE);
++    return true;
++}
++
++static void OS2_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    SDL_WindowData *pWinData = window->internal;
++
++    // Keep the top-left corner of the client area where it is.
++    OS2_PlaceWindow(pWinData, window->x, window->y, window->pending.w, window->pending.h,
++                    SWP_SIZE | SWP_MOVE);
++}
++
++static void OS2_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    SDL_WindowData *pWinData = window->internal;
++
++    pWinData->shown = true;
++    // FCF_SHELLPOSITION would size the window at its first show: apply the SDL geometry in the same call.
++    OS2_PlaceWindow(pWinData, window->x, window->y, window->w, window->h,
++                    SWP_SIZE | SWP_MOVE | SWP_SHOW | SWP_ACTIVATE | SWP_ZORDER);
++    WinSetActiveWindow(HWND_DESKTOP, pWinData->hwndFrame);
++    WinFocusChange(HWND_DESKTOP, pWinData->hwnd, 0);
++}
++
++static void OS2_HideWindow(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    WinShowWindow(window->internal->hwndFrame, FALSE);
++}
++
++static void OS2_RaiseWindow(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0, SWP_ZORDER | SWP_ACTIVATE);
++    WinSetActiveWindow(HWND_DESKTOP, window->internal->hwndFrame);
++    WinFocusChange(HWND_DESKTOP, window->internal->hwnd, 0);
++}
++
++static void OS2_MaximizeWindow(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0, SWP_MAXIMIZE);
++}
++
++static void OS2_MinimizeWindow(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0, SWP_MINIMIZE | SWP_DEACTIVATE);
++}
++
++static void OS2_RestoreWindow(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0, SWP_RESTORE);
++}
++
++static void OS2_SetWindowBordered(SDL_VideoDevice *_this, SDL_Window *window, bool bordered)
++{
++    SDL_WindowData *pWinData = window->internal;
++    ULONG ulStyle = WinQueryWindowULong(pWinData->hwndFrame, QWL_STYLE);
++    RECTL rectl;
++
++    if (bordered) {
++        ulStyle |= ((window->flags & SDL_WINDOW_RESIZABLE) != 0) ? FS_SIZEBORDER : FS_DLGBORDER;
++    } else {
++        ulStyle &= ~(FS_SIZEBORDER | FS_BORDER | FS_DLGBORDER);
++    }
++
++    // Save the client window position, change the frame, then restore the client position.
++    WinQueryWindowRect(pWinData->hwnd, &rectl);
++    WinMapWindowPoints(pWinData->hwnd, HWND_DESKTOP, (PPOINTL)&rectl, 2);
++
++    WinSetWindowULong(pWinData->hwndFrame, QWL_STYLE, ulStyle);
++    WinSendMsg(pWinData->hwndFrame, WM_UPDATEFRAME, MPFROMLONG(FCF_BORDER), 0);
++
++    WinCalcFrameRect(pWinData->hwndFrame, &rectl, FALSE);
++    WinSetWindowPos(pWinData->hwndFrame, HWND_TOP, rectl.xLeft, rectl.yBottom,
++                    rectl.xRight - rectl.xLeft, rectl.yTop - rectl.yBottom,
++                    SWP_SIZE | SWP_MOVE | SWP_NOADJUST);
++}
++
++static SDL_FullscreenResult OS2_SetWindowFullscreen(SDL_VideoDevice *_this, SDL_Window *window,
++                                                    SDL_VideoDisplay *display, SDL_FullscreenOp fullscreen)
++{
++    SDL_WindowData *pWinData = window->internal;
++    int dw, dh;
++
++    OS2_GetDesktopSize(&dw, &dh);
++
++    // SDL sends the fullscreen events itself.  Forwarding PM's messages here would
++    // overwrite the windowed position it restores later.
++    pWinData->ignoreGeometry = true;
++
++    if (fullscreen == SDL_FULLSCREEN_OP_LEAVE) {
++        RECTL rectl;
++
++        OS2_PlaceWindow(pWinData, window->windowed.x, window->windowed.y,
++                        window->windowed.w, window->windowed.h,
++                        SWP_SIZE | SWP_MOVE | SWP_NOADJUST);
++        // SDL does not report the restored size: without this the fullscreen surface stays.
++        WinQueryWindowRect(pWinData->hwnd, &rectl);
++        SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, rectl.xRight, rectl.yTop);
++    } else {
++        // Restore first, so WinCalcFrameRect() uses the normal frame.
++        WinSetWindowPos(pWinData->hwndFrame, HWND_TOP, 0, 0, 0, 0, SWP_RESTORE);
++        OS2_PlaceWindow(pWinData, 0, 0, dw, dh,
++                        SWP_SIZE | SWP_MOVE | SWP_ZORDER | SWP_NOADJUST);
++    }
++
++    pWinData->ignoreGeometry = false;
++    return SDL_FULLSCREEN_SUCCEEDED;
++}
++
++static bool OS2_SetWindowMouseGrab(SDL_VideoDevice *_this, SDL_Window *window, bool grabbed)
++{
++    SDL_WindowData *pWinData = window->internal;
++
++    pWinData->grabbed = grabbed;
++    if (grabbed && (window->flags & SDL_WINDOW_INPUT_FOCUS) != 0) {
++        WinSetCapture(HWND_DESKTOP, pWinData->hwnd);
++    } else if (!grabbed && !SDL_GetMouse()->relative_mode &&
++               WinQueryCapture(HWND_DESKTOP) == pWinData->hwnd) {
++        WinSetCapture(HWND_DESKTOP, NULLHANDLE);
++    }
++    return true;
++}
++
++// Frame buffer
++static void OS2_DestroyWindowFramebuffer(SDL_VideoDevice *_this, SDL_Window *window)
++{
++    SDL_WindowData *pWinData = window->internal;
++
++    if (pWinData && pWinData->pVOData) {
++        OS2_SetVisibleRegion(pWinData, FALSE);
++        pWinData->pOutput->VideoBufFree(pWinData->pVOData);
++    }
++}
++
++static bool OS2_CreateWindowFramebuffer(SDL_VideoDevice *_this, SDL_Window *window,
++                                        SDL_PixelFormat *format, void **pixels, int *pitch)
++{
++    SDL_WindowData *pWinData = window->internal;
++    SDL_VideoData *pVData = _this->internal;
++    ULONG ulPitch = 0;
++    SDL_PixelFormat fmt = OS2_GetPixelFormat(pVData->voInfo.ulBPP, pVData->voInfo.fccColorEncoding);
++
++    if (fmt == SDL_PIXELFORMAT_UNKNOWN) {
++        return SDL_SetError("Unsupported desktop color format");
++    }
++
++    *pixels = pWinData->pOutput->VideoBufAlloc(pWinData->pVOData, window->w, window->h,
++                                               pVData->voInfo.ulBPP,
++                                               pVData->voInfo.fccColorEncoding, &ulPitch);
++    if (!*pixels) {
++        return false;
++    }
++
++    *format = fmt;
++    *pitch = (int)ulPitch;
++    WinSendMsg(pWinData->hwnd, WM_VRNENABLED, 0, 0);
++    return true;
++}
++
++static bool OS2_UpdateWindowFramebuffer(SDL_VideoDevice *_this, SDL_Window *window,
++                                        const SDL_Rect *rects, int numrects)
++{
++    SDL_WindowData *pWinData = window->internal;
++
++    return pWinData->pOutput->Update(pWinData->pVOData, pWinData->hwnd, rects, (ULONG)numrects) ? true : false;
++}
++
++// Clipboard
++static bool OS2_SetClipboardText(SDL_VideoDevice *_this, const char *text)
++{
++    SDL_VideoData *pVData = _this->internal;
++    PSZ   pszClipboard;
++    PSZ   pszText = text ? (PSZ)OS2_UTF8ToSys(text) : NULL;
++    ULONG cbText;
++    BOOL  fSuccess = FALSE;
++
++    if (!pszText) {
++        return false;
++    }
++    cbText = SDL_strlen((char *)pszText) + 1;
++
++    if (DosAllocSharedMem((PPVOID)&pszClipboard, 0, cbText,
++                          PAG_COMMIT | PAG_READ | PAG_WRITE | OBJ_GIVEABLE | OBJ_GETTABLE | OBJ_TILE) != NO_ERROR) {
++        SDL_free(pszText);
++        return SDL_SetError("DosAllocSharedMem() failed");
++    }
++
++    SDL_memcpy(pszClipboard, pszText, cbText);
++    SDL_free(pszText);
++
++    if (WinOpenClipbrd(pVData->hab)) {
++        WinEmptyClipbrd(pVData->hab);
++        fSuccess = WinSetClipbrdData(pVData->hab, (ULONG)pszClipboard, CF_TEXT, CFI_POINTER);
++        WinCloseClipbrd(pVData->hab);
++    }
++
++    if (!fSuccess) {
++        DosFreeMem(pszClipboard);
++        return SDL_SetError("Cannot set the clipboard");
++    }
++    return true;
++}
++
++static char *OS2_GetClipboardText(SDL_VideoDevice *_this)
++{
++    SDL_VideoData *pVData = _this->internal;
++    char *pszClipboard = NULL;
++
++    if (WinOpenClipbrd(pVData->hab)) {
++        pszClipboard = (char *)WinQueryClipbrdData(pVData->hab, CF_TEXT);
++        if (pszClipboard) {
++            pszClipboard = OS2_SysToUTF8(pszClipboard);
++        }
++        WinCloseClipbrd(pVData->hab);
++    }
++
++    return pszClipboard ? pszClipboard : SDL_strdup("");
++}
++
++static bool OS2_HasClipboardText(SDL_VideoDevice *_this)
++{
++    SDL_VideoData *pVData = _this->internal;
++    PSZ pszClipboard;
++    bool result;
++
++    if (!WinOpenClipbrd(pVData->hab)) {
++        return false;
++    }
++    pszClipboard = (PSZ)WinQueryClipbrdData(pVData->hab, CF_TEXT);
++    result = (pszClipboard && *pszClipboard) ? true : false;
++    WinCloseClipbrd(pVData->hab);
++    return result;
++}
++
++// Video init/quit
++static bool OS2_VideoInit(SDL_VideoDevice *_this)
++{
++    SDL_VideoData *pVData = _this->internal;
++    SDL_DisplayMode mode;
++    PTIB tib;
++    PPIB pib;
++
++    // Allow Win* calls from a VIO session
++    DosGetInfoBlocks(&tib, &pib);
++    if (pib->pib_ultype == 2 || pib->pib_ultype == 0) {
++        pib->pib_ultype = 3;    // Presentation Manager protect-mode session
++    }
++
++    pVData->hab = WinInitialize(0);
++    pVData->hmq = WinCreateMsgQueue(pVData->hab, 0);
++    if (pVData->hmq == NULLHANDLE) {
++        return SDL_SetError("Message queue cannot be created.");
++    }
++
++    if (!WinRegisterClass(pVData->hab, WIN_CLIENT_CLASS, OS2_ClientProc,
++                          CS_SIZEREDRAW | CS_MOVENOTIFY | CS_SYNCPAINT,
++                          sizeof(SDL_WindowData *))) {
++        WinDestroyMsgQueue(pVData->hmq);
++        return SDL_SetError("Window class not successfully registered.");
++    }
++
++    pVData->pOutput = &voDive;
++    if (!pVData->pOutput->QueryInfo(&pVData->voInfo)) {
++        WinDestroyMsgQueue(pVData->hmq);
++        return SDL_SetError("Video mode query failed.");
++    }
++
++    SDL_zero(mode);
++    mode.format = OS2_GetPixelFormat(pVData->voInfo.ulBPP, pVData->voInfo.fccColorEncoding);
++    mode.w = (int)pVData->voInfo.ulHorizResolution;
++    mode.h = (int)pVData->voInfo.ulVertResolution;
++    if (mode.format == SDL_PIXELFORMAT_UNKNOWN) {
++        WinDestroyMsgQueue(pVData->hmq);
++        return SDL_SetError("Unsupported desktop color format");
++    }
++    if (SDL_AddBasicVideoDisplay(&mode) == 0) {
++        WinDestroyMsgQueue(pVData->hmq);
++        return false;
++    }
++
++    OS2_InitMouse(_this);
++    return true;
++}
++
++static void OS2_VideoQuit(SDL_VideoDevice *_this)
++{
++    SDL_VideoData *pVData = _this->internal;
++
++    OS2_QuitMouse(_this);
++
++    WinDestroyMsgQueue(pVData->hmq);
++    WinTerminate(pVData->hab);
++}
++
++static void OS2_DeleteDevice(SDL_VideoDevice *device)
++{
++    SDL_free(device->internal);
++    SDL_free(device);
++}
++
++static SDL_VideoDevice *OS2_CreateDevice(void)
++{
++    SDL_VideoDevice *device;
++    SDL_VideoData *pVData;
++    VIDEOOUTPUTINFO info;
++
++    if (!voDive.QueryInfo(&info)) {
++        return NULL;
++    }
++
++    device = (SDL_VideoDevice *)SDL_calloc(1, sizeof(SDL_VideoDevice));
++    if (!device) {
++        return NULL;
++    }
++    pVData = (SDL_VideoData *)SDL_calloc(1, sizeof(SDL_VideoData));
++    if (!pVData) {
++        SDL_free(device);
++        return NULL;
++    }
++    device->internal = pVData;
++
++    device->VideoInit = OS2_VideoInit;
++    device->VideoQuit = OS2_VideoQuit;
++    device->PumpEvents = OS2_PumpEvents;
++    device->CreateSDLWindow = OS2_CreateWindow;
++    device->DestroyWindow = OS2_DestroyWindow;
++    device->SetWindowTitle = OS2_SetWindowTitle;
++    device->SetWindowIcon = OS2_SetWindowIcon;
++    device->SetWindowPosition = OS2_SetWindowPosition;
++    device->SetWindowSize = OS2_SetWindowSize;
++    device->ShowWindow = OS2_ShowWindow;
++    device->HideWindow = OS2_HideWindow;
++    device->RaiseWindow = OS2_RaiseWindow;
++    device->MaximizeWindow = OS2_MaximizeWindow;
++    device->MinimizeWindow = OS2_MinimizeWindow;
++    device->RestoreWindow = OS2_RestoreWindow;
++    device->SetWindowBordered = OS2_SetWindowBordered;
++    device->SetWindowFullscreen = OS2_SetWindowFullscreen;
++    device->SetWindowMouseGrab = OS2_SetWindowMouseGrab;
++    device->CreateWindowFramebuffer = OS2_CreateWindowFramebuffer;
++    device->UpdateWindowFramebuffer = OS2_UpdateWindowFramebuffer;
++    device->DestroyWindowFramebuffer = OS2_DestroyWindowFramebuffer;
++    device->SetClipboardText = OS2_SetClipboardText;
++    device->GetClipboardText = OS2_GetClipboardText;
++    device->HasClipboardText = OS2_HasClipboardText;
++    device->free = OS2_DeleteDevice;
++
++    return device;
++}
++
++VideoBootStrap OS2_bootstrap = {
++    OS2DRIVER_NAME, "SDL OS/2 video driver (PM + DIVE)",
++    OS2_CreateDevice,
++    OS2_ShowMessageBox,
++    false
++};
++
++#endif // SDL_VIDEO_DRIVER_OS2
+diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.h sdl3/src/video/os2/SDL_os2video.h
+--- upstream-sdl3/src/video/os2/SDL_os2video.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/video/os2/SDL_os2video.h	2026-12-26 09:08:10.739646800 -0500
+@@ -0,0 +1,66 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#ifndef SDL_os2video_h_
++#define SDL_os2video_h_
++
++#include "../SDL_sysvideo.h"
++#include "../../core/os2/SDL_os2.h"
++
++#define INCL_DOS
++#define INCL_DOSERRORS
++#define INCL_DOSPROCESS
++#define INCL_WIN
++#define INCL_GPI
++#define INCL_OS2MM
++#define INCL_DOSMEMMGR
++#include <os2.h>
++
++#include "SDL_os2output.h"
++
++struct SDL_VideoData {
++    HAB             hab;
++    HMQ             hmq;
++    OS2VIDEOOUTPUT *pOutput;    // video output routines (DIVE)
++    VIDEOOUTPUTINFO voInfo;     // desktop pixel layout
++};
++
++struct SDL_WindowData {
++    SDL_Window     *window;
++    OS2VIDEOOUTPUT *pOutput;
++    HWND            hwndFrame;
++    HWND            hwnd;       // client
++    PFNWP           fnUserWndProc;
++    PFNWP           fnWndFrameProc;
++    PVODATA         pVOData;
++    HPOINTER        hptrIcon;
++    LONG            lSkipWMMouseMove;
++    bool            shown;          // SDL_ShowWindow() was done: only then forward WM_SHOW
++    bool            minimized;      // PM parks a minimized frame: its size and position mean nothing
++    bool            ignoreGeometry; // inside a creation or fullscreen change: ignore WM_SIZE and WM_MOVE
++    bool            grabbed;        // mouse grabbed: keep the pointer inside the client area
++};
++
++extern HPOINTER hptrCursor;
++extern bool OS2_MouseIsCaptured(SDL_WindowData *pWinData);
++extern void OS2_InitMouse(SDL_VideoDevice *_this);
++extern void OS2_QuitMouse(SDL_VideoDevice *_this);
++
++#endif // SDL_os2video_h_

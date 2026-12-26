@@ -1,0 +1,41 @@
+# pristine upstream and reference copies (clone them yourself, see README.md)
+/upstream-sdl2/
+/upstream-sdl3/
+/ref/
+/addons/upstream-*/
+
+# build output (also the prebuilt Windows binaries inside the upstream trees)
+*.dll
+*.exe
+*.o
+/dist/
+/*.dll
+/*.a
+/*.lib
+/*.map
+/*.log
+/addons/*.dll
+/addons/*.map
+/addons/*.log
+/addons/out/
+/addons/test/*.exe
+/addons/test/*.a
+/addons/test/*.map
+/addons/test/*.log
+/addons/test/out.*
+/addons/test/ttf.bmp
+/addons/test/splash.flac
+/test/*.exe
+/test/*.map
+/test/*.log
+/package/*.log
+/package/out/
+/package/rpm/*.log
+/package/rpm/top/
+/package/rpm/top-addons/
+__pycache__/
+
+# local material that is not part of the port
+/PLAN.md
+/addons/test/mods/
+/addons/mixer/external/libxmp/test-dev/
