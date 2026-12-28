@@ -2108,8 +2108,8 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/joystick/SDL_sysjoysti
  extern SDL_JoystickDriver SDL_HIDAPI_JoystickDriver;
 diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/joystick/os2/SDL_os2joystick.c sdl3/src/joystick/os2/SDL_os2joystick.c
 --- upstream-sdl3/src/joystick/os2/SDL_os2joystick.c	1969-12-31 19:00:00.000000000 -0500
-+++ sdl3/src/joystick/os2/SDL_os2joystick.c	2026-12-25 20:39:07.471184600 -0500
-@@ -0,0 +1,476 @@
++++ sdl3/src/joystick/os2/SDL_os2joystick.c	1969-12-31 19:00:00.000000000 -0500
+@@ -0,0 +1,481 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -2512,6 +2512,11 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/joystick/os2/SDL_os2jo
 +        return;
 +    }
 +    st = iobuf->status;
++    /* GAMEPAD$ with no pad feeding it reads all zeros, which would be every stick hard up and
++     * left with every button down (0 = pressed).  Report nothing until there is data. */
++    if (!(st.Ax | st.Ay | st.Bx | st.By | st.butMask)) {
++        return;
++    }
 +    now = SDL_GetTicksNS();
 +
 +    pos[0] = (stick->port == 1) ? st.Bx : st.Ax;
