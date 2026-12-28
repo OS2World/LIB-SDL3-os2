@@ -22,6 +22,8 @@
 
 #ifdef SDL_VIDEO_DRIVER_OS2
 
+#include <float.h>
+
 #include "../SDL_pixels_c.h"
 #include "../../events/SDL_events_c.h"
 #include "../../events/SDL_keyboard_c.h"
@@ -626,6 +628,9 @@ static void OS2_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
                     SWP_SIZE | SWP_MOVE | SWP_SHOW | SWP_ACTIVATE | SWP_ZORDER);
     WinSetActiveWindow(HWND_DESKTOP, pWinData->hwndFrame);
     WinFocusChange(HWND_DESKTOP, pWinData->hwnd, 0);
+    // A frame buffer made while the window was hidden got an empty visible region, and PM
+    // does not tell us again when the window appears: without this it stays black.
+    WinSendMsg(pWinData->hwnd, WM_VRNENABLED, 0, 0);
 }
 
 static void OS2_HideWindow(SDL_VideoDevice *_this, SDL_Window *window)
@@ -838,7 +843,7 @@ static bool OS2_HasClipboardText(SDL_VideoDevice *_this)
 }
 
 // Video init/quit
-static bool OS2_VideoInit(SDL_VideoDevice *_this)
+static bool OS2_InitVideoSystem(SDL_VideoDevice *_this)
 {
     SDL_VideoData *pVData = _this->internal;
     SDL_DisplayMode mode;
@@ -887,6 +892,19 @@ static bool OS2_VideoInit(SDL_VideoDevice *_this)
     return true;
 }
 
+/* PM initialisation puts the x87 control word back to the OS/2 default
+ * (0x0362), which unmasks the FPU exceptions the C runtime had masked: a
+ * plain 0.0/0.0 in the application then ends in SIGFPE.  Keep whatever the
+ * application had. */
+static bool OS2_VideoInit(SDL_VideoDevice *_this)
+{
+    const unsigned int fpucw = _control87(0, 0);
+    const bool result = OS2_InitVideoSystem(_this);
+
+    _control87(fpucw, 0xFFFF);
+    return result;
+}
+
 static void OS2_VideoQuit(SDL_VideoDevice *_this)
 {
     SDL_VideoData *pVData = _this->internal;
@@ -908,8 +926,11 @@ static SDL_VideoDevice *OS2_CreateDevice(void)
     SDL_VideoDevice *device;
     SDL_VideoData *pVData;
     VIDEOOUTPUTINFO info;
+    const unsigned int fpucw = _control87(0, 0);
+    const bool have_dive = voDive.QueryInfo(&info);
 
-    if (!voDive.QueryInfo(&info)) {
+    _control87(fpucw, 0xFFFF);  /* see OS2_VideoInit() */
+    if (!have_dive) {
         return NULL;
     }
 

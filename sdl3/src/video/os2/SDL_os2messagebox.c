@@ -22,6 +22,8 @@
 
 #ifdef SDL_VIDEO_DRIVER_OS2
 
+#include <float.h>
+
 /* Display a OS/2 message box */
 
 #include "../../core/os2/SDL_os2.h"
@@ -486,7 +488,7 @@ static HWND _makeDlg(const SDL_MessageBoxData *messageboxdata)
 }
 
 
-bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
+static bool OS2_RunMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
 {
     HWND    hwnd;
     ULONG   ulRC;
@@ -553,6 +555,17 @@ bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
     }
 
     return fSuccess ? true : false;
+}
+
+/* PM initialisation and dialogs must not change the application's x87 control
+ * word (see OS2_VideoInit()). */
+bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
+{
+    const unsigned int fpucw = _control87(0, 0);
+    const bool result = OS2_RunMessageBox(messageboxdata, buttonid);
+
+    _control87(fpucw, 0xFFFF);
+    return result;
 }
 
 #endif /* SDL_VIDEO_DRIVER_OS2 */
