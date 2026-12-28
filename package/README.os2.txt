@@ -1,4 +1,4 @@
-SDL 3.4.22 for OS/2 and ArcaOS - alpha 4
+SDL 3.4.22 for OS/2 and ArcaOS - alpha 5
 ========================================
 
 Simple DirectMedia Layer 3 (https://libsdl.org), ported to OS/2.  This is an ALPHA: the list
@@ -59,6 +59,8 @@ Known limits
   joysticks A and B although nothing is connected.
 
 Changes
+  alpha 5: with GAMEPAD.SYS loaded and no pad connected, the joysticks no longer read
+           as held up and left with every button down.
   alpha 4: fixed black windows when a window is created hidden and then shown (as
            SDL_CreateWindowAndRenderer does); starting video no longer leaves FPU
            exceptions unmasked (0.0/0.0 ended in SIGFPE).

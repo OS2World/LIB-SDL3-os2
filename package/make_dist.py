@@ -4,7 +4,7 @@ import shutil
 import zipfile
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-name = "sdl3-3.4.22-os2-a4"
+name = "sdl3-3.4.22-os2-a5"
 dist = os.path.join(root, "dist")
 tree = os.path.join(dist, name)
 shutil.rmtree(tree, ignore_errors=True)
