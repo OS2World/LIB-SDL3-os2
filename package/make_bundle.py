@@ -8,11 +8,11 @@ import zipfile
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 dist = os.path.join(root, "dist")
-name = "sdl3-os2-3.4.22-a3"
+name = "sdl3-os2-3.4.22-a4"
 out = os.path.join(dist, name)
 shutil.rmtree(out, ignore_errors=True)
 
-shutil.copytree(os.path.join(dist, "sdl3-3.4.22-os2-a3"), out)
+shutil.copytree(os.path.join(dist, "sdl3-3.4.22-os2-a4"), out)
 os.rename(os.path.join(out, "README.os2.txt"), os.path.join(out, "README-SDL3.txt"))
 os.rename(os.path.join(out, "LICENSE.txt"), os.path.join(out, "LICENSE-SDL3.txt"))
 
@@ -28,7 +28,7 @@ for tree, short in (("sdl3_image-3.4.10-os2-a1", "image"), ("sdl3_ttf-3.2.2-os2-
             new = {"README.os2": "README-SDL3_%s" % short, "LICENSE": "LICENSE-SDL3_%s" % short}.get(stem, stem)
             shutil.copy(os.path.join(src, f), os.path.join(out, new + ".txt"))
 
-readme = """SDL 3 for OS/2 and ArcaOS - 3.4.22 alpha 3, with the satellite libraries
+readme = """SDL 3 for OS/2 and ArcaOS - 3.4.22 alpha 4, with the satellite libraries
 https://github.com/OS2World/LIB-SDL3-os2
 
   bin\\sdl3.dll      SDL 3.4.22

@@ -1,4 +1,4 @@
-SDL 3.4.22 for OS/2 and ArcaOS - alpha 3
+SDL 3.4.22 for OS/2 and ArcaOS - alpha 4
 ========================================
 
 Simple DirectMedia Layer 3 (https://libsdl.org), ported to OS/2.  This is an ALPHA: the list
@@ -59,6 +59,9 @@ Known limits
   joysticks A and B although nothing is connected.
 
 Changes
+  alpha 4: fixed black windows when a window is created hidden and then shown (as
+           SDL_CreateWindowAndRenderer does); starting video no longer leaves FPU
+           exceptions unmasked (0.0/0.0 ended in SIGFPE).
   alpha 3: leaving fullscreen restores the window size, picture and position; a fullscreen
            window no longer moves; window positions are no longer rounded to 8 pixels.
   alpha 2: fixed a crash (stack alignment) when audio had to be resampled on SDL's own thread.

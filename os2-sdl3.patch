@@ -1,4 +1,4 @@
-diff -ruN -x .git -x '*.o' upstream-sdl3/include/build_config/SDL_build_config.h sdl3/include/build_config/SDL_build_config.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/include/build_config/SDL_build_config.h sdl3/include/build_config/SDL_build_config.h
 --- upstream-sdl3/include/build_config/SDL_build_config.h	2026-12-25 16:06:15.943181200 -0500
 +++ sdl3/include/build_config/SDL_build_config.h	2026-12-25 16:08:45.831274700 -0500
 @@ -45,6 +45,8 @@
@@ -10,7 +10,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/include/build_config/SDL_build_config.h
  #else
  /* This is a minimal configuration just to get SDL running on new platforms. */
  #include "SDL_build_config_minimal.h"
-diff -ruN -x .git -x '*.o' upstream-sdl3/include/build_config/SDL_build_config_os2.h sdl3/include/build_config/SDL_build_config_os2.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/include/build_config/SDL_build_config_os2.h sdl3/include/build_config/SDL_build_config_os2.h
 --- upstream-sdl3/include/build_config/SDL_build_config_os2.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/include/build_config/SDL_build_config_os2.h	2026-12-25 20:39:07.572434600 -0500
 @@ -0,0 +1,135 @@
@@ -149,7 +149,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/include/build_config/SDL_build_config_o
 +#define SDL_TIME_UNIX 1
 +
 +#endif /* SDL_build_config_os2_h_ */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/SDL_audio.c sdl3/src/audio/SDL_audio.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/SDL_audio.c sdl3/src/audio/SDL_audio.c
 --- upstream-sdl3/src/audio/SDL_audio.c	2026-12-25 16:06:15.983564300 -0500
 +++ sdl3/src/audio/SDL_audio.c	2026-12-25 20:12:49.769394500 -0500
 @@ -95,6 +95,9 @@
@@ -162,7 +162,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/SDL_audio.c sdl3/src/audio/SD
  #ifdef SDL_AUDIO_DRIVER_DUMMY
      &DUMMYAUDIO_bootstrap,
  #endif
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/SDL_sysaudio.h sdl3/src/audio/SDL_sysaudio.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/SDL_sysaudio.h sdl3/src/audio/SDL_sysaudio.h
 --- upstream-sdl3/src/audio/SDL_sysaudio.h	2026-12-25 16:06:15.994849000 -0500
 +++ sdl3/src/audio/SDL_sysaudio.h	2026-12-25 20:12:49.770367200 -0500
 @@ -369,6 +369,7 @@
@@ -173,7 +173,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/SDL_sysaudio.h sdl3/src/audio
  extern AudioBootStrap PIPEWIRE_PREFERRED_bootstrap;
  extern AudioBootStrap PIPEWIRE_bootstrap;
  extern AudioBootStrap PULSEAUDIO_bootstrap;
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/os2/SDL_os2audio.c sdl3/src/audio/os2/SDL_os2audio.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio.c sdl3/src/audio/os2/SDL_os2audio.c
 --- upstream-sdl3/src/audio/os2/SDL_os2audio.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/audio/os2/SDL_os2audio.c	2026-12-25 20:24:50.283319000 -0500
 @@ -0,0 +1,475 @@
@@ -652,7 +652,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/os2/SDL_os2audio.c sdl3/src/a
 +};
 +
 +#endif // SDL_AUDIO_DRIVER_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/os2/SDL_os2audio.h sdl3/src/audio/os2/SDL_os2audio.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio.h sdl3/src/audio/os2/SDL_os2audio.h
 --- upstream-sdl3/src/audio/os2/SDL_os2audio.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/audio/os2/SDL_os2audio.h	2026-12-25 20:24:50.284295300 -0500
 @@ -0,0 +1,49 @@
@@ -705,7 +705,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/audio/os2/SDL_os2audio.h sdl3/src/a
 +};
 +
 +#endif // SDL_os2audio_h_
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/SDL_os2.h sdl3/src/core/os2/SDL_os2.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/SDL_os2.h sdl3/src/core/os2/SDL_os2.h
 --- upstream-sdl3/src/core/os2/SDL_os2.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/SDL_os2.h	2026-12-25 16:08:55.358510100 -0500
 @@ -0,0 +1,41 @@
@@ -750,7 +750,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/SDL_os2.h sdl3/src/core/os
 +#define OS2_UTF8ToSys(S) StrUTF8New(0, (char *)(S), SDL_strlen((S)) + 1)
 +
 +#endif /* SDL_os2_h_ */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/geniconv.c sdl3/src/core/os2/geniconv/geniconv.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/geniconv/geniconv.c sdl3/src/core/os2/geniconv/geniconv.c
 --- upstream-sdl3/src/core/os2/geniconv/geniconv.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/geniconv/geniconv.c	2026-12-25 16:08:55.447100000 -0500
 @@ -0,0 +1,161 @@
@@ -915,7 +915,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/geniconv.c sdl3/s
 +}
 +
 +/* vi: set ts=4 sw=4 expandtab: */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/geniconv.h sdl3/src/core/os2/geniconv/geniconv.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/geniconv/geniconv.h sdl3/src/core/os2/geniconv/geniconv.h
 --- upstream-sdl3/src/core/os2/geniconv/geniconv.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/geniconv/geniconv.h	2026-12-25 16:08:55.443193800 -0500
 @@ -0,0 +1,85 @@
@@ -1004,7 +1004,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/geniconv.h sdl3/s
 +#endif /* GENICONV_H */
 +
 +/* vi: set ts=4 sw=4 expandtab: */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/iconv.h sdl3/src/core/os2/geniconv/iconv.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/geniconv/iconv.h sdl3/src/core/os2/geniconv/iconv.h
 --- upstream-sdl3/src/core/os2/geniconv/iconv.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/geniconv/iconv.h	2026-12-25 16:08:55.472253400 -0500
 @@ -0,0 +1,21 @@
@@ -1029,7 +1029,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/iconv.h sdl3/src/
 +#endif
 +
 +#endif /* ICONV_H_ */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2cp.c sdl3/src/core/os2/geniconv/os2cp.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/geniconv/os2cp.c sdl3/src/core/os2/geniconv/os2cp.c
 --- upstream-sdl3/src/core/os2/geniconv/os2cp.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/geniconv/os2cp.c	2026-12-25 16:08:55.446124400 -0500
 @@ -0,0 +1,416 @@
@@ -1449,7 +1449,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2cp.c sdl3/src/
 +}
 +
 +/* vi: set ts=4 sw=4 expandtab: */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2cp.h sdl3/src/core/os2/geniconv/os2cp.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/geniconv/os2cp.h sdl3/src/core/os2/geniconv/os2cp.h
 --- upstream-sdl3/src/core/os2/geniconv/os2cp.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/geniconv/os2cp.h	2026-12-25 16:08:55.471266800 -0500
 @@ -0,0 +1,32 @@
@@ -1485,7 +1485,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2cp.h sdl3/src/
 +#endif /* OS2CP_H */
 +
 +/* vi: set ts=4 sw=4 expandtab: */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2iconv.c sdl3/src/core/os2/geniconv/os2iconv.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/geniconv/os2iconv.c sdl3/src/core/os2/geniconv/os2iconv.c
 --- upstream-sdl3/src/core/os2/geniconv/os2iconv.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/geniconv/os2iconv.c	2026-12-25 16:08:55.441242200 -0500
 @@ -0,0 +1,286 @@
@@ -1775,7 +1775,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/os2iconv.c sdl3/s
 +}
 +
 +/* vi: set ts=4 sw=4 expandtab: */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/sys2utf8.c sdl3/src/core/os2/geniconv/sys2utf8.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/core/os2/geniconv/sys2utf8.c sdl3/src/core/os2/geniconv/sys2utf8.c
 --- upstream-sdl3/src/core/os2/geniconv/sys2utf8.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/core/os2/geniconv/sys2utf8.c	2026-12-25 16:08:55.448077200 -0500
 @@ -0,0 +1,119 @@
@@ -1898,7 +1898,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/core/os2/geniconv/sys2utf8.c sdl3/s
 +}
 +
 +/* vi: set ts=4 sw=4 expandtab: */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/dynapi/SDL_dynapi.h sdl3/src/dynapi/SDL_dynapi.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/dynapi/SDL_dynapi.h sdl3/src/dynapi/SDL_dynapi.h
 --- upstream-sdl3/src/dynapi/SDL_dynapi.h	2026-12-25 16:06:16.208651700 -0500
 +++ sdl3/src/dynapi/SDL_dynapi.h	2026-12-25 16:28:09.544707400 -0500
 @@ -55,6 +55,8 @@
@@ -1910,7 +1910,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/dynapi/SDL_dynapi.h sdl3/src/dynapi
  #elif defined(SDL_PLATFORM_RISCOS) // probably not useful on RISC OS, since dlopen() can't be used when using static linking.
  #define SDL_DYNAMIC_API 0
  #elif defined(__clang_analyzer__) || defined(__INTELLISENSE__) || defined(SDL_THREAD_SAFETY_ANALYSIS) || defined(__RESHARPER__)
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/filesystem/os2/SDL_sysfilesystem.c sdl3/src/filesystem/os2/SDL_sysfilesystem.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/filesystem/os2/SDL_sysfilesystem.c sdl3/src/filesystem/os2/SDL_sysfilesystem.c
 --- upstream-sdl3/src/filesystem/os2/SDL_sysfilesystem.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/filesystem/os2/SDL_sysfilesystem.c	2026-12-25 16:09:52.385838000 -0500
 @@ -0,0 +1,168 @@
@@ -2082,7 +2082,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/filesystem/os2/SDL_sysfilesystem.c 
 +}
 +
 +#endif // SDL_FILESYSTEM_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/SDL_joystick.c sdl3/src/joystick/SDL_joystick.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/joystick/SDL_joystick.c sdl3/src/joystick/SDL_joystick.c
 --- upstream-sdl3/src/joystick/SDL_joystick.c	2026-12-25 16:06:16.583761300 -0500
 +++ sdl3/src/joystick/SDL_joystick.c	2026-12-25 20:39:07.577315200 -0500
 @@ -106,6 +106,9 @@
@@ -2095,7 +2095,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/SDL_joystick.c sdl3/src/jo
  #if defined(SDL_JOYSTICK_DUMMY) || defined(SDL_JOYSTICK_DISABLED)
      &SDL_DUMMY_JoystickDriver
  #endif
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/SDL_sysjoystick.h sdl3/src/joystick/SDL_sysjoystick.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/joystick/SDL_sysjoystick.h sdl3/src/joystick/SDL_sysjoystick.h
 --- upstream-sdl3/src/joystick/SDL_sysjoystick.h	2026-12-25 16:06:16.586247200 -0500
 +++ sdl3/src/joystick/SDL_sysjoystick.h	2026-12-25 20:39:07.578317100 -0500
 @@ -248,6 +248,7 @@
@@ -2106,7 +2106,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/SDL_sysjoystick.h sdl3/src
  extern SDL_JoystickDriver SDL_EMSCRIPTEN_JoystickDriver;
  extern SDL_JoystickDriver SDL_HAIKU_JoystickDriver;
  extern SDL_JoystickDriver SDL_HIDAPI_JoystickDriver;
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/os2/SDL_os2joystick.c sdl3/src/joystick/os2/SDL_os2joystick.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/joystick/os2/SDL_os2joystick.c sdl3/src/joystick/os2/SDL_os2joystick.c
 --- upstream-sdl3/src/joystick/os2/SDL_os2joystick.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/joystick/os2/SDL_os2joystick.c	2026-12-25 20:39:07.471184600 -0500
 @@ -0,0 +1,476 @@
@@ -2586,7 +2586,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/joystick/os2/SDL_os2joystick.c sdl3
 +};
 +
 +#endif // SDL_JOYSTICK_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/loadso/os2/SDL_sysloadso.c sdl3/src/loadso/os2/SDL_sysloadso.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/loadso/os2/SDL_sysloadso.c sdl3/src/loadso/os2/SDL_sysloadso.c
 --- upstream-sdl3/src/loadso/os2/SDL_sysloadso.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/loadso/os2/SDL_sysloadso.c	2026-12-25 16:09:33.550880200 -0500
 @@ -0,0 +1,100 @@
@@ -2690,7 +2690,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/loadso/os2/SDL_sysloadso.c sdl3/src
 +}
 +
 +#endif // SDL_LOADSO_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/SDL_thread_c.h sdl3/src/thread/SDL_thread_c.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/thread/SDL_thread_c.h sdl3/src/thread/SDL_thread_c.h
 --- upstream-sdl3/src/thread/SDL_thread_c.h	2026-12-25 16:06:17.101739800 -0500
 +++ sdl3/src/thread/SDL_thread_c.h	2026-12-25 16:08:55.207149000 -0500
 @@ -38,6 +38,8 @@
@@ -2702,7 +2702,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/SDL_thread_c.h sdl3/src/thre
  #else
  #error Need thread implementation for this platform
  #include "generic/SDL_systhread_c.h"
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_sysmutex.c sdl3/src/thread/os2/SDL_sysmutex.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/thread/os2/SDL_sysmutex.c sdl3/src/thread/os2/SDL_sysmutex.c
 --- upstream-sdl3/src/thread/os2/SDL_sysmutex.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/thread/os2/SDL_sysmutex.c	2026-12-25 16:09:20.032533400 -0500
 @@ -0,0 +1,91 @@
@@ -2797,7 +2797,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_sysmutex.c sdl3/src/
 +}
 +
 +#endif // SDL_THREAD_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_syssem.c sdl3/src/thread/os2/SDL_syssem.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/thread/os2/SDL_syssem.c sdl3/src/thread/os2/SDL_syssem.c
 --- upstream-sdl3/src/thread/os2/SDL_syssem.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/thread/os2/SDL_syssem.c	2026-12-25 16:09:20.129819600 -0500
 @@ -0,0 +1,172 @@
@@ -2973,7 +2973,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_syssem.c sdl3/src/th
 +}
 +
 +#endif // SDL_THREAD_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_systhread.c sdl3/src/thread/os2/SDL_systhread.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/thread/os2/SDL_systhread.c sdl3/src/thread/os2/SDL_systhread.c
 --- upstream-sdl3/src/thread/os2/SDL_systhread.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/thread/os2/SDL_systhread.c	2026-12-25 16:09:19.935389400 -0500
 @@ -0,0 +1,119 @@
@@ -3096,7 +3096,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_systhread.c sdl3/src
 +}
 +
 +#endif // SDL_THREAD_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_systhread_c.h sdl3/src/thread/os2/SDL_systhread_c.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/thread/os2/SDL_systhread_c.h sdl3/src/thread/os2/SDL_systhread_c.h
 --- upstream-sdl3/src/thread/os2/SDL_systhread_c.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/thread/os2/SDL_systhread_c.h	2026-12-25 16:09:19.831696400 -0500
 @@ -0,0 +1,29 @@
@@ -3129,7 +3129,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/thread/os2/SDL_systhread_c.h sdl3/s
 +typedef int SYS_ThreadHandle;
 +
 +#endif /* SDL_systhread_c_h_ */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/time/unix/SDL_systime.c sdl3/src/time/unix/SDL_systime.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/time/unix/SDL_systime.c sdl3/src/time/unix/SDL_systime.c
 --- upstream-sdl3/src/time/unix/SDL_systime.c	2026-12-25 16:06:17.155274000 -0500
 +++ sdl3/src/time/unix/SDL_systime.c	2026-12-25 16:46:10.181834100 -0500
 @@ -200,7 +200,7 @@
@@ -3141,7 +3141,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/time/unix/SDL_systime.c sdl3/src/ti
          dt->utc_offset = (int)tm->tm_gmtoff;
  #else
          if (localTime) {
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/timer/os2/SDL_systimer.c sdl3/src/timer/os2/SDL_systimer.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/timer/os2/SDL_systimer.c sdl3/src/timer/os2/SDL_systimer.c
 --- upstream-sdl3/src/timer/os2/SDL_systimer.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/timer/os2/SDL_systimer.c	2026-12-25 16:09:33.462937000 -0500
 @@ -0,0 +1,102 @@
@@ -3247,7 +3247,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/timer/os2/SDL_systimer.c sdl3/src/t
 +}
 +
 +#endif // SDL_TIMER_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/SDL_sysvideo.h sdl3/src/video/SDL_sysvideo.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/SDL_sysvideo.h sdl3/src/video/SDL_sysvideo.h
 --- upstream-sdl3/src/video/SDL_sysvideo.h	2026-12-25 16:06:17.229445300 -0500
 +++ sdl3/src/video/SDL_sysvideo.h	2026-12-25 18:45:24.925815800 -0500
 @@ -543,6 +543,7 @@
@@ -3258,7 +3258,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/SDL_sysvideo.h sdl3/src/video
  extern VideoBootStrap N3DS_bootstrap;
  extern VideoBootStrap NGAGE_bootstrap;
  extern VideoBootStrap RPI_bootstrap;
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/SDL_video.c sdl3/src/video/SDL_video.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/SDL_video.c sdl3/src/video/SDL_video.c
 --- upstream-sdl3/src/video/SDL_video.c	2026-12-25 16:06:17.231403300 -0500
 +++ sdl3/src/video/SDL_video.c	2026-12-25 18:45:24.924838600 -0500
 @@ -149,6 +149,9 @@
@@ -3271,7 +3271,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/SDL_video.c sdl3/src/video/SD
  #ifdef SDL_VIDEO_DRIVER_DUMMY
      &DUMMY_bootstrap,
  #ifdef SDL_INPUT_LINUXEV
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2dive.c sdl3/src/video/os2/SDL_os2dive.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2dive.c sdl3/src/video/os2/SDL_os2dive.c
 --- upstream-sdl3/src/video/os2/SDL_os2dive.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/video/os2/SDL_os2dive.c	2026-12-25 18:47:12.161722000 -0500
 @@ -0,0 +1,319 @@
@@ -3594,10 +3594,10 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2dive.c sdl3/src/vi
 +};
 +
 +#endif // SDL_VIDEO_DRIVER_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.c sdl3/src/video/os2/SDL_os2messagebox.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2messagebox.c sdl3/src/video/os2/SDL_os2messagebox.c
 --- upstream-sdl3/src/video/os2/SDL_os2messagebox.c	1969-12-31 19:00:00.000000000 -0500
-+++ sdl3/src/video/os2/SDL_os2messagebox.c	2026-12-25 19:25:05.012712400 -0500
-@@ -0,0 +1,560 @@
++++ sdl3/src/video/os2/SDL_os2messagebox.c	2026-12-26 10:58:43.952049400 -0500
+@@ -0,0 +1,573 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -3621,6 +3621,8 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.c sdl3/
 +#include "SDL_internal.h"
 +
 +#ifdef SDL_VIDEO_DRIVER_OS2
++
++#include <float.h>
 +
 +/* Display a OS/2 message box */
 +
@@ -4086,7 +4088,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.c sdl3/
 +}
 +
 +
-+bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
++static bool OS2_RunMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
 +{
 +    HWND    hwnd;
 +    ULONG   ulRC;
@@ -4155,10 +4157,21 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.c sdl3/
 +    return fSuccess ? true : false;
 +}
 +
++/* PM initialisation and dialogs must not change the application's x87 control
++ * word (see OS2_VideoInit()). */
++bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid)
++{
++    const unsigned int fpucw = _control87(0, 0);
++    const bool result = OS2_RunMessageBox(messageboxdata, buttonid);
++
++    _control87(fpucw, 0xFFFF);
++    return result;
++}
++
 +#endif /* SDL_VIDEO_DRIVER_OS2 */
 +
 +/* vi: set ts=4 sw=4 expandtab: */
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.h sdl3/src/video/os2/SDL_os2messagebox.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2messagebox.h sdl3/src/video/os2/SDL_os2messagebox.h
 --- upstream-sdl3/src/video/os2/SDL_os2messagebox.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/video/os2/SDL_os2messagebox.h	2026-12-25 19:23:46.347321000 -0500
 @@ -0,0 +1,29 @@
@@ -4191,7 +4204,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2messagebox.h sdl3/
 +extern bool OS2_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid);
 +
 +#endif // SDL_os2messagebox_h_
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2mouse.c sdl3/src/video/os2/SDL_os2mouse.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2mouse.c sdl3/src/video/os2/SDL_os2mouse.c
 --- upstream-sdl3/src/video/os2/SDL_os2mouse.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/video/os2/SDL_os2mouse.c	2026-12-25 19:24:21.247717000 -0500
 @@ -0,0 +1,216 @@
@@ -4411,7 +4424,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2mouse.c sdl3/src/v
 +}
 +
 +#endif // SDL_VIDEO_DRIVER_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2output.h sdl3/src/video/os2/SDL_os2output.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2output.h sdl3/src/video/os2/SDL_os2output.h
 --- upstream-sdl3/src/video/os2/SDL_os2output.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/video/os2/SDL_os2output.h	2026-12-25 18:43:16.380555300 -0500
 @@ -0,0 +1,55 @@
@@ -4470,7 +4483,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2output.h sdl3/src/
 +extern OS2VIDEOOUTPUT voDive;
 +
 +#endif // SDL_os2output_h_
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2util.c sdl3/src/video/os2/SDL_os2util.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2util.c sdl3/src/video/os2/SDL_os2util.c
 --- upstream-sdl3/src/video/os2/SDL_os2util.c	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/video/os2/SDL_os2util.c	2026-12-25 18:43:57.718603100 -0500
 @@ -0,0 +1,110 @@
@@ -4584,7 +4597,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2util.c sdl3/src/vi
 +}
 +
 +#endif // SDL_VIDEO_DRIVER_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2util.h sdl3/src/video/os2/SDL_os2util.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2util.h sdl3/src/video/os2/SDL_os2util.h
 --- upstream-sdl3/src/video/os2/SDL_os2util.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/video/os2/SDL_os2util.h	2026-12-25 18:43:16.463059400 -0500
 @@ -0,0 +1,33 @@
@@ -4621,10 +4634,10 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2util.h sdl3/src/vi
 +extern HPOINTER utilCreatePointer(SDL_Surface *surface, ULONG ulHotX, ULONG ulHotY);
 +
 +#endif // SDL_os2util_h_
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/video/os2/SDL_os2video.c
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/video/os2/SDL_os2video.c
 --- upstream-sdl3/src/video/os2/SDL_os2video.c	1969-12-31 19:00:00.000000000 -0500
-+++ sdl3/src/video/os2/SDL_os2video.c	2026-12-26 09:08:10.742575700 -0500
-@@ -0,0 +1,963 @@
++++ sdl3/src/video/os2/SDL_os2video.c	2026-12-26 20:52:00.765880600 -0500
+@@ -0,0 +1,984 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -4648,6 +4661,8 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/v
 +#include "SDL_internal.h"
 +
 +#ifdef SDL_VIDEO_DRIVER_OS2
++
++#include <float.h>
 +
 +#include "../SDL_pixels_c.h"
 +#include "../../events/SDL_events_c.h"
@@ -5253,6 +5268,9 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/v
 +                    SWP_SIZE | SWP_MOVE | SWP_SHOW | SWP_ACTIVATE | SWP_ZORDER);
 +    WinSetActiveWindow(HWND_DESKTOP, pWinData->hwndFrame);
 +    WinFocusChange(HWND_DESKTOP, pWinData->hwnd, 0);
++    // A frame buffer made while the window was hidden got an empty visible region, and PM
++    // does not tell us again when the window appears: without this it stays black.
++    WinSendMsg(pWinData->hwnd, WM_VRNENABLED, 0, 0);
 +}
 +
 +static void OS2_HideWindow(SDL_VideoDevice *_this, SDL_Window *window)
@@ -5465,7 +5483,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/v
 +}
 +
 +// Video init/quit
-+static bool OS2_VideoInit(SDL_VideoDevice *_this)
++static bool OS2_InitVideoSystem(SDL_VideoDevice *_this)
 +{
 +    SDL_VideoData *pVData = _this->internal;
 +    SDL_DisplayMode mode;
@@ -5514,6 +5532,19 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/v
 +    return true;
 +}
 +
++/* PM initialisation puts the x87 control word back to the OS/2 default
++ * (0x0362), which unmasks the FPU exceptions the C runtime had masked: a
++ * plain 0.0/0.0 in the application then ends in SIGFPE.  Keep whatever the
++ * application had. */
++static bool OS2_VideoInit(SDL_VideoDevice *_this)
++{
++    const unsigned int fpucw = _control87(0, 0);
++    const bool result = OS2_InitVideoSystem(_this);
++
++    _control87(fpucw, 0xFFFF);
++    return result;
++}
++
 +static void OS2_VideoQuit(SDL_VideoDevice *_this)
 +{
 +    SDL_VideoData *pVData = _this->internal;
@@ -5535,8 +5566,11 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/v
 +    SDL_VideoDevice *device;
 +    SDL_VideoData *pVData;
 +    VIDEOOUTPUTINFO info;
++    const unsigned int fpucw = _control87(0, 0);
++    const bool have_dive = voDive.QueryInfo(&info);
 +
-+    if (!voDive.QueryInfo(&info)) {
++    _control87(fpucw, 0xFFFF);  /* see OS2_VideoInit() */
++    if (!have_dive) {
 +        return NULL;
 +    }
 +
@@ -5588,7 +5622,7 @@ diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/v
 +};
 +
 +#endif // SDL_VIDEO_DRIVER_OS2
-diff -ruN -x .git -x '*.o' upstream-sdl3/src/video/os2/SDL_os2video.h sdl3/src/video/os2/SDL_os2video.h
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2video.h sdl3/src/video/os2/SDL_os2video.h
 --- upstream-sdl3/src/video/os2/SDL_os2video.h	1969-12-31 19:00:00.000000000 -0500
 +++ sdl3/src/video/os2/SDL_os2video.h	2026-12-26 09:08:10.739646800 -0500
 @@ -0,0 +1,66 @@
