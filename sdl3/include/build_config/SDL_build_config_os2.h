@@ -123,6 +123,8 @@
 #define SDL_JOYSTICK_OS2 1
 #define SDL_VIDEO_DRIVER_DUMMY 1
 #define SDL_VIDEO_DRIVER_OS2 1
+#define SDL_VIDEO_OPENGL 1          /* OSMesa8.dll, loaded when it is needed */
+#define SDL_VIDEO_RENDER_OGL 1
 
 /* OS/2 platform layer (src/<subsystem>/os2) */
 #define SDL_THREAD_OS2 1

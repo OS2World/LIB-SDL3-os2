@@ -33,6 +33,7 @@
 #include "SDL_os2video.h"
 #include "SDL_os2util.h"
 #include "SDL_os2messagebox.h"
+#include "SDL_os2opengl.h"
 
 #define __MEERROR_H__
 #define _MEERROR_H_
@@ -108,6 +109,12 @@ static void OS2_SetVisibleRegion(SDL_WindowData *pWinData, BOOL fVisible)
 // PM window procedures
 static void OS2_WMPaint(SDL_WindowData *pWinData, HWND hwnd)
 {
+#ifdef SDL_VIDEO_OPENGL
+    if ((pWinData->window->flags & SDL_WINDOW_OPENGL) != 0) {
+        OS2_GL_Paint(pWinData);
+        return;
+    }
+#endif
     if (!pWinData->pVOData ||
         !pWinData->pOutput->Update(pWinData->pVOData, hwnd, NULL, 0)) {
         RECTL rectl;
@@ -390,6 +397,11 @@ static MRESULT EXPENTRY OS2_ClientProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM 
         break;
 
     case WM_SIZE:
+#ifdef SDL_VIDEO_OPENGL
+        if (!pWinData->minimized) {
+            OS2_GL_WindowResized(pWinData);
+        }
+#endif
         // SDL drops unchanged sizes and positions itself: no need to count the messages PM will send.
         if (!pWinData->minimized && !pWinData->ignoreGeometry) {
             SDL_SendWindowEvent(pWinData->window, SDL_EVENT_WINDOW_RESIZED,
@@ -422,10 +434,12 @@ static void OS2_PumpEvents(SDL_VideoDevice *_this)
 {
     SDL_VideoData *pVData = _this->internal;
     QMSG qmsg;
+    const unsigned int fpucw = _control87(0, 0);
 
     while (WinPeekMsg(pVData->hab, &qmsg, NULLHANDLE, 0, 0, PM_REMOVE)) {
         WinDispatchMsg(pVData->hab, &qmsg);
     }
+    _control87(fpucw, 0xFFFF);  // see OS2_VideoInit()
 }
 
 // Windows
@@ -552,6 +566,9 @@ static void OS2_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
         WinDestroyPointer(pWinData->hptrIcon);
     }
 
+#ifdef SDL_VIDEO_OPENGL
+    OS2_GL_DestroyWindow(pWinData);
+#endif
     SDL_free(pWinData);
     window->internal = NULL;
 }
@@ -969,6 +986,17 @@ static SDL_VideoDevice *OS2_CreateDevice(void)
     device->SetClipboardText = OS2_SetClipboardText;
     device->GetClipboardText = OS2_GetClipboardText;
     device->HasClipboardText = OS2_HasClipboardText;
+#ifdef SDL_VIDEO_OPENGL
+    device->GL_LoadLibrary = OS2_GL_LoadLibrary;
+    device->GL_GetProcAddress = OS2_GL_GetProcAddress;
+    device->GL_UnloadLibrary = OS2_GL_UnloadLibrary;
+    device->GL_CreateContext = OS2_GL_CreateContext;
+    device->GL_MakeCurrent = OS2_GL_MakeCurrent;
+    device->GL_SetSwapInterval = OS2_GL_SetSwapInterval;
+    device->GL_GetSwapInterval = OS2_GL_GetSwapInterval;
+    device->GL_SwapWindow = OS2_GL_SwapWindow;
+    device->GL_DestroyContext = OS2_GL_DestroyContext;
+#endif
     device->free = OS2_DeleteDevice;
 
     return device;

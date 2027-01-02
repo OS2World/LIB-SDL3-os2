@@ -16,7 +16,8 @@ SDL3_mixer and SDL3_net. The OS/2 drivers are ported from the SDL 2.32.8 OS/2 ba
 - Video: Presentation Manager window drawn through DIVE, software renderer.
 - Audio: MMPM/2 DART, playback and recording.
 - Joystick: GAME$ game port, including the virtual port of GAMEPAD.SYS.
-- Not ported: GRADD/VMAN, OpenGL, window shapes, drag and drop, haptics, sensors, HIDAPI, camera.
+- OpenGL: through `OSMesa8.dll` (Mesa for OS/2), loaded when it is needed.
+- Not ported: GRADD/VMAN, window shapes, drag and drop, haptics, sensors, HIDAPI, camera.
 
 `package/README.os2.txt` lists requirements, environment variables and what has been tried.
 

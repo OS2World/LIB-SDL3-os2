@@ -56,6 +56,14 @@ struct SDL_WindowData {
     bool            minimized;      // PM parks a minimized frame: its size and position mean nothing
     bool            ignoreGeometry; // inside a creation or fullscreen change: ignore WM_SIZE and WM_MOVE
     bool            grabbed;        // mouse grabbed: keep the pointer inside the client area
+#ifdef SDL_VIDEO_OPENGL
+    PVOID           glPixels;       // the picture that OpenGL draws to, 32 bits, bottom line first
+    int             glWidth;
+    int             glHeight;
+    bool            glInMemory;     // the picture on the screen is in glPixels
+    bool            glShown;        // there has been one
+    Uint64          glRefused;      // when the GPU could not show it, 0: it could
+#endif
 };
 
 extern HPOINTER hptrCursor;

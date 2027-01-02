@@ -8,6 +8,8 @@ Requirements
   ArcaOS 5.x (built and tried on ArcaOS in VirtualBox only), with the kLIBC runtime RPMs
   (libc, libgcc) that GCC 9 programs need.  Audio needs MMPM/2 and a working sound driver.
   Joysticks need the IBM game driver (GAMEDD.SYS 2.0 or newer).
+  OpenGL needs OSMesa8.dll (Mesa for OS/2, not included) in a LIBPATH directory or beside the
+  program.  Programs that do not use OpenGL do not need it.
 
 Contents
   bin\sdl3.dll          put it in a LIBPATH directory, or beside the program
@@ -31,6 +33,7 @@ Drivers
   video     os2    Presentation Manager window drawn through DIVE; software renderer
   audio     dart   MMPM/2 Direct Audio RouTines, playback and recording
   joystick         GAME$ game port, including the virtual port of GAMEPAD.SYS
+  OpenGL           through OSMesa8.dll; SDL's "opengl" renderer only when it is asked for
 
 Environment variables
   SDL_AUDIO_SHARE=1      open the sound device shareable (the default is exclusive)
@@ -51,7 +54,7 @@ Status
     real mouse movement and buttons, relative mouse mode deltas, mouse grab,
     maximize/minimize, real hardware, a real game port, USB pads through a driver stack.
   Not ported yet:
-    GRADD/VMAN video output, window shapes, drag and drop, OpenGL, haptics, sensors, HIDAPI,
+    GRADD/VMAN video output, window shapes, drag and drop, haptics, sensors, HIDAPI,
     camera, native file dialogs, tray, processes.
 
 Known limits

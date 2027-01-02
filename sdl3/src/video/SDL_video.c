@@ -3640,7 +3640,7 @@ static bool ShouldAttemptTextureFramebuffer(void)
             attempt_texture_framebuffer = false;
         }
 #endif
-#ifdef SDL_PLATFORM_EMSCRIPTEN
+#if defined(SDL_PLATFORM_EMSCRIPTEN) || defined(SDL_PLATFORM_OS2)   // OS/2: DIVE
         attempt_texture_framebuffer = false;
 #endif
     }

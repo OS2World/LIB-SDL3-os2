@@ -123,7 +123,7 @@ static const SDL_RenderDriver *render_drivers[] = {
 #ifdef SDL_VIDEO_RENDER_NGAGE
     &NGAGE_RenderDriver,
 #endif
-#ifdef SDL_VIDEO_RENDER_OGL
+#if defined(SDL_VIDEO_RENDER_OGL) && !defined(SDL_PLATFORM_OS2)
     &GL_RenderDriver,
 #endif
 #ifdef SDL_VIDEO_RENDER_OGL_ES2
@@ -146,6 +146,9 @@ static const SDL_RenderDriver *render_drivers[] = {
 #endif
 #ifdef SDL_VIDEO_RENDER_SW
     &SW_RenderDriver,
+#endif
+#if defined(SDL_VIDEO_RENDER_OGL) && defined(SDL_PLATFORM_OS2) // only if asked for: without a GPU it is slower
+    &GL_RenderDriver,
 #endif
     NULL
 };

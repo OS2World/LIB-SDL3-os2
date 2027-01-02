@@ -60,6 +60,8 @@ SRCS = \
   src/render/SDL_render.c \
   src/render/SDL_render_unsupported.c \
   src/render/SDL_yuv_sw.c \
+  src/render/opengl/SDL_render_gl.c \
+  src/render/opengl/SDL_shaders_gl.c \
   src/render/software/SDL_blendfillrect.c \
   src/render/software/SDL_blendline.c \
   src/render/software/SDL_blendpoint.c \
@@ -154,6 +156,7 @@ SRCS = \
   src/video/os2/SDL_os2dive.c \
   src/video/os2/SDL_os2messagebox.c \
   src/video/os2/SDL_os2mouse.c \
+  src/video/os2/SDL_os2opengl.c \
   src/video/os2/SDL_os2util.c \
   src/video/os2/SDL_os2video.c \
   src/video/dummy/SDL_nullevents.c \
