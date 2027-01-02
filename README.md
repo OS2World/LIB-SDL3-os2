@@ -57,5 +57,8 @@ SDL and the satellite libraries use the zlib licence (`LICENSE.txt` here and in 
 libxmp uses the MIT licence (`addons/mixer/external/libxmp/docs/COPYING`).
 The test media in `addons/test/` comes from the SDL_image and SDL_mixer sources.
 
+OpenGL support was contributed by Jens (OS2World forum), who also reported the restore, FPU and
+timer problems fixed in alpha 7.
+
 The OS/2 drivers derive from the SDL2 OS/2 port (video and audio by Andrey Vasilkin, joystick by
 Daniel Caetano).

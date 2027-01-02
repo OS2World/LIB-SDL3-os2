@@ -177,8 +177,8 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/SDL_sysaudio.h s
  extern AudioBootStrap PULSEAUDIO_bootstrap;
 diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio.c sdl3/src/audio/os2/SDL_os2audio.c
 --- upstream-sdl3/src/audio/os2/SDL_os2audio.c	1969-12-31 19:00:00.000000000 -0500
-+++ sdl3/src/audio/os2/SDL_os2audio.c	2026-12-25 20:24:50.283319000 -0500
-@@ -0,0 +1,475 @@
++++ sdl3/src/audio/os2/SDL_os2audio.c	2027-01-02 10:05:17.038726100 -0500
+@@ -0,0 +1,507 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -207,6 +207,7 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio
 +
 +#include "../../core/os2/SDL_os2.h"
 +#include "SDL_os2audio.h"
++#include <float.h>
 +
 +#define MAX_DART_BUFFER 65536
 +
@@ -281,7 +282,7 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio
 +    return 1;
 +}
 +
-+static void OS2AUDIO_DetectDevices(SDL_AudioDevice **default_playback, SDL_AudioDevice **default_recording)
++static void OS2AUDIO_EnumDevices(SDL_AudioDevice **default_playback, SDL_AudioDevice **default_recording)
 +{
 +    MCI_SYSINFO_PARMS     stSysInfo;
 +    MCI_SYSINFO_LOGDEVICE stLogDevice;
@@ -447,7 +448,7 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio
 +    }
 +}
 +
-+static void OS2AUDIO_CloseDevice(SDL_AudioDevice *device)
++static void OS2AUDIO_CloseMCI(SDL_AudioDevice *device)
 +{
 +    struct SDL_PrivateAudioData *hidden = device->hidden;
 +    MCI_GENERIC_PARMS stGeneric;
@@ -485,7 +486,7 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio
 +    device->hidden = NULL;
 +}
 +
-+static bool OS2AUDIO_OpenDevice(SDL_AudioDevice *device)
++static bool OS2AUDIO_OpenMCI(SDL_AudioDevice *device)
 +{
 +    struct SDL_PrivateAudioData *hidden;
 +    MCI_AMP_OPEN_PARMS stAmpOpen;
@@ -629,9 +630,40 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/audio/os2/SDL_os2audio
 +    return true;
 +}
 +
++/* Loading and calling the multimedia system may change the x87 control word of
++ * the calling thread, which belongs to the application: put it back. */
++static void OS2AUDIO_DetectDevices(SDL_AudioDevice **default_playback, SDL_AudioDevice **default_recording)
++{
++    const unsigned int fpucw = _control87(0, 0);
++
++    OS2AUDIO_EnumDevices(default_playback, default_recording);
++    _control87(fpucw, 0xFFFF);
++}
++
++static bool OS2AUDIO_OpenDevice(SDL_AudioDevice *device)
++{
++    const unsigned int fpucw = _control87(0, 0);
++    const bool result = OS2AUDIO_OpenMCI(device);
++
++    _control87(fpucw, 0xFFFF);
++    return result;
++}
++
++static void OS2AUDIO_CloseDevice(SDL_AudioDevice *device)
++{
++    const unsigned int fpucw = _control87(0, 0);
++
++    OS2AUDIO_CloseMCI(device);
++    _control87(fpucw, 0xFFFF);
++}
++
 +static bool OS2AUDIO_Init(SDL_AudioDriverImpl *impl)
 +{
-+    if (!OS2AUDIO_LoadMDM()) {
++    const unsigned int fpucw = _control87(0, 0);
++    const bool loaded = OS2AUDIO_LoadMDM();
++
++    _control87(fpucw, 0xFFFF);
++    if (!loaded) {
 +        return false;
 +    }
 +
@@ -3170,10 +3202,91 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/time/unix/SDL_systime.
          dt->utc_offset = (int)tm->tm_gmtoff;
  #else
          if (localTime) {
+diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/timer/os2/SDL_os2timerfix.h sdl3/src/timer/os2/SDL_os2timerfix.h
+--- upstream-sdl3/src/timer/os2/SDL_os2timerfix.h	1969-12-31 19:00:00.000000000 -0500
++++ sdl3/src/timer/os2/SDL_os2timerfix.h	2027-01-02 10:05:17.048487000 -0500
+@@ -0,0 +1,77 @@
++/*
++  Simple DirectMedia Layer
++  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
++
++  This software is provided 'as-is', without any express or implied
++  warranty.  In no event will the authors be held liable for any damages
++  arising from the use of this software.
++
++  Permission is granted to anyone to use this software for any purpose,
++  including commercial applications, and to alter it and redistribute it
++  freely, subject to the following restrictions:
++
++  1. The origin of this software must not be misrepresented; you must not
++     claim that you wrote the original software. If you use this software
++     in a product, an acknowledgment in the product documentation would be
++     appreciated but is not required.
++  2. Altered source versions must be plainly marked as such, and must not be
++     misrepresented as being the original software.
++  3. This notice may not be removed or altered from any source distribution.
++*/
++#ifndef SDL_os2timerfix_h_
++#define SDL_os2timerfix_h_
++
++/* DosTmrQueryTime() counts the rounds of the 8254 timer (65536 ticks, 55 ms) and
++ * loses some of them on some machines: a 50 ms delay then measures as 10 ms.
++ * QSV_MS_COUNT is coarse but does not lose time.  Keep the fine counter and add
++ * the rounds it is behind by.  The coarse count moves in steps of up to about
++ * 32 ms, so only a lag of more than 3/4 of a round is taken as a lost one. */
++#define OS2_TIMER_ROUND 65536
++
++typedef struct OS2_TimerFix
++{
++    Uint32 freq;
++    Uint64 start;       // fine counter at the start
++    Uint32 last_ms;     // coarse count at the last read
++    Uint64 ms;          // coarse milliseconds since the start
++    Uint64 lost;        // ticks of the lost rounds
++    Uint64 result;      // last value returned: never go back
++} OS2_TimerFix;
++
++static void OS2_TimerFixInit(OS2_TimerFix *fix, Uint32 freq, Uint64 counter, Uint32 ms)
++{
++    fix->freq = freq;
++    fix->start = counter;
++    fix->last_ms = ms;
++    fix->ms = 0;
++    fix->lost = 0;
++    fix->result = counter;
++}
++
++static Uint64 OS2_TimerFixRead(OS2_TimerFix *fix, Uint64 counter, Uint32 ms)
++{
++    Uint64 expected, value;
++
++    fix->ms += (Uint32)(ms - fix->last_ms);     // right across the 49 day wrap
++    fix->last_ms = ms;
++    value = counter + fix->lost;
++
++    // Only the 8254 has these rounds.
++    if (fix->freq > 1190000 && fix->freq < 1196000) {
++        expected = fix->start + fix->ms * fix->freq / 1000;
++        if (expected > value + OS2_TIMER_ROUND * 3 / 4) {
++            const Uint64 rounds = (expected - value + OS2_TIMER_ROUND / 2) / OS2_TIMER_ROUND;
++
++            fix->lost += rounds * OS2_TIMER_ROUND;
++            value += rounds * OS2_TIMER_ROUND;
++        }
++    }
++
++    if (value < fix->result) {
++        value = fix->result;
++    }
++    fix->result = value;
++    return value;
++}
++
++#endif // SDL_os2timerfix_h_
 diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/timer/os2/SDL_systimer.c sdl3/src/timer/os2/SDL_systimer.c
 --- upstream-sdl3/src/timer/os2/SDL_systimer.c	1969-12-31 19:00:00.000000000 -0500
-+++ sdl3/src/timer/os2/SDL_systimer.c	2026-12-25 16:09:33.462937000 -0500
-@@ -0,0 +1,102 @@
++++ sdl3/src/timer/os2/SDL_systimer.c	2027-01-02 10:05:17.038726100 -0500
+@@ -0,0 +1,126 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -3211,10 +3324,16 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/timer/os2/SDL_systimer
 +#define INCL_DOSPROCESS
 +#include <os2.h>
 +
++#include "SDL_os2timerfix.h"
++
 +static bool timer_init_done = false;
 +static ULONG ulTmrFreq = 0; // 0 = high-resolution timer not available
 +static Uint64 ui64MsBase = 0; // millisecond fallback: extended 64-bit count
 +static ULONG ulMsLast = 0;
++
++// see SDL_os2timerfix.h
++static OS2_TimerFix timerfix;
++static SDL_SpinLock timerlock = 0;
 +
 +static void InitTimer(void)
 +{
@@ -3228,6 +3347,10 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/timer/os2/SDL_systimer
 +
 +    ulRC = DosTmrQueryFreq(&ulTmrFreq);
 +    if (ulRC == NO_ERROR && ulTmrFreq != 0 && DosTmrQueryTime(&qwNow) == NO_ERROR) {
++        ULONG ulMs = 0;
++
++        DosQuerySysInfo(QSV_MS_COUNT, QSV_MS_COUNT, &ulMs, sizeof(ulMs));
++        OS2_TimerFixInit(&timerfix, ulTmrFreq, ((Uint64)qwNow.ulHi << 32) | qwNow.ulLo, ulMs);
 +        return;
 +    }
 +    debug_os2("high-resolution timer not available, rc = %u", (unsigned)ulRC);
@@ -3252,8 +3375,22 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/timer/os2/SDL_systimer
 +    QWORD qwNow;
 +
 +    InitTimer();
-+    if (ulTmrFreq != 0 && DosTmrQueryTime(&qwNow) == NO_ERROR) {
-+        return ((Uint64)qwNow.ulHi << 32) | qwNow.ulLo;
++    if (ulTmrFreq != 0) {
++        Uint64 result = 0;
++        bool ok;
++
++        SDL_LockSpinlock(&timerlock);   // the correction has a state
++        ok = (DosTmrQueryTime(&qwNow) == NO_ERROR);
++        if (ok) {
++            ULONG ulMs = 0;
++
++            DosQuerySysInfo(QSV_MS_COUNT, QSV_MS_COUNT, &ulMs, sizeof(ulMs));
++            result = OS2_TimerFixRead(&timerfix, ((Uint64)qwNow.ulHi << 32) | qwNow.ulLo, ulMs);
++        }
++        SDL_UnlockSpinlock(&timerlock);
++        if (ok) {
++            return result;
++        }
 +    }
 +    return GetMsCounter();
 +}
@@ -5213,8 +5350,8 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2util.
 +#endif // SDL_os2util_h_
 diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2video.c sdl3/src/video/os2/SDL_os2video.c
 --- upstream-sdl3/src/video/os2/SDL_os2video.c	1969-12-31 19:00:00.000000000 -0500
-+++ sdl3/src/video/os2/SDL_os2video.c	2027-01-02 09:28:34.708403000 -0500
-@@ -0,0 +1,1012 @@
++++ sdl3/src/video/os2/SDL_os2video.c	2027-01-02 10:05:17.037750200 -0500
+@@ -0,0 +1,1014 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -5891,7 +6028,9 @@ diff -ruN -x .git -x '*.o' -x 'ldconv*' upstream-sdl3/src/video/os2/SDL_os2video
 +
 +static void OS2_RestoreWindow(SDL_VideoDevice *_this, SDL_Window *window)
 +{
-+    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0, SWP_RESTORE);
++    // SWP_RESTORE alone leaves the window behind the others.
++    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0,
++                    SWP_RESTORE | SWP_ZORDER | SWP_ACTIVATE);
 +}
 +
 +static void OS2_SetWindowBordered(SDL_VideoDevice *_this, SDL_Window *window, bool bordered)

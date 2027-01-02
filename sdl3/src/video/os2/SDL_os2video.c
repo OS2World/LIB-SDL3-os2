@@ -674,7 +674,9 @@ static void OS2_MinimizeWindow(SDL_VideoDevice *_this, SDL_Window *window)
 
 static void OS2_RestoreWindow(SDL_VideoDevice *_this, SDL_Window *window)
 {
-    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0, SWP_RESTORE);
+    // SWP_RESTORE alone leaves the window behind the others.
+    WinSetWindowPos(window->internal->hwndFrame, HWND_TOP, 0, 0, 0, 0,
+                    SWP_RESTORE | SWP_ZORDER | SWP_ACTIVATE);
 }
 
 static void OS2_SetWindowBordered(SDL_VideoDevice *_this, SDL_Window *window, bool bordered)

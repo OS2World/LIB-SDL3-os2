@@ -35,10 +35,16 @@
 #define INCL_DOSPROCESS
 #include <os2.h>
 
+#include "SDL_os2timerfix.h"
+
 static bool timer_init_done = false;
 static ULONG ulTmrFreq = 0; // 0 = high-resolution timer not available
 static Uint64 ui64MsBase = 0; // millisecond fallback: extended 64-bit count
 static ULONG ulMsLast = 0;
+
+// see SDL_os2timerfix.h
+static OS2_TimerFix timerfix;
+static SDL_SpinLock timerlock = 0;
 
 static void InitTimer(void)
 {
@@ -52,6 +58,10 @@ static void InitTimer(void)
 
     ulRC = DosTmrQueryFreq(&ulTmrFreq);
     if (ulRC == NO_ERROR && ulTmrFreq != 0 && DosTmrQueryTime(&qwNow) == NO_ERROR) {
+        ULONG ulMs = 0;
+
+        DosQuerySysInfo(QSV_MS_COUNT, QSV_MS_COUNT, &ulMs, sizeof(ulMs));
+        OS2_TimerFixInit(&timerfix, ulTmrFreq, ((Uint64)qwNow.ulHi << 32) | qwNow.ulLo, ulMs);
         return;
     }
     debug_os2("high-resolution timer not available, rc = %u", (unsigned)ulRC);
@@ -76,8 +86,22 @@ Uint64 SDL_GetPerformanceCounter(void)
     QWORD qwNow;
 
     InitTimer();
-    if (ulTmrFreq != 0 && DosTmrQueryTime(&qwNow) == NO_ERROR) {
-        return ((Uint64)qwNow.ulHi << 32) | qwNow.ulLo;
+    if (ulTmrFreq != 0) {
+        Uint64 result = 0;
+        bool ok;
+
+        SDL_LockSpinlock(&timerlock);   // the correction has a state
+        ok = (DosTmrQueryTime(&qwNow) == NO_ERROR);
+        if (ok) {
+            ULONG ulMs = 0;
+
+            DosQuerySysInfo(QSV_MS_COUNT, QSV_MS_COUNT, &ulMs, sizeof(ulMs));
+            result = OS2_TimerFixRead(&timerfix, ((Uint64)qwNow.ulHi << 32) | qwNow.ulLo, ulMs);
+        }
+        SDL_UnlockSpinlock(&timerlock);
+        if (ok) {
+            return result;
+        }
     }
     return GetMsCounter();
 }

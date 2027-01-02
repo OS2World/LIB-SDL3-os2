@@ -26,6 +26,7 @@
 
 #include "../../core/os2/SDL_os2.h"
 #include "SDL_os2audio.h"
+#include <float.h>
 
 #define MAX_DART_BUFFER 65536
 
@@ -100,7 +101,7 @@ static LONG APIENTRY OS2AUDIO_ReadCallback(ULONG ulStatus, PMCI_MIX_BUFFER pBuff
     return 1;
 }
 
-static void OS2AUDIO_DetectDevices(SDL_AudioDevice **default_playback, SDL_AudioDevice **default_recording)
+static void OS2AUDIO_EnumDevices(SDL_AudioDevice **default_playback, SDL_AudioDevice **default_recording)
 {
     MCI_SYSINFO_PARMS     stSysInfo;
     MCI_SYSINFO_LOGDEVICE stLogDevice;
@@ -266,7 +267,7 @@ static void OS2AUDIO_FlushRecording(SDL_AudioDevice *device)
     }
 }
 
-static void OS2AUDIO_CloseDevice(SDL_AudioDevice *device)
+static void OS2AUDIO_CloseMCI(SDL_AudioDevice *device)
 {
     struct SDL_PrivateAudioData *hidden = device->hidden;
     MCI_GENERIC_PARMS stGeneric;
@@ -304,7 +305,7 @@ static void OS2AUDIO_CloseDevice(SDL_AudioDevice *device)
     device->hidden = NULL;
 }
 
-static bool OS2AUDIO_OpenDevice(SDL_AudioDevice *device)
+static bool OS2AUDIO_OpenMCI(SDL_AudioDevice *device)
 {
     struct SDL_PrivateAudioData *hidden;
     MCI_AMP_OPEN_PARMS stAmpOpen;
@@ -448,9 +449,40 @@ static bool OS2AUDIO_LoadMDM(void)
     return true;
 }
 
+/* Loading and calling the multimedia system may change the x87 control word of
+ * the calling thread, which belongs to the application: put it back. */
+static void OS2AUDIO_DetectDevices(SDL_AudioDevice **default_playback, SDL_AudioDevice **default_recording)
+{
+    const unsigned int fpucw = _control87(0, 0);
+
+    OS2AUDIO_EnumDevices(default_playback, default_recording);
+    _control87(fpucw, 0xFFFF);
+}
+
+static bool OS2AUDIO_OpenDevice(SDL_AudioDevice *device)
+{
+    const unsigned int fpucw = _control87(0, 0);
+    const bool result = OS2AUDIO_OpenMCI(device);
+
+    _control87(fpucw, 0xFFFF);
+    return result;
+}
+
+static void OS2AUDIO_CloseDevice(SDL_AudioDevice *device)
+{
+    const unsigned int fpucw = _control87(0, 0);
+
+    OS2AUDIO_CloseMCI(device);
+    _control87(fpucw, 0xFFFF);
+}
+
 static bool OS2AUDIO_Init(SDL_AudioDriverImpl *impl)
 {
-    if (!OS2AUDIO_LoadMDM()) {
+    const unsigned int fpucw = _control87(0, 0);
+    const bool loaded = OS2AUDIO_LoadMDM();
+
+    _control87(fpucw, 0xFFFF);
+    if (!loaded) {
         return false;
     }
 
