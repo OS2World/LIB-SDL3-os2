@@ -1,5 +1,5 @@
 LIBRARY SDL3 INITINSTANCE TERMINSTANCE
-DESCRIPTION '@#OS2World:3.4.22#@##1## 02 Jan 2027 09:47:11      OS2World::::::@@Simple DirectMedia Layer 3 for OS/2'
+DESCRIPTION '@#OS2World:3.4.22#@##1## 02 Jan 2027 10:08:10      OS2World::::::@@Simple DirectMedia Layer 3 for OS/2'
 DATA MULTIPLE NONSHARED
 EXPORTS
   _SDL_IOprintf @1

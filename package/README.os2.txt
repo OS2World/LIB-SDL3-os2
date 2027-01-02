@@ -1,4 +1,4 @@
-SDL 3.4.22 for OS/2 and ArcaOS - alpha 6
+SDL 3.4.22 for OS/2 and ArcaOS - alpha 7
 ========================================
 
 Simple DirectMedia Layer 3 (https://libsdl.org), ported to OS/2.  This is an ALPHA: the list
@@ -63,6 +63,9 @@ Known limits
   joysticks A and B although nothing is connected.
 
 Changes
+  alpha 7: SDL_RestoreWindow() brings the window to the front; audio start no longer
+           changes the FPU settings of the program; timer rounds that DosTmrQueryTime()
+           loses on some machines are added back (tried with simulated losses only).
   alpha 6: OpenGL through OSMesa8.dll (Mesa for OS/2), contributed through the OS2World
            forum.  Tried with Mesa 24.3.4 softpipe; direct GPU presentation not tried.
   alpha 5: with GAMEPAD.SYS loaded and no pad connected, the joysticks no longer read
@@ -77,3 +80,4 @@ Changes
 Credits
   SDL is by Sam Lantinga and contributors.  The OS/2 drivers are derived from the SDL2 OS/2
   port (video and audio by Andrey Vasilkin, joystick by Daniel Caetano).
+  OpenGL support by Jens (OS2World forum).
