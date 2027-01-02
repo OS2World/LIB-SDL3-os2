@@ -1,4 +1,4 @@
-SDL 3.4.22 for OS/2 and ArcaOS - alpha 5
+SDL 3.4.22 for OS/2 and ArcaOS - alpha 6
 ========================================
 
 Simple DirectMedia Layer 3 (https://libsdl.org), ported to OS/2.  This is an ALPHA: the list
@@ -49,7 +49,8 @@ Status
   Tried on ArcaOS in a virtual machine:
     windows, software renderer, keyboard and text input, message box, window title and size,
     DART playback and recording (data rates only: the sound was not listened to),
-    joystick axes and buttons fed through GAMEPAD$, entering and leaving fullscreen.
+    joystick axes and buttons fed through GAMEPAD$, entering and leaving fullscreen,
+    OpenGL with Mesa's software renderer.
   Not tried:
     real mouse movement and buttons, relative mouse mode deltas, mouse grab,
     maximize/minimize, real hardware, a real game port, USB pads through a driver stack.
@@ -62,6 +63,8 @@ Known limits
   joysticks A and B although nothing is connected.
 
 Changes
+  alpha 6: OpenGL through OSMesa8.dll (Mesa for OS/2), contributed through the OS2World
+           forum.  Tried with Mesa 24.3.4 softpipe; direct GPU presentation not tried.
   alpha 5: with GAMEPAD.SYS loaded and no pad connected, the joysticks no longer read
            as held up and left with every button down.
   alpha 4: fixed black windows when a window is created hidden and then shown (as

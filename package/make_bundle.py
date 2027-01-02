@@ -8,11 +8,11 @@ import zipfile
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 dist = os.path.join(root, "dist")
-name = "sdl3-os2-3.4.22-a5"
+name = "sdl3-os2-3.4.22-a6"
 out = os.path.join(dist, name)
 shutil.rmtree(out, ignore_errors=True)
 
-shutil.copytree(os.path.join(dist, "sdl3-3.4.22-os2-a5"), out)
+shutil.copytree(os.path.join(dist, "sdl3-3.4.22-os2-a6"), out)
 os.rename(os.path.join(out, "README.os2.txt"), os.path.join(out, "README-SDL3.txt"))
 os.rename(os.path.join(out, "LICENSE.txt"), os.path.join(out, "LICENSE-SDL3.txt"))
 
@@ -28,7 +28,7 @@ for tree, short in (("sdl3_image-3.4.10-os2-a1", "image"), ("sdl3_ttf-3.2.2-os2-
             new = {"README.os2": "README-SDL3_%s" % short, "LICENSE": "LICENSE-SDL3_%s" % short}.get(stem, stem)
             shutil.copy(os.path.join(src, f), os.path.join(out, new + ".txt"))
 
-readme = """SDL 3 for OS/2 and ArcaOS - 3.4.22 alpha 5, with the satellite libraries
+readme = """SDL 3 for OS/2 and ArcaOS - 3.4.22 alpha 6, with the satellite libraries
 https://github.com/OS2World/LIB-SDL3-os2
 
   bin\\sdl3.dll      SDL 3.4.22
@@ -36,6 +36,8 @@ https://github.com/OS2World/LIB-SDL3-os2
   bin\\sdl3ttf.dll   SDL3_ttf 3.2.2                        needs RPM freetype
   bin\\sdl3mix.dll   SDL3_mixer 3.2.6 (libxmp built in)
   bin\\sdl3net.dll   SDL3_net 3.2.0                        needs RPM libcx
+
+OpenGL needs OSMesa8.dll (Mesa for OS/2), which is not included.
 
 All need the libc and libgcc RPMs.  Put the DLLs in a LIBPATH directory or beside your program.
 lib\\ has the import libraries (.a for GCC, .lib OMF), include\\ the headers, samples\\ a
